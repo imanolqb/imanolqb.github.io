@@ -504,7 +504,11 @@ main {
   line-height: 1.6;
 }
 
-.about-text p { margin-bottom: 15px; }
+.about-text p { margin-bottom: 15px; text-indent: 20px;}
+
+.about-text em {
+  font-style: italic;
+}
 
 
 
@@ -726,11 +730,11 @@ main {
  * #clients 
  */
 
-.clients { margin-bottom: 15px; }
+.experience { margin-bottom: 15px; }
 
-.clients-list {
+.experience-list {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: flex-start;
   gap: 15px;
   margin: 0 -15px;
@@ -743,18 +747,20 @@ main {
   scroll-padding-inline: 25px;
 }
 
-.clients-item {
+.experience-item {
   min-width: 50%;
   scroll-snap-align: start;
 }
 
-.clients-item img {
-  width: 100%;
+.experience-item img {
   filter: grayscale(1);
   transition: var(--transition-1);
+  
+  max-height: 200px; /* Ajusta el tamaño de las imágenes (puedes cambiar el valor) */
+  width: auto; /* Mantiene la proporción de la imagen */
 }
 
-.clients-item img:hover { filter: grayscale(0); }
+.experience-item img:hover { filter: grayscale(0); }
 
 
 
@@ -1239,7 +1245,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    * client
    */
 
-  .clients-item { min-width: calc(33.33% - 10px); }
+  .experience-item { min-width: calc(33.33% - 10px); }
 
 
 
@@ -1339,7 +1345,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .avatar-box { border-radius: 30px; }
 
-  .avatar-box img { width: 120px; }
+  .avatar-box img { width: 120px; border-radius: 8px; }
 
   .info-content .name { margin-bottom: 15px; }
 
@@ -1473,14 +1479,14 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   /* clients */
 
-  .clients-list {
+  .experience-list {
     gap: 50px;
     margin: 0 -30px;
     padding: 45px;
     scroll-padding-inline: 45px;
   }
 
-  .clients-item { min-width: calc(33.33% - 35px); }
+  .experience-item { min-width: calc(33.33% - 35px); }
 
 
 
@@ -1736,7 +1742,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   /* clients */
 
-  .clients-item { min-width: calc(25% - 38px); }
+  .experience-item { min-width: calc(25% - 38px); }
 
 
 
