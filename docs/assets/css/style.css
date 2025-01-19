@@ -116,6 +116,46 @@
 
 
 
+
+
+
+
+
+
+
+
+/* Language selector styles */
+.language-selector {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.lang-btn {
+  background-color: #2962FF;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.lang-btn:hover {
+  background-color: #5582FF;
+}
+
+
+
+
+
+
+
+
+
+
+
 /*-----------------------------------*\
   #RESET
 \*-----------------------------------*/
@@ -1890,28 +1930,4 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
-}
-
-
-
-/* Language selector styles */
-.language-selector {
-  display: flex;
-  justify-content: center;
-  margin: 20px 0;
-}
-
-.lang-btn {
-  background-color: #2962FF;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  margin: 0 5px;
-  cursor: pointer;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
-}
-
-.lang-btn:hover {
-  background-color: #5582FF;
 }
