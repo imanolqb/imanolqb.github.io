@@ -1,5 +1,9 @@
 {
+    "show-contacts-text": "Afficher les contacts",
     "job-title": "Étudiant en Génie Informatique",
+    "contact-email-title": "EMAIL",
+    "contact-birthday-title": "DATE DE NAISSANCE",
+    "contact-location-title": "EMPLACEMENT",
     "about-navbar": "À propos",
     "resume-navbar": "Résumé",
     "portfolio-navbar": "Portfolio",
@@ -15,5 +19,19 @@
     "service-software-development-text": "Intéressé par le domaine du développement de logiciels. Apprendre et appliquer continuellement de nouvelles technologies pour résoudre des problèmes complexes et améliorer les expériences des utilisateurs.",
     "service-keep-investigating-title": "Continuons à enquêter !",
     "service-keep-investigating-text": "Mener des recherches approfondies pour fournir des informations et des connaissances de haute qualité.",
-    "experience-title": "Expérience Académique Et Professionnelle"
+    "experience-title": "Expérience Académique Et Professionnelle",
+    "resume-education-title": "Éducation",
+    "resume-experience-title": "Expérience",
+    "resume-education-first-title": "2021 — Présent",
+    "resume-experience-first-title": "oct. 2024 — déc. 2024",
+    "resume-education-first-text": "Baccalauréat en Génie Informatique, acquérir des compétences en développement de logiciels, en ingénierie des systèmes et en technologies émergentes.",
+    "resume-education-second-text": "Enseignement secondaire et Baccalauréat Technologique, avec un accent sur les matières scientifiques, mathématiques et technologiques, développant des compétences fondamentales pour le domaine de l'ingénierie.",
+    "resume-experience-first-text": "Stage curriculaire de dernière année chez AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), en tant que membre de l'équipe des ventes d'importation, contribuant au développement de fonctionnalités clés.",
+    "portfolio-select-title": "Sélectionner une catégorie",
+    "portfolio-all-text": "Tous",
+    "portfolio-webdesing-text": "Conception Web",
+    "portfolio-applications-text": "Applications",
+    "portfolio-webdevelopment-text": "Développement Web",
+    "contact-form": "Formulaire de contact",
+    "contact-send-message": "Envoyer le message"
   }
