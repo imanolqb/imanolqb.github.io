@@ -132,6 +132,8 @@
 }
 
 .lang-btn {
+  display: flex;
+  align-items: center;
   background-color: #2962FF;
   color: white;
   border: none;
@@ -146,8 +148,12 @@
   background-color: #5582FF;
 }
 
-
-
+.flag-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
 
 
 
@@ -335,6 +341,10 @@ article.active {
 
 .social-link ion-icon {
   color: #000000;
+}
+
+.social-link:hover ion-icon {
+  color: #5582FF;
 }
 
 
