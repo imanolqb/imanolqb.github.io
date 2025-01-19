@@ -1,4 +1,9 @@
 {
+    "job-title": "Computer Engineering Student",
+    "about-navbar": "About",
+    "resume-navbar": "Resume",
+    "portfolio-navbar": "Portfolio",
+    "contact-navbar": "Contact",
     "about-title": "About me",
     "about-text": "&nbsp;&nbsp;&nbsp;&nbsp;Born in Gran Canaria, I completed my Secondary Education and Baccalaureate at <em>José Arencibia Gil High School</em>. After passing the university entrance exam and being uncertain about my next step, I decided to pursue a Bachelor’s Degree in Computer Engineering at the <em>University of Las Palmas de Gran Canaria</em>. My interest in new technologies and the methodologies applied to everyday situations and scientific purposes inspired this decision.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Throughout these years, I have developed a strong passion for learning and growing in various areas, particularly in software development and the adoption of programming best practices.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;During my final year of studies, I had the opportunity to undertake an internship at <em>Aplicaciones Informáticas Domingo Alonso</em>, the parent company of the <em>Domingo Alonso</em> automotive group. During this experience, I contributed to the development of advanced backend features using modern technologies such as .NET.",
     "service-title": "What I'm doing",
@@ -9,5 +14,6 @@
     "service-software-development-title": "Software development",
     "service-software-development-text": "Interested in the field of software development. Continuously learning and applying new technologies to solve complex problems and improve user experiences.",
     "service-keep-investigating-title": "Keep investigating!",
-    "service-keep-investigating-text": "Conducting thorough research to provide high-quality insights and information."
+    "service-keep-investigating-text": "Conducting thorough research to provide high-quality insights and information.",
+    "experience-title": "Academic And Professional Experience"
   }
