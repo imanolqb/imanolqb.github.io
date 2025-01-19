@@ -157,3 +157,25 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+
+// Language change functionality
+const langButtons = document.querySelectorAll('.lang-btn');
+
+langButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const lang = button.getAttribute('data-lang');
+    changeLanguage(lang);
+  });
+});
+
+const changeLanguage = (lang) => {
+  fetch(`./translations/translations_${lang}.json`)
+    .then(response => response.json())
+    .then(data => {
+      document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        element.innerHTML = data[key];
+      });
+    })
+    .catch(error => console.error('Error loading language file:', error));
+};

@@ -1,0 +1,13 @@
+{
+    "about-title": "À propos de moi",
+    "about-text": "&nbsp;&nbsp;&nbsp;&nbsp;Né à Gran Canaria, j'ai terminé mon enseignement secondaire et mon baccalauréat au lycée José Arencibia Gil. Après avoir réussi l'examen d'entrée à l'université et ne pas être sûr de mon prochain pas, j'ai décidé de poursuivre un baccalauréat en ingénierie informatique à l'Université de Las Palmas de Gran Canaria. Mon intérêt pour les nouvelles technologies et les méthodologies appliquées aux situations quotidiennes et aux objectifs scientifiques a inspiré cette décision.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Au cours de ces années, j'ai développé une grande passion pour l'apprentissage et la croissance dans divers domaines, en particulier dans le développement de logiciels et l'adoption des meilleures pratiques de programmation.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Au cours de ma dernière année d'études, j'ai eu l'opportunité de faire un stage chez Aplicaciones Informáticas Domingo Alonso, la société mère du groupe automobile Domingo Alonso. Au cours de cette expérience, j'ai contribué au développement de fonctionnalités avancées de backend en utilisant des technologies modernes telles que .NET.",
+    "service-title": "Ce que je fais",
+    "service-studying-title": "Étudier",
+    "service-studying-text": "Participer à un apprentissage continu et acquérir de nouvelles compétences pour rester à jour avec les dernières tendances, connaissances et technologies.",
+    "service-best-practices-title": "Meilleures pratiques",
+    "service-best-practices-text": "Toujours s'efforcer de suivre les meilleures pratiques en développement web. Cela inclut l'écriture de code propre et l'utilisation du contrôle de version.",
+    "service-software-development-title": "Développement de logiciels",
+    "service-software-development-text": "Intéressé par le domaine du développement de logiciels. Apprendre et appliquer continuellement de nouvelles technologies pour résoudre des problèmes complexes et améliorer les expériences des utilisateurs.",
+    "service-keep-investigating-title": "Continuons à enquêter !",
+    "service-keep-investigating-text": "Mener des recherches approfondies pour fournir des informations et des connaissances de haute qualité."
+  }

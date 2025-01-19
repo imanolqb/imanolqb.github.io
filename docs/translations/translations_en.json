@@ -1,0 +1,13 @@
+{
+    "about-title": "About me",
+    "about-text": "&nbsp;&nbsp;&nbsp;&nbsp;Born in Gran Canaria, I completed my Secondary Education and Baccalaureate at José Arencibia Gil High School. After passing the university entrance exam and being uncertain about my next step, I decided to pursue a Bachelor’s Degree in Computer Engineering at the University of Las Palmas de Gran Canaria. My interest in new technologies and the methodologies applied to everyday situations and scientific purposes inspired this decision.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Throughout these years, I have developed a strong passion for learning and growing in various areas, particularly in software development and the adoption of programming best practices.<br><br>&nbsp;&nbsp;&nbsp;&nbsp;During my final year of studies, I had the opportunity to undertake an internship at Aplicaciones Informáticas Domingo Alonso, the parent company of the Domingo Alonso automotive group. During this experience, I contributed to the development of advanced backend features using modern technologies such as .NET.",
+    "service-title": "What I'm doing",
+    "service-studying-title": "Studying",
+    "service-studying-text": "Engaging in continuous learning and acquiring new skills to stay updated with the latest trends, knowledge and technologies.",
+    "service-best-practices-title": "Best practices",
+    "service-best-practices-text": "Always striving to follow best practices in web development. This includes writing clean code and using version control.",
+    "service-software-development-title": "Software development",
+    "service-software-development-text": "Interested in the field of software development. Continuously learning and applying new technologies to solve complex problems and improve user experiences.",
+    "service-keep-investigating-title": "Keep investigating!",
+    "service-keep-investigating-text": "Conducting thorough research to provide high-quality insights and information."
+  }
