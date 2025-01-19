@@ -25,49 +25,50 @@
 
   --bg-gradient-onyx: linear-gradient(
     to bottom right, 
-    hsl(240, 1%, 25%) 3%, 
-    hsl(0, 0%, 19%) 97%
+    #E3F2FD 3%, 
+    #BBDEFB 97%
   );
   --bg-gradient-jet: linear-gradient(
     to bottom right, 
-    hsla(240, 1%, 18%, 0.251) 0%, 
-    hsla(240, 2%, 11%, 0) 100%
-  ), hsl(240, 2%, 13%);
+    rgba(187, 222, 251, 0.251) 0%, 
+    rgba(187, 222, 251, 0) 100%
+  ), #BBDEFB;
   --bg-gradient-yellow-1: linear-gradient(
     to bottom right, 
-    hsl(45, 100%, 71%) 0%, 
-    hsla(36, 100%, 69%, 0) 50%
+    #90CAF9 0%, 
+    rgba(100, 181, 246, 0) 50%
   );
   --bg-gradient-yellow-2: linear-gradient(
     135deg, 
-    hsla(45, 100%, 71%, 0.251) 0%, 
-    hsla(35, 100%, 68%, 0) 59.86%
-  ), hsl(240, 2%, 13%);
+    rgba(100, 181, 246, 0.251) 0%, 
+    rgba(33, 150, 243, 0) 59.86%
+  ), #2196F3;
   --border-gradient-onyx: linear-gradient(
     to bottom right, 
-    hsl(0, 0%, 25%) 0%, 
-    hsla(0, 0%, 25%, 0) 50%
+    #1E88E5 0%, 
+    rgba(30, 136, 229, 0) 50%
   );
   --text-gradient-yellow: linear-gradient(
     to right, 
-    hsl(45, 100%, 72%), 
-    hsl(35, 100%, 68%)
+    #448AFF, 
+    #2979FF
   );
 
   /* solid */
 
-  --jet: hsl(0, 0%, 22%);
-  --onyx: hsl(240, 1%, 17%);
-  --eerie-black-1: hsl(240, 2%, 13%);
-  --eerie-black-2: hsl(240, 2%, 12%);
-  --smoky-black: hsl(0, 0%, 7%);
-  --white-1: hsl(0, 0%, 100%);
-  --white-2: hsl(0, 0%, 98%);
-  --orange-yellow-crayola: hsl(45, 100%, 72%);
-  --vegas-gold: hsl(45, 54%, 58%);
-  --light-gray: hsl(0, 0%, 84%);
-  --light-gray-70: hsla(0, 0%, 84%, 0.7);
-  --bittersweet-shimmer: hsl(0, 43%, 51%);
+  --jet: #1976D2;
+  --onyx: #1565C0;
+  --eerie-black-1: #0D47A1;
+  --eerie-black-2: #a6c6f8;
+  --smoky-black: #448AFF;
+  /* --white-1: #2979FF; */
+  --white-1: #ffffff;
+  --white-2: #2962FF;
+  --orange-yellow-crayola: #E3F2FD;
+  --vegas-gold: #BBDEFB;
+  --light-gray: #000000;
+  --light-gray-70: #000000;
+  --bittersweet-shimmer: #64B5F6;
 
   /**
    * typography
@@ -292,6 +293,10 @@ article.active {
   z-index: -1;
 }
 
+.social-link ion-icon {
+  color: #000000;
+}
+
 
 
 
@@ -459,7 +464,7 @@ main {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: hsla(240, 1%, 17%, 0.75);
+  background: #2962FF;
   backdrop-filter: blur(10px);
   border: 1px solid var(--jet);
   border-radius: 12px 12px 0 0;
@@ -802,7 +807,7 @@ main {
 }
 
 .timeline-list span {
-  color: var(--vegas-gold);
+  color: var(--light-gray-70);
   font-weight: var(--fw-400);
   line-height: 1.6;
 }
