@@ -105,14 +105,84 @@
     </div>
   </section>
 
+
+
+
+
+
   <section class="data-visualization">
     <h2><i class="fas fa-chart-pie"></i> Interactive Visualizations</h2>
-    <p>Dynamic graphs and simulations will demonstrate the model's predictive capabilities:</p>
-    <div class="visualization-placeholder">
-      <p><i class="fas fa-spinner fa-spin"></i> Visualization components will be implemented during Phase 6 of the project</p>
-      <p>Expected features include time-series analysis, spatial distribution maps, and scenario comparison tools</p>
+
+    <div class="visualization-panel">
+      <!-- Panel de selección izquierdo -->
+      <div class="viz-selector">
+        <div class="viz-option active" data-viz="correlation">
+          <i class="fas fa-fire"></i>
+          <span>Correlation Heatmap</span>
+        </div>
+        <div class="viz-option" data-viz="phytoplankton">
+          <i class="fas fa-seedling"></i>
+          <span>Phytoplankton Composition</span>
+        </div>
+        <div class="viz-option" data-viz="timeseries">
+          <i class="fas fa-chart-line"></i>
+          <span>Time Series Analysis</span>
+        </div>
+        <div class="viz-option" data-viz="spatial">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Spatial Distribution</span>
+        </div>
+        <div class="viz-option" data-viz="scenarios">
+          <i class="fas fa-project-diagram"></i>
+          <span>Scenario Comparison</span>
+        </div>
+      </div>
+
+      <!-- Área de visualización derecha -->
+      <div class="viz-display">
+        <!-- Visualización activa -->
+        <div class="viz-content active" id="correlation-viz">
+          <iframe src="data-visualization/correlation_map.html"
+                  class="plotly-viz"></iframe>
+        </div>
+
+        <div class="viz-content" id="phytoplankton-viz">
+          <iframe src="data-visualization/phytoplankton_composition.html"
+                  class="plotly-viz"></iframe>
+        </div>
+
+        <!-- Visualizaciones pendientes -->
+        <div class="viz-content" id="timeseries-viz">
+          <div class="viz-placeholder">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Time Series Analysis visualization coming soon</p>
+            <p>This will show temporal patterns in primary production</p>
+          </div>
+        </div>
+
+        <div class="viz-content" id="spatial-viz">
+          <div class="viz-placeholder">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Spatial Distribution visualization coming soon</p>
+            <p>Geographic representation of variables across the study area</p>
+          </div>
+        </div>
+
+        <div class="viz-content" id="scenarios-viz">
+          <div class="viz-placeholder">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Scenario Comparison visualization coming soon</p>
+            <p>Comparative analysis under different environmental conditions</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+
+
+
+
 
   <section>
     <h2><i class="fas fa-university"></i> Academic Context</h2>
@@ -125,4 +195,70 @@
   </section>
 </div>
 </body>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const vizOptions = document.querySelectorAll('.viz-option');
+
+    vizOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        // Remover clase active de todas las opciones
+        vizOptions.forEach(opt => opt.classList.remove('active'));
+
+        // Añadir clase active a la opción seleccionada
+        this.classList.add('active');
+
+        // Ocultar todas las visualizaciones
+        document.querySelectorAll('.viz-content').forEach(viz => {
+          viz.classList.remove('active');
+        });
+
+        // Mostrar la visualización correspondiente
+        const vizId = this.getAttribute('data-viz') + '-viz';
+        document.getElementById(vizId).classList.add('active');
+      });
+    });
+  });
+
+
+  // Manejo de visualizaciones Plotly
+  document.addEventListener('DOMContentLoaded', function() {
+    function resizePlotlyViz() {
+      const activeViz = document.querySelector('.viz-content.active');
+      if (activeViz) {
+        const iframe = activeViz.querySelector('.plotly-viz');
+        if (iframe) {
+          // Calcula tamaño cuadrado basado en el ancho disponible
+          const containerWidth = activeViz.clientWidth;
+          iframe.style.height = containerWidth + 'px';
+
+          // Ajusta el contenido del iframe si es accesible
+          try {
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            if (iframeDoc) {
+              const plot = iframeDoc.querySelector('.js-plotly-plot');
+              if (plot) {
+                plot.style.width = '100%';
+                plot.style.height = '100%';
+              }
+            }
+          } catch (e) {
+            // Seguridad del navegador puede prevenir acceso al iframe
+          }
+        }
+      }
+    }
+
+    // Ejecutar al cargar y al redimensionar
+    resizePlotlyViz();
+    window.addEventListener('resize', resizePlotlyViz);
+
+    // También ajustar cuando cambie de visualización
+    const vizOptions = document.querySelectorAll('.viz-option');
+    vizOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        setTimeout(resizePlotlyViz, 100); // Pequeño retardo para permitir la transición
+      });
+    });
+  });
+</script>
 </html>

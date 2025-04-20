@@ -1,9 +1,10 @@
 import plotly.express as px
 import pandas as pd
 
-# Cargar datos desde TSV en URL
+# Cargar datos desde CSV en URL
 url = "https://storage.googleapis.com/datasets-tfg-imanol/final_combined_with_gridid_v3.csv"
-df = pd.read_csv(url)
+file_path = r"C:\Users\imano\Desktop\4o CARRERA\TFG\cuadernos\final_combined_with_gridid_v3.csv"
+df = pd.read_csv(file_path)
 
 # Seleccionar columnas
 columns_to_correlate = ['CHL', 'DIATO', 'DINO', 'GREEN', 'HAPTO', 'MICRO',
@@ -26,13 +27,13 @@ fig = px.imshow(
     y=corr_matrix.columns
 )
 
-# Mejorar el diseño
 fig.update_layout(
     autosize=True,
-    height=800,
-    margin=dict(l=100, r=100, t=100, b=100),
-    xaxis=dict(tickangle=45),
-    title_font=dict(size=24)
+    margin=dict(l=20, r=20, t=40, b=20, pad=0), # Márgenes mínimos
+    height=600, # Altura inicial
+    width=600,  # Ancho inicial
+    paper_bgcolor='rgba(0,0,0,0)', # Fondo transparente
+    plot_bgcolor='rgba(0,0,0,0)'    # Fondo transparente
 )
 
 # Guardar como HTML interactivo
