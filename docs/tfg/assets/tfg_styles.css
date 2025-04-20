@@ -1,0 +1,254 @@
+:root {
+    --primary: #006994;
+    --secondary: #00b4d8;
+    --accent: #90e0ef;
+    --dark: #023047;
+    --light: #caf0f8;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('waves-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 15px;
+    padding: 2.5rem;
+    max-width: 1100px;
+    margin: 2rem auto;
+    box-shadow: 0 10px 30px rgba(0, 32, 63, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: var(--secondary);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: center;
+}
+
+h2 i {
+    margin-right: 0.8rem;
+    color: var(--secondary);
+}
+
+p {
+    margin-bottom: 1.2rem;
+}
+
+section {
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.hero {
+    text-align: center;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero p.subtitle {
+    font-size: 1.2rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+ul {
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+li::before {
+    content: "•";
+    color: var(--secondary);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.tech-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid var(--secondary);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tech-card h3 {
+    color: var(--primary);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+}
+
+.tech-card h3 i {
+    margin-right: 0.5rem;
+}
+
+.data-visualization {
+    background: linear-gradient(135deg, rgba(0, 105, 148, 0.1) 0%, rgba(0, 180, 216, 0.1) 100%);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    margin: 3rem 0;
+    border: 2px dashed var(--secondary);
+    position: relative;
+}
+
+.data-visualization h2 {
+    margin-top: 0;
+}
+
+.visualization-placeholder {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    margin: 1.5rem 0;
+    color: var(--dark);
+    font-style: italic;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--secondary);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--secondary);
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: var(--secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    border-bottom: 1px dotted var(--secondary);
+    padding-bottom: 2px;
+}
+
+a:hover {
+    color: var(--secondary);
+    border-bottom-style: solid;
+}
+
+.university-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.university-link i {
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.university-link:hover i {
+    transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+}
