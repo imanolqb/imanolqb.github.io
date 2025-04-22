@@ -1,11 +1,7 @@
 'use strict';
 
-
-
 // element toggle function
 const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
-
-
 
 // sidebar variables
 const sidebar = document.querySelector("[data-sidebar]");
@@ -13,8 +9,6 @@ const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 
 // sidebar toggle functionality for mobile
 sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
 
 // testimonials variables
 const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
@@ -134,8 +128,6 @@ for (let i = 0; i < formInputs.length; i++) {
   });
 }
 
-
-
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
@@ -157,25 +149,3 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
-
-// Language change functionality
-const langButtons = document.querySelectorAll('.lang-btn');
-
-langButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const lang = button.getAttribute('data-lang');
-    changeLanguage(lang);
-  });
-});
-
-const changeLanguage = (lang) => {
-  fetch(`./translations/translations_${lang}.json`)
-    .then(response => response.json())
-    .then(data => {
-      document.querySelectorAll('[data-translate]').forEach(element => {
-        const key = element.getAttribute('data-translate');
-        element.innerHTML = data[key];
-      });
-    })
-    .catch(error => console.error('Error loading language file:', error));
-};
