@@ -14,8 +14,7 @@ export const navigationItems: NavigationItem[] = [
   { id: 'about', route: 'about' },
   { id: 'resume', route: 'resume' },
   { id: 'portfolio', route: 'portfolio' },
-  { id: 'contact', route: 'contact' },
-  { id: 'tfg', route: 'tfg' }
+  { id: 'contact', route: 'contact' }
 ];
 
 export const childRoutes: ChildRouteDefinition[] = navigationItems.map((item) => ({

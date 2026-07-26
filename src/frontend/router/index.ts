@@ -5,14 +5,12 @@ import ContactView from '@/frontend/views/ContactView.vue';
 import HomeView from '@/frontend/views/HomeView.vue';
 import PortfolioView from '@/frontend/views/PortfolioView.vue';
 import ResumeSection from '@/frontend/views/ResumeSection.vue';
-import TfgView from '@/frontend/views/TfgView.vue';
 
 const routeComponents = {
   about: AboutView,
   resume: ResumeSection,
   portfolio: PortfolioView,
-  contact: ContactView,
-  tfg: TfgView
+  contact: ContactView
 };
 
 const router = createRouter({
