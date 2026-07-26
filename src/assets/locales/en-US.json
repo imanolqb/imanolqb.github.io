@@ -20,7 +20,8 @@
     "text": {
       "p1": "Born in Gran Canaria, I completed my Secondary Education and Baccalaureate at José Arencibia Gil High School. After passing the university entrance exam and being uncertain about my next step, I decided to pursue a Bachelor’s Degree in Computer Engineering at the University of Las Palmas de Gran Canaria. My interest in new technologies and the methodologies applied to everyday situations and scientific purposes inspired this decision.",
       "p2": "Throughout these years, I have developed a strong passion for learning and growing in various areas, particularly in software development and the adoption of programming best practices.",
-      "p3": "During my final year of studies, I had the opportunity to undertake an internship at <i>Aplicaciones Informáticas Domingo Alonso</i>, the parent company of the Domingo Alonso automotive group. During this experience, I contributed to the development of advanced backend features using modern technologies such as .NET."
+      "p3": "During my final year of studies, I had the opportunity to undertake an internship at Aplicaciones Informáticas Domingo Alonso, the parent company of the Domingo Alonso automotive group. During this experience, I contributed to the development of advanced backend features using modern technologies such as .NET.",
+      "p4": "I completed my studies in Computer Engineering with a Final Degree Project focused on computational science, where I developed predictive models applied to oceanic data. After this academic stage, I rejoined Aplicaciones Informáticas Domingo Alonso as an Associate (Junior Software Developer), contributing to the company’s initiative to migrate its SIMA product to Blazor technology, supporting the modernization and evolution of the platform."
     },
     "services": {
       "title": "What I'm doing",
@@ -84,7 +85,7 @@
       "aida": {
         "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
         "position": "Junior Software Developer",
-        "date": "sep. 2025 - Present",
+        "date": "aug. 2025 - Present",
         "description": "Working as a Junior Software Developer at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), focusing on backend development and contributing to the creation of advanced functionalities for the automotive group.",
         "technologies": "Technologies: .NET, C#, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
       }
@@ -94,7 +95,7 @@
     "title": "Portfolio",
     "types": {
       "all": "All",
-      "web": "Web Devolopment",
+      "web": "Web Development",
       "applications": "Applications",
       "projects": "Projects"
     }

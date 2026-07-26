@@ -20,7 +20,8 @@
     "text": {
       "p1": "Nacido en Gran Canaria, completé la Educación Secundaria Obligatoria y el Bachillerato en el Instituto José Arencibia Gil. Tras superar la prueba de acceso a la universidad y sin tener aún una decisión clara sobre mi futuro, opté por cursar el Grado en Ingeniería Informática en la Universidad de Las Palmas de Gran Canaria. Mi interés por las nuevas tecnologías y las metodologías aplicadas tanto en situaciones cotidianas como en el ámbito científico fue el motor que me llevó a esta decisión.",
       "p2": "Durante estos años, he cultivado una gran motivación por aprender y desarrollarme en diversas áreas, especialmente en el ámbito del desarrollo de software y en la adquisición de buenas prácticas de programación.",
-      "p3": "En mi último año de carrera, tuve la oportunidad de realizar las prácticas curriculares en <i>Aplicaciones Informáticas Domingo Alonso</i>, empresa matriz del grupo automovilístico Domingo Alonso. Durante esta experiencia, contribuí al desarrollo de funcionalidades avanzadas en proyectos de backend utilizando tecnologías modernas como .NET."
+      "p3": "En mi último año de carrera, tuve la oportunidad de realizar las prácticas curriculares en Aplicaciones Informáticas Domingo Alonso, empresa matriz del grupo automovilístico Domingo Alonso. Durante esta experiencia, contribuí al desarrollo de funcionalidades avanzadas en proyectos de backend utilizando tecnologías modernas como .NET.",
+      "p4": "He finalizado mis estudios en Ingeniería Informática con un Trabajo de Fin de Grado orientado a la ciencia computacional, en el que desarrollé modelos predictivos aplicados a datos oceánicos. Tras esta etapa académica, me incorporé nuevamente a Aplicaciones Informáticas Domingo Alonso como Associate (Junior Software Developer), participando en la iniciativa de migrar su producto SIMA a la tecnología Blazor, contribuyendo así a la modernización y evolución de la plataforma."
     },
     "services": {
       "title": "Lo que estoy haciendo",
@@ -83,7 +84,7 @@
         "aida": {
           "company": "Aplicaciones Informáticas Domingo Alonso",
           "position": "Desarrollador de Software Junior",
-          "date": "sep. 2025 - Presente",
+          "date": "ago. 2025 - Presente",
           "description": "Trabajando como Desarrollador de Software Junior en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), centrándose en el desarrollo backend y contribuyendo a la creación de funcionalidades avanzadas para el grupo de automoción.",
           "technologies": "Tecnologías: .NET, C#, SQL Server, Git, Agile"
         }

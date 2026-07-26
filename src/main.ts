@@ -1,9 +1,9 @@
-import './assets/main.css'
+import './frontend/styles/main.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import i18n from './assets/i18n'
-import App from './App.vue'
-import router from './router'
+import i18n from './frontend/i18n'
+import App from './frontend/App.vue'
+import router from './frontend/router'
 import { IonicVue } from '@ionic/vue';
 
 const app = createApp(App)
