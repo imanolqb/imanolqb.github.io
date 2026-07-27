@@ -1,6 +1,5 @@
 import { watch } from 'vue';
 import type { Router } from 'vue-router';
-import type { NavigationRouteName } from '@/content/app/navigation';
 import { defaultSeo, routeSeo, siteUrl } from '@/content/app/site';
 
 interface I18nLike {
@@ -26,7 +25,7 @@ function upsertMeta(selector: string, attributeName: 'name' | 'property', attrib
 
 function getRouteSeo(routeName: unknown) {
   if (typeof routeName === 'string' && routeName in routeSeo) {
-    return routeSeo[routeName as NavigationRouteName];
+    return routeSeo[routeName];
   }
 
   return defaultSeo;

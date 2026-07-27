@@ -36,6 +36,10 @@
     "contact": {
       "title": "Contact | Imanol Quintero Bermúdez",
       "description": "Contact details and message form for Imanol Quintero Bermúdez."
+    },
+    "planning_poker": {
+      "title": "Planning Poker",
+      "description": "Planning Poker room for agile estimation sessions."
     }
   },
   "about": {

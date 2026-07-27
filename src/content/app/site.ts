@@ -1,5 +1,3 @@
-import type { NavigationRouteName } from '@/content/app/navigation';
-
 export interface SeoDefinition {
   titleKey: string;
   descriptionKey: string;
@@ -12,7 +10,7 @@ export const defaultSeo: SeoDefinition = {
   descriptionKey: 'seo.default.description'
 };
 
-export const routeSeo: Record<NavigationRouteName, SeoDefinition> = {
+export const routeSeo: Record<string, SeoDefinition> = {
   about: {
     titleKey: 'seo.about.title',
     descriptionKey: 'seo.about.description'
@@ -28,5 +26,13 @@ export const routeSeo: Record<NavigationRouteName, SeoDefinition> = {
   contact: {
     titleKey: 'seo.contact.title',
     descriptionKey: 'seo.contact.description'
+  },
+  'planning-poker': {
+    titleKey: 'seo.planning_poker.title',
+    descriptionKey: 'seo.planning_poker.description'
+  },
+  'planning-poker-room': {
+    titleKey: 'seo.planning_poker.title',
+    descriptionKey: 'seo.planning_poker.description'
   }
 };
