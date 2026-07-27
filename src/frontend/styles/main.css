@@ -2830,6 +2830,43 @@ textarea.form-input {
   }
 }
 
+/* Layout fixes after global CSS consolidation */
+.sidebar-info_more {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-list {
+  align-items: stretch;
+}
+
+.project-item {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.project-item > .project-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contacts-list .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 100%;
+}
+
+.contacts-list .contact-info :is(.contact-link, time, address, span) {
+  display: block;
+  color: var(--white-2);
+  font-size: var(--fs-7);
+  line-height: 1.4;
+}
+
 /* .\src\frontend\components\resume\EducationSection.vue */
 .timeline {
   margin-bottom: 30px;

@@ -1,6 +1,6 @@
 <template>
-  <li class="experience-item">
-    <a :href="url" target="_blank" rel="noopener noreferrer">
+  <li class="project-item">
+    <a :href="url" target="_blank" rel="noopener noreferrer" class="project-link">
       <div class="image-container">
         <img :src="icon" :alt="alt" class="project-image">
         <div class="project-overlay">

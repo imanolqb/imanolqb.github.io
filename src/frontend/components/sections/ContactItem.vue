@@ -1,5 +1,5 @@
 <template>
-  <li class="contact">
+  <li class="contact-item">
     <div class="icon-box">
       <ion-icon :icon="icon" class="ion-icon"></ion-icon>
     </div>
