@@ -14,6 +14,28 @@
     "contact-location-title": "LUGAR DE RESIDENCIA",
     "contact-location": "Telde, Gran Canaria, Islas Canarias"
   },
+  "seo": {
+    "default": {
+      "title": "Imanol Quintero Bermúdez | Perfil de Ingeniero Informático",
+      "description": "Página personal de Imanol Quintero Bermúdez, Ingeniero Informático y Desarrollador de Software Junior."
+    },
+    "about": {
+      "title": "Sobre mí | Imanol Quintero Bermúdez",
+      "description": "Conoce la trayectoria, experiencia profesional e intereses de Imanol Quintero Bermúdez en desarrollo de software."
+    },
+    "resume": {
+      "title": "Currículum | Imanol Quintero Bermúdez",
+      "description": "Educación, experiencia y CV descargable de Imanol Quintero Bermúdez."
+    },
+    "portfolio": {
+      "title": "Portfolio | Imanol Quintero Bermúdez",
+      "description": "Selección de proyectos de desarrollo de software, inteligencia artificial y ámbito académico de Imanol Quintero Bermúdez."
+    },
+    "contact": {
+      "title": "Contacto | Imanol Quintero Bermúdez",
+      "description": "Datos de contacto y formulario de mensaje para Imanol Quintero Bermúdez."
+    }
+  },
   "about": {
     "title": "Sobre Mí",
     "text": {
@@ -91,15 +113,33 @@
   },
   "portfolio": {
     "title": "Portfolio",
+    "filter_label": "Filtrar proyectos del portfolio",
     "types": {
       "all": "Todo",
       "web": "Desarrollo Web",
       "applications": "Aplicaciones",
       "projects": "Proyectos"
+    },
+    "projects": {
+      "fsi-search": {
+        "title": "Proyecto 1 FSI",
+        "description": "Algoritmos de búsqueda no informada para recorrer o buscar elementos ponderados en un grafo."
+      },
+      "fsi-neural-network": {
+        "title": "Proyecto 2 FSI",
+        "description": "Desarrollo de una red neuronal efectiva para clasificar conjuntos de imágenes."
+      },
+      "tfg-oceanographic-data": {
+        "title": "TFG Datos Oceanográficos",
+        "description": "Desarrollo de una red neuronal para estimar la Producción Primaria Neta (NPP) del océano usando datos oceanográficos."
+      }
     }
   },
   "contact": {
     "title": "Contacto",
+    "map": {
+      "title": "Mapa centrado en Telde, Gran Canaria"
+    },
     "contact-form": {
       "title": "Contáctame",
       "name": "Nombre Completo",

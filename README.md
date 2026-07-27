@@ -7,23 +7,48 @@ Proyecto personal construido con Vue 3, Vite, TypeScript, Pinia, Vue Router e Io
 ```text
 src/
   main.ts                 # Entrada de Vite, monta la app Vue
+  app/                    # Configuración de aplicación y layout de rutas
+    App.vue               # Layout principal
+    HomeView.vue          # Contenedor del router-view con nombre
+    i18n.ts               # Configuración de vue-i18n
+    router/               # Configuración de Vue Router
   assets/                 # Imágenes, iconos y traducciones estáticas
-  backend/                # Lógica TypeScript y datos no acoplados a Vue
+  content/                # Datos, configuración y lógica no acoplada a Vue
     about/                # Servicios y experiencia
     app/                  # Navegación y configuración de rutas
     i18n/                 # Idiomas disponibles y locale por defecto
     portfolio/            # Filtros y proyectos
     resume/               # Resolución del CV por idioma
-  frontend/               # Capa Vue
-    App.vue               # Layout principal
-    components/           # Componentes visuales
-    router/               # Configuración de Vue Router
-    stores/               # Stores de Pinia
-    styles/main.css       # Único CSS global de la aplicación
-    views/                # Vistas renderizadas por ruta
+  features/               # Pantallas y componentes agrupados por dominio
+    about/
+    contact/
+    portfolio/
+    resume/
+    tfg/
+  shared/                 # Piezas reutilizables entre features
+    components/           # Componentes comunes y de layout
+    composables/          # Composables compartidos
+    styles/               # Capas CSS globales
+    types/                # Tipos compartidos
 ```
 
-La separación actual usa `backend/` como capa de lógica, datos y configuración TypeScript. `frontend/` queda centrado en Vue: vistas, componentes, router, stores y estilos.
+La separación actual usa `content/` como capa de datos y configuración no acoplada a Vue. `features/` agrupa las pantallas por dominio, `shared/` contiene piezas reutilizables y `app/` concentra el arranque de la aplicación.
+
+## Estilos
+
+```text
+src/shared/styles/
+  main.css                # Manifiesto de imports
+  tokens.css              # Variables de diseño
+  controls.css            # Controles globales pequeños
+  reset.css               # Reset global
+  base.css                # Estilos reutilizados base
+  layout.css              # Layout principal, sidebar y navegación legacy
+  features.css            # Bloques legacy por sección
+  responsive.css          # Media queries legacy
+```
+
+Los estilos específicos de componentes y vistas viven en bloques `<style scoped>` dentro de sus archivos `.vue`.
 
 ## Arranque local
 
@@ -49,3 +74,17 @@ En PowerShell:
 ```powershell
 npm.cmd run build
 ```
+
+## Validación
+
+```sh
+npm run check
+```
+
+Actualmente `check` ejecuta el build de producción. Es el punto de entrada para ampliar después con typecheck, lint y tests sin cambiar el flujo de CI.
+
+## Deploy
+
+El despliegue se realiza con GitHub Actions desde la rama configurada en `.github/workflows/deploy.yml`. El workflow instala dependencias, ejecuta `npm run build` y publica el contenido generado en `dist/` mediante GitHub Pages.
+
+La carpeta `docs/` no forma parte de la estrategia de publicación y está ignorada para evitar mantener builds generadas en el repositorio.

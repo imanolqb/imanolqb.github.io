@@ -14,6 +14,28 @@
     "contact-location-title": "EMPLACEMENT",
     "contact-location": "Telde, Grande Canarie, Îles Canaries"
   },
+  "seo": {
+    "default": {
+      "title": "Imanol Quintero Bermúdez | Profil d'ingénieur informatique",
+      "description": "Site personnel d'Imanol Quintero Bermúdez, ingénieur informatique et développeur logiciel junior."
+    },
+    "about": {
+      "title": "À propos | Imanol Quintero Bermúdez",
+      "description": "Découvrez le parcours, l'expérience professionnelle et les intérêts d'Imanol Quintero Bermúdez dans le développement logiciel."
+    },
+    "resume": {
+      "title": "Résumé | Imanol Quintero Bermúdez",
+      "description": "Formation, expérience et CV téléchargeable d'Imanol Quintero Bermúdez."
+    },
+    "portfolio": {
+      "title": "Portfolio | Imanol Quintero Bermúdez",
+      "description": "Sélection de projets de développement logiciel, d'intelligence artificielle et académiques d'Imanol Quintero Bermúdez."
+    },
+    "contact": {
+      "title": "Contact | Imanol Quintero Bermúdez",
+      "description": "Coordonnées et formulaire de contact pour Imanol Quintero Bermúdez."
+    }
+  },
   "about": {
     "title": "À Propos De Moi",
     "text": {
@@ -92,15 +114,33 @@
   },
   "portfolio": {
     "title": "Portfolio",
+    "filter_label": "Filtrer les projets du portfolio",
     "types": {
       "all": "Tous",
       "web": "Développement Web",
       "applications": "Applications",
       "projects": "Projets"
+    },
+    "projects": {
+      "fsi-search": {
+        "title": "Projet 1 FSI",
+        "description": "Algorithmes de recherche non informée pour parcourir ou rechercher des éléments pondérés dans un graphe."
+      },
+      "fsi-neural-network": {
+        "title": "Projet 2 FSI",
+        "description": "Développement d'un réseau neuronal efficace pour classifier des ensembles d'images."
+      },
+      "tfg-oceanographic-data": {
+        "title": "TFG Données Océanographiques",
+        "description": "Développement d'un réseau neuronal pour estimer la Production Primaire Nette (NPP) de l'océan à partir de données océanographiques."
+      }
     }
   },
   "contact": {
     "title": "Contact",
+    "map": {
+      "title": "Carte centrée sur Telde, Grande Canarie"
+    },
     "contact-form": {
       "title": "Contactez-moi",
       "name": "Name Complet",

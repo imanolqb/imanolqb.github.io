@@ -14,6 +14,28 @@
     "contact-location-title": "LOCATION",
     "contact-location": "Telde, Gran Canaria, Canary Islands"
   },
+  "seo": {
+    "default": {
+      "title": "Imanol Quintero Bermúdez | Computer Engineer Profile",
+      "description": "Personal website of Imanol Quintero Bermúdez, Computer Engineer and Junior Software Developer."
+    },
+    "about": {
+      "title": "About | Imanol Quintero Bermúdez",
+      "description": "Learn about Imanol Quintero Bermúdez, his background, professional experience, and interests in software development."
+    },
+    "resume": {
+      "title": "Resume | Imanol Quintero Bermúdez",
+      "description": "Education, experience, and downloadable CV for Imanol Quintero Bermúdez."
+    },
+    "portfolio": {
+      "title": "Portfolio | Imanol Quintero Bermúdez",
+      "description": "Selected software development, artificial intelligence, and academic projects by Imanol Quintero Bermúdez."
+    },
+    "contact": {
+      "title": "Contact | Imanol Quintero Bermúdez",
+      "description": "Contact details and message form for Imanol Quintero Bermúdez."
+    }
+  },
   "about": {
     "title": "About Me",
     "text": {
@@ -92,15 +114,33 @@
   },
   "portfolio": {
     "title": "Portfolio",
+    "filter_label": "Filter portfolio projects",
     "types": {
       "all": "All",
       "web": "Web Development",
       "applications": "Applications",
       "projects": "Projects"
+    },
+    "projects": {
+      "fsi-search": {
+        "title": "Project 1 FSI",
+        "description": "Uninformed search algorithms for traversing or searching for weighted elements in a graph."
+      },
+      "fsi-neural-network": {
+        "title": "Project 2 FSI",
+        "description": "Development of an effective neural network for classifying image sets."
+      },
+      "tfg-oceanographic-data": {
+        "title": "TFG Oceanographic Data",
+        "description": "Development of a neural network for estimating the Net Primary Production (NPP) of the ocean using oceanographic data."
+      }
     }
   },
   "contact": {
     "title": "Contact",
+    "map": {
+      "title": "Map centered on Telde, Gran Canaria"
+    },
     "contact-form": {
       "title": "Contact Me",
       "name": "Full Name",

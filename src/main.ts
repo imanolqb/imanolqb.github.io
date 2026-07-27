@@ -1,9 +1,10 @@
-import './frontend/styles/main.css'
+import './shared/styles/main.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import i18n from './frontend/i18n'
-import App from './frontend/App.vue'
-import router from './frontend/router'
+import i18n from './app/i18n'
+import App from './app/App.vue'
+import router from './app/router'
+import { syncDocumentMetadata } from './app/seo'
 import { IonicVue } from '@ionic/vue';
 import { addIcons } from 'ionicons';
 import { closeOutline } from 'ionicons/icons';
@@ -18,5 +19,7 @@ app.use(createPinia())
 app.use(i18n)
 app.use(router)
 app.use(IonicVue)
+
+syncDocumentMetadata(router, i18n)
 
 app.mount('#app')
