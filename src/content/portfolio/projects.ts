@@ -1,6 +1,7 @@
 import project1Image from '@/assets/images/blog-4.jpg';
 import project2Image from '@/assets/images/blog-5.jpg';
 import tfgImage from '@/assets/images/TFGimage.png';
+import tfmImage from '@/assets/images/ABM_schema.png';
 
 export type PortfolioFilterValue = 'all' | 'web' | 'applications' | 'projects';
 
@@ -9,7 +10,7 @@ export interface PortfolioFilter {
 }
 
 export interface PortfolioProject {
-  id: 'fsi-search' | 'fsi-neural-network' | 'tfg-oceanographic-data';
+  id: 'fsi-search' | 'fsi-neural-network' | 'tfg-oceanographic-data' | 'tfm-ocean-carbonate-abm';
   icon: string;
   url: string;
   category: Exclude<PortfolioFilterValue, 'all'>;
@@ -44,6 +45,13 @@ export const portfolioProjects: PortfolioProject[] = [
     url: 'https://github.com/imanolqb/TFG-Oceanographic-data-for-NPP-estimation',
     category: 'projects',
     period: '2024-2025'
+  },
+  {
+    id: 'tfm-ocean-carbonate-abm',
+    icon: tfmImage,
+    url: 'https://github.com/imanolqb/ocean-carbonate-abm',
+    category: 'projects',
+    period: '2025-2026'
   }
 ];
 

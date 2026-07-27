@@ -106,6 +106,10 @@
     margin-bottom: 30px;
   }
 
+  .sidebar.is-expanded {
+    max-height: 640px;
+  }
+
   .sidebar-info { gap: 25px; }
 
   .avatar-box { border-radius: 30px; }

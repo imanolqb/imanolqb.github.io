@@ -12,7 +12,9 @@
     "contact-birthday-title": "FECHA DE NACIMIENTO",
     "contact-birthday": "9 octubre, 2003",
     "contact-location-title": "LUGAR DE RESIDENCIA",
-    "contact-location": "Telde, Gran Canaria, Islas Canarias"
+    "contact-location": "Telde, Gran Canaria, Islas Canarias",
+    "expand_details": "Mostrar datos de contacto",
+    "collapse_details": "Ocultar datos de contacto"
   },
   "seo": {
     "default": {
@@ -132,6 +134,10 @@
       "tfg-oceanographic-data": {
         "title": "TFG Datos Oceanográficos",
         "description": "Desarrollo de una red neuronal para estimar la Producción Primaria Neta (NPP) del océano usando datos oceanográficos."
+      },
+      "tfm-ocean-carbonate-abm": {
+        "title": "TFM Sistema Carbonatado Oceánico",
+        "description": "Desarrollo de un modelo basado en agentes (ABM) para simular el sistema carbonato oceánico y estudiar el ciclo del carbono."
       }
     }
   },

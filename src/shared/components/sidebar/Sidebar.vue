@@ -1,5 +1,5 @@
 ﻿<template>
-  <aside class="sidebar">
+  <aside class="sidebar" :class="{ 'is-expanded': isExpanded }">
     <div class="sidebar-info">
       <figure class="avatar-box">
         <img :src="avatar" alt="Imanol BermÃºdez" width="80">
@@ -10,9 +10,20 @@
         <h1 class="name">Quintero Bermúdez</h1>
         <p class="title">{{ t('sidebar.job-title') }}</p>
       </div>
+
+      <button
+        class="sidebar-toggle"
+        type="button"
+        :aria-expanded="isExpanded"
+        aria-controls="sidebar-details"
+        :aria-label="toggleLabel"
+        @click="toggleSidebar"
+      >
+        <ChevronDown class="sidebar-toggle-icon" aria-hidden="true" />
+      </button>
     </div>
 
-    <div class="sidebar-info_more">
+    <div id="sidebar-details" class="sidebar-info_more">
       <div class="separator"></div>
 
       <ul class="contacts-list">
@@ -53,8 +64,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { ChevronDown } from 'lucide-vue-next';
 import ContactItem from '@/shared/components/contact/ContactItem.vue';
 import SocialLink from '@/shared/components/common/SocialLink.vue';
 import { contactEmail, socialLinks } from '@/content/profile/contact';
@@ -67,15 +79,28 @@ import { locationOutline } from 'ionicons/icons';
 export default defineComponent({
   name: 'AppSidebar',
   components: {
+    ChevronDown,
     ContactItem,
     SocialLink
   },
   setup() {
     const { t } = useI18n();
+    const isExpanded = ref(false);
+
+    const toggleLabel = computed(() =>
+      t(isExpanded.value ? 'sidebar.collapse_details' : 'sidebar.expand_details')
+    );
+
+    const toggleSidebar = () => {
+      isExpanded.value = !isExpanded.value;
+    };
 
     return {
       avatar,
       t,
+      isExpanded,
+      toggleLabel,
+      toggleSidebar,
       mailOutline,
       calendarOutline,
       locationOutline,
@@ -99,6 +124,7 @@ export default defineComponent({
 }
 
 .sidebar-info {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -107,6 +133,55 @@ export default defineComponent({
 .sidebar-info_more {
   opacity: 1;
   visibility: visible;
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--orange-yellow-crayola);
+  background: var(--border-gradient-onyx);
+  border: 1px solid var(--jet);
+  border-radius: 0 15px;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  transition: var(--transition-1);
+  z-index: 2;
+}
+
+.sidebar-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--bg-gradient-jet);
+  transition: var(--transition-1);
+  z-index: -1;
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible {
+  background: var(--bg-gradient-yellow-1);
+}
+
+.sidebar-toggle:hover::before,
+.sidebar-toggle:focus-visible::before {
+  background: var(--bg-gradient-yellow-2);
+}
+
+.sidebar-toggle-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-1);
+}
+
+.sidebar.is-expanded .sidebar-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .avatar-box {
@@ -160,6 +235,11 @@ export default defineComponent({
     padding: 30px;
   }
 
+  .sidebar-toggle {
+    top: -30px;
+    right: -30px;
+  }
+
   .avatar-box img {
     width: 120px;
   }
@@ -175,6 +255,10 @@ export default defineComponent({
   .sidebar-info {
     flex-direction: column;
     text-align: center;
+  }
+
+  .sidebar-toggle {
+    display: none;
   }
 }
 
