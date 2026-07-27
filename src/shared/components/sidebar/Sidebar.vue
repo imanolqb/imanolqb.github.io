@@ -7,7 +7,7 @@
 
       <div class="info-content">
         <h1 class="name">Imanol Benito</h1>
-        <h1 class="name">Quintero BermÃºdez</h1>
+        <h1 class="name">Quintero Bermúdez</h1>
         <p class="title">{{ t('sidebar.job-title') }}</p>
       </div>
     </div>
