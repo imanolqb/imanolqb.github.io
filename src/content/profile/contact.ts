@@ -1,5 +1,7 @@
 export const contactEmail = 'imanolquinber26@gmail.com';
 
+export const contactFormEndpoint = 'https://formspree.io/f/xojgybye';
+
 export type SocialPlatform = 'linkedin' | 'twitter' | 'instagram';
 
 export interface SocialLinkDefinition {

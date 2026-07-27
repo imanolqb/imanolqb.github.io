@@ -152,6 +152,7 @@
       "email": "Dirección De Email",
       "message": "Mensaje Completo",
       "send": "Enviar Mensaje",
+      "sending": "Enviando...",
       "success": "¡Mensaje enviado con éxito!",
       "error": "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde."
     }

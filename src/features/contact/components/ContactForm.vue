@@ -14,6 +14,7 @@
             class="form-input"
             :placeholder="t('contact.contact-form.name')"
             autocomplete="name"
+            :disabled="isSubmitting"
             required
         >
 
@@ -28,6 +29,7 @@
             class="form-input"
             :placeholder="t('contact.contact-form.email')"
             autocomplete="email"
+            :disabled="isSubmitting"
             required
         >
       </div>
@@ -41,23 +43,36 @@
           name="message"
           class="form-input"
           :placeholder="t('contact.contact-form.message')"
+          :disabled="isSubmitting"
           required
       ></textarea>
 
-      <button class="form-btn" type="submit">
+      <button class="form-btn" type="submit" :disabled="isSubmitting">
         <ion-icon :icon="paperPlaneOutline" class="ion-icon"></ion-icon>
-        <span>{{ t('contact.contact-form.send') }}</span>
+        <span>{{ isSubmitting ? t('contact.contact-form.sending') : t('contact.contact-form.send') }}</span>
       </button>
+
+      <p
+        v-if="statusMessage"
+        class="form-status"
+        :class="`form-status--${submitStatus}`"
+        role="status"
+        aria-live="polite"
+      >
+        {{ statusMessage }}
+      </p>
     </form>
   </section>
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive } from 'vue';
+import { computed, defineComponent, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { IonIcon } from '@ionic/vue';
 import { paperPlaneOutline } from 'ionicons/icons';
-import { contactEmail } from '@/content/profile/contact';
+import { contactFormEndpoint } from '@/content/profile/contact';
+
+type SubmitStatus = 'idle' | 'success' | 'error';
 
 export default defineComponent({
   name: 'ContactForm',
@@ -71,17 +86,61 @@ export default defineComponent({
       email: '',
       message: ''
     });
+    const isSubmitting = ref(false);
+    const submitStatus = ref<SubmitStatus>('idle');
 
-    const submitForm = () => {
-      const subject = encodeURIComponent(`Portfolio contact from ${form.fullName}`);
-      const body = encodeURIComponent(`${form.message}\n\n${form.fullName}\n${form.email}`);
-      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    const statusMessage = computed(() => {
+      if (submitStatus.value === 'success') {
+        return t('contact.contact-form.success');
+      }
+
+      if (submitStatus.value === 'error') {
+        return t('contact.contact-form.error');
+      }
+
+      return '';
+    });
+
+    const submitForm = async () => {
+      isSubmitting.value = true;
+      submitStatus.value = 'idle';
+
+      try {
+        const response = await fetch(contactFormEndpoint, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: form.fullName,
+            email: form.email,
+            message: form.message
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Contact form submission failed');
+        }
+
+        form.fullName = '';
+        form.email = '';
+        form.message = '';
+        submitStatus.value = 'success';
+      } catch {
+        submitStatus.value = 'error';
+      } finally {
+        isSubmitting.value = false;
+      }
     };
 
     return {
       t,
       paperPlaneOutline,
       form,
+      isSubmitting,
+      submitStatus,
+      statusMessage,
       submitForm
     };
   }
@@ -201,6 +260,20 @@ textarea.form-input {
 /* Asegurar que el span tambiÃ©n herede el color correctamente */
 .form-btn span {
   color: inherit;
+}
+
+.form-status {
+  text-align: center;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-400);
+}
+
+.form-status--success {
+  color: var(--white-2);
+}
+
+.form-status--error {
+  color: var(--bittersweet-shimmer);
 }
 </style>
 
