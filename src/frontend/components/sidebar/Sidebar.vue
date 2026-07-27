@@ -19,14 +19,14 @@
         <ContactItem
             :icon="mailOutline"
             :title="t('sidebar.contact-email-title')"
-            :content="t('sidebar.contact-email')"
+            :content="contactEmail"
             type="email"
         />
 
         <ContactItem
             :icon="calendarOutline"
             :title="t('sidebar.contact-birthday-title')"
-            :content="t(t('sidebar.contact-birthday'))"
+            :content="t('sidebar.contact-birthday')"
             type="text"
         />
 
@@ -63,6 +63,7 @@ import {defineComponent, ref} from 'vue';
 import { useI18n } from 'vue-i18n';
 import ContactItem from '@/frontend/components/sections/ContactItem.vue';
 import SocialLink from '@/frontend/components/common/SocialLink.vue';
+import { contactEmail } from '@/backend/profile/contact';
 import avatar from '@/assets/images/imanol-image.png.jpg';
 
 import { IonIcon } from '@ionic/vue';
@@ -95,6 +96,7 @@ export default defineComponent({
       mailOutline,
       calendarOutline,
       locationOutline,
+      contactEmail,
       isExpanded
     };
   }
