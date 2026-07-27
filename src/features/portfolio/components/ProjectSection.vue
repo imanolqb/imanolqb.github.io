@@ -51,7 +51,7 @@ const filteredProjects = computed(() => getProjectsByFilter(props.activeFilter))
 .project-list {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: stretch;
+  align-items: start;
   gap: 30px;
   list-style: none;
   padding: 0;

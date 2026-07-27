@@ -63,7 +63,7 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\portfolio\components\ProjectItem.vue */
 .project-item {
-  display: flex;
+  display: block;
   min-width: 100%;
   width: 100%;
   scroll-snap-align: center;
@@ -75,9 +75,7 @@ export default defineComponent({
 }
 
 .project-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: block;
   width: 100%;
   text-decoration: none;
   color: inherit;
@@ -123,7 +121,6 @@ export default defineComponent({
 }
 
 .project-meta {
-  flex: 1;
   padding: 16px;
   background: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -176,6 +173,5 @@ export default defineComponent({
   }
 }
 
-.project-item > .project-link { min-height: 100%; }
 </style>
 

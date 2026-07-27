@@ -1,5 +1,5 @@
-import project1Image from '@/assets/images/blog-4.jpg';
-import project2Image from '@/assets/images/blog-5.jpg';
+import project1Image from '@/assets/images/project-1-fsi.jpg';
+import project2Image from '@/assets/images/project-2-fsi.jpg';
 import tfgImage from '@/assets/images/TFGimage.png';
 import tfmImage from '@/assets/images/ABM_schema.png';
 

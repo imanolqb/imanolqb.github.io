@@ -1,5 +1,6 @@
 import aidaLogo from '@/assets/images/logo-aida-color.png';
 import ulpgcLogo from '@/assets/images/logo-ulpgc-color.png';
+import sianiLogo from '@/assets/images/siani_rev_vc.png';
 
 export interface ExperienceLink {
   icon: string;
@@ -17,5 +18,10 @@ export const experienceLinks: ExperienceLink[] = [
     icon: aidaLogo,
     alt: 'AIDA logo',
     url: 'https://www.aidacanarias.com/'
+  },
+  {
+    icon: sianiLogo,
+    alt: 'SIANI logo',
+    url: 'https://www.siani.ulpgc.es/'
   }
 ];

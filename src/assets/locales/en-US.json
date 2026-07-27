@@ -109,8 +109,8 @@
         "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
         "position": "Junior Software Developer",
         "date": "aug. 2025 - Present",
-        "description": "Working as a Junior Software Developer at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), focusing on backend development and contributing to the creation of advanced functionalities for the automotive group.",
-        "technologies": "Technologies: .NET, C#, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+        "description": "Contract as a Junior Software Developer at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), focusing on full-stack development and contributing to the creation of advanced functionalities for the automotive group. Migration of the DMS SIMA platform to Blazor, improving user experience and optimizing application performance.",
+        "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
       }
     }
   },
@@ -137,7 +137,7 @@
         "description": "Development of a neural network for estimating the Net Primary Production (NPP) of the ocean using oceanographic data."
       },
       "tfm-ocean-carbonate-abm": {
-        "title": "TFM Ocean Carbonate System",
+        "title": "TFM ABM Ocean Carbonate System",
         "description": "Development of an agent-based model (ABM) to simulate the ocean carbonate system and study the carbon cycle."
       }
     }
