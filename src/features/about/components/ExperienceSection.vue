@@ -42,7 +42,7 @@ export default defineComponent({
 }
 
 .experience-title {
-  color: var(--white-2);
+  color: var(--md-sys-color-on-surface);
   font-size: var(--fs-2);
   margin-bottom: 20px;
 }

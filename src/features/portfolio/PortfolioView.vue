@@ -31,11 +31,11 @@ function updateFilter(filter: PortfolioFilterValue) {
 <style scoped>
 /* .\src\features\portfolio\PortfolioView.vue */
 .portfolio {
-  background: var(--eerie-black-2);
-  border: 1px solid var(--jet);
-  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
   padding: 15px;
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--md-sys-elevation-1);
   z-index: 1;
   animation: fade 0.5s ease backwards;
 }
@@ -48,9 +48,9 @@ function updateFilter(filter: PortfolioFilterValue) {
 .article-title {
   position: relative;
   padding-bottom: 7px;
-  color: var(--white-2);
+  color: var(--md-sys-color-on-surface);
   font-size: var(--fs-1);
-  text-transform: capitalize;
+  text-transform: none;
   margin-bottom: 15px;
 }
 
@@ -61,8 +61,8 @@ function updateFilter(filter: PortfolioFilterValue) {
   left: 0;
   width: 30px;
   height: 3px;
-  background: var(--text-gradient-yellow);
-  border-radius: 3px;
+  background: var(--md-sys-color-tertiary);
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 @media (min-width: 580px) {
@@ -94,7 +94,7 @@ function updateFilter(filter: PortfolioFilterValue) {
 @media (min-width: 1024px) {
   .portfolio {
     width: 950px;
-    box-shadow: var(--shadow-5);
+    box-shadow: var(--md-sys-elevation-2);
   }
 }
 

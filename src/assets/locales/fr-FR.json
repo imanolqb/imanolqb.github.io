@@ -144,13 +144,11 @@
   },
   "contact": {
     "title": "Contact",
-    "map": {
-      "title": "Carte centrée sur Telde, Grande Canarie"
-    },
     "contact-form": {
       "title": "Contactez-moi",
       "name": "Name Complet",
       "email": "Adresse Email",
+      "subject": "Objet du message",
       "message": "Votre Message",
       "send": "Envoyer Le Message",
       "sending": "Envoi...",

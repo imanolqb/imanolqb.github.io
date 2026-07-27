@@ -143,13 +143,11 @@
   },
   "contact": {
     "title": "Contacto",
-    "map": {
-      "title": "Mapa centrado en Telde, Gran Canaria"
-    },
     "contact-form": {
       "title": "Contáctame",
       "name": "Nombre Completo",
       "email": "Dirección De Email",
+      "subject": "Asunto del mensaje",
       "message": "Mensaje Completo",
       "send": "Enviar Mensaje",
       "sending": "Enviando...",

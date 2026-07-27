@@ -55,7 +55,7 @@ export default defineComponent({
 .ion-icon {
   width: 25px;
   height: 25px;
-  color: var(--orange-yellow-crayola);
+  color: var(--md-sys-color-primary);
 }
 </style>
 

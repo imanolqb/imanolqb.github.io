@@ -47,7 +47,7 @@ export default defineComponent({
   left: -30px;
   width: 1px;
   height: calc(100% + 50px);
-  background: var(--jet);
+  background: var(--md-sys-color-outline-variant);
 }
 
 .timeline-item::after {
@@ -57,9 +57,9 @@ export default defineComponent({
   left: -33px;
   height: 6px;
   width: 6px;
-  background: var(--text-gradient-yellow);
+  background: var(--md-sys-color-tertiary);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--jet);
+  box-shadow: 0 0 0 4px var(--md-sys-color-tertiary-container);
 }
 
 .timeline-item-title {
@@ -76,7 +76,7 @@ export default defineComponent({
 }
 
 .timeline-text {
-  color: var(--light-gray);
+  color: var(--md-sys-color-on-surface-variant);
   font-weight: var(--fw-300);
   line-height: 1.6;
 }

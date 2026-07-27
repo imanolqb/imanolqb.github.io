@@ -23,7 +23,7 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\about\components\AboutTextSection.vue */
 .about-text {
-  color: var(--light-gray);
+  color: var(--md-sys-color-on-surface-variant);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
   line-height: 1.6;

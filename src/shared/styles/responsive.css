@@ -135,7 +135,9 @@
    * #NAVBAR
    */
 
-  .navbar { border-radius: 20px 20px 0 0; }
+  .navbar {
+    border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
+  }
 
   .navbar-list { gap: 20px; }
 
@@ -186,7 +188,7 @@
 
   .testimonials-avatar-box {
     transform: translate(30px, -30px);
-    border-radius: 20px;
+    border-radius: var(--md-sys-shape-corner-full);
   }
 
   .testimonials-avatar-box img { width: 80px; }
@@ -247,11 +249,6 @@
   /**
    * #CONTACT
    */
-
-  .mapbox {
-    height: 380px;
-    border-radius: 18px;
-  }
 
   .input-wrapper {
     gap: 30px;
@@ -328,14 +325,14 @@
   }
 
   .filter-item button {
-    color: var(--light-gray);
+    color: var(--md-sys-color-on-surface-variant);
     font-size: var(--fs-5);
     transition: var(--transition-1);
   }
 
-  .filter-item button:hover { color: var(--light-gray-70); }
+  .filter-item button:hover { color: var(--md-sys-color-primary); }
 
-  .filter-item button.active { color: var(--orange-yellow-crayola); }
+  .filter-item button.active { color: var(--md-sys-color-primary); }
 
   /* portfolio and blog grid */
 
@@ -376,9 +373,9 @@
     * shadow
     */
 
-    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.125);
-    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.125);
-    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.125);
+    --shadow-1: var(--md-sys-elevation-1);
+    --shadow-2: var(--md-sys-elevation-2);
+    --shadow-3: var(--md-sys-elevation-3);
 
   }
 
@@ -487,17 +484,15 @@
 
   body::-webkit-scrollbar { width: 20px; }
 
-  body::-webkit-scrollbar-track { background: var(--smoky-black); }
+  body::-webkit-scrollbar-track { background: var(--md-sys-color-background); }
 
   body::-webkit-scrollbar-thumb {
-    border: 5px solid var(--smoky-black);
-    background: hsla(0, 0%, 100%, 0.1);
-    border-radius: 20px;
-    box-shadow: inset 1px 1px 0 hsla(0, 0%, 100%, 0.11),
-    inset -1px -1px 0 hsla(0, 0%, 100%, 0.11);
+    border: 5px solid var(--md-sys-color-background);
+    background: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
   }
 
-  body::-webkit-scrollbar-thumb:hover { background: hsla(0, 0%, 100%, 0.15); }
+  body::-webkit-scrollbar-thumb:hover { background: var(--md-sys-color-outline); }
 
   body::-webkit-scrollbar-button { height: 60px; }
 

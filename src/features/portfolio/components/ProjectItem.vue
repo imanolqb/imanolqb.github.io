@@ -63,16 +63,22 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\portfolio\components\ProjectItem.vue */
 .project-item {
+  display: flex;
   min-width: 100%;
+  width: 100%;
   scroll-snap-align: center;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-large);
   overflow: hidden;
-  transition: transform 0.3s ease;
+  background: var(--md-sys-color-blue-container);
+  box-shadow: var(--md-sys-elevation-1);
+  transition: transform var(--transition-1), box-shadow var(--transition-1);
 }
 
 .project-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  width: 100%;
   text-decoration: none;
   color: inherit;
 }
@@ -87,8 +93,8 @@ export default defineComponent({
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(0.2);
-  transition: all 0.3s ease;
+  filter: grayscale(0.15) saturate(0.95);
+  transition: transform var(--transition-1), filter var(--transition-1);
 }
 
 .project-overlay {
@@ -97,18 +103,18 @@ export default defineComponent({
   left: 0;
   right: 0;
   padding: 16px;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  background: linear-gradient(to top, rgba(28, 34, 27, 0.82) 0%, rgba(28, 34, 27, 0) 100%);
   color: white;
 }
 
 .project-title {
   margin-bottom: 4px;
-  font-weight: 500;
-  background-color: var(--orange-yellow-crayola); /* Fondo del recuadro */
-  color: #0D47A1;
-  padding: 4px 8px; /* Espaciado interno */
-  border-radius: 4px; /* Bordes redondeados */
-  display: inline-block; /* Ajusta el tamaÃ±o al contenido */
+  font-weight: var(--fw-600);
+  background-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  display: inline-block;
 }
 
 .project-kind {
@@ -117,28 +123,30 @@ export default defineComponent({
 }
 
 .project-meta {
+  flex: 1;
   padding: 16px;
-  background: var(--eerie-black-1);
-  border: 1px solid var(--jet);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-top: none;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large);
 }
 
 .project-period {
   display: block;
   font-size: 0.8rem;
-  color: var(--orange-yellow-crayola);
+  color: var(--md-sys-color-primary);
   margin-bottom: 8px;
 }
 
 .project-description {
   font-size: 0.9rem;
-  color: var(--orange-yellow-crayola);
+  color: var(--md-sys-color-on-surface-variant);
   line-height: 1.4;
 }
 
 .project-item:hover {
   transform: translateY(-5px);
+  box-shadow: var(--md-sys-elevation-3);
 }
 
 .project-item:hover .project-image {
@@ -168,17 +176,6 @@ export default defineComponent({
   }
 }
 
-.project-item {
-  display: block;
-  min-width: 0;
-  width: 100%;
-}
-
-.project-item > .project-link {
-  display: block;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
+.project-item > .project-link { min-height: 100%; }
 </style>
 

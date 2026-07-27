@@ -144,13 +144,11 @@
   },
   "contact": {
     "title": "Contact",
-    "map": {
-      "title": "Map centered on Telde, Gran Canaria"
-    },
     "contact-form": {
       "title": "Contact Me",
       "name": "Full Name",
       "email": "Email Address",
+      "subject": "Subject",
       "message": "Your Message",
       "send": "Send Message",
       "sending": "Sending...",

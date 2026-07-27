@@ -49,11 +49,11 @@ export default defineComponent({
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #2962FF;
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--jet);
-  border-radius: 12px 12px 0 0;
-  box-shadow: var(--shadow-2);
+  background: rgba(207, 226, 225, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
+  box-shadow: var(--md-sys-elevation-2);
   z-index: 5;
 }
 
@@ -66,17 +66,19 @@ export default defineComponent({
 }
 
 .navbar-link {
-  color: var(--light-gray);
+  color: var(--md-sys-color-on-surface-variant);
   font-size: var(--fs-8);
-  padding: 20px 7px;
-  transition: color var(--transition-1);
+  padding: 18px 10px;
+  transition: background-color var(--transition-1), color var(--transition-1);
   border: none;
   background: none;
+  border-radius: var(--md-sys-shape-corner-full);
   cursor: pointer;
 }
 
 .navbar-link.active {
-  color: var(--orange-yellow-crayola) !important;
+  color: var(--md-sys-color-on-blue-container) !important;
+  background: var(--md-sys-color-blue-container);
   font-weight: var(--fw-600);
   position: relative;
 }
@@ -84,23 +86,24 @@ export default defineComponent({
 .navbar-link.active::after {
   content: '';
   position: absolute;
-  bottom: 10px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  background-color: var(--orange-yellow-crayola);
-  border-radius: 50%;
+  width: 22px;
+  height: 3px;
+  background-color: var(--md-sys-color-tertiary);
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .navbar-link:hover,
 .navbar-link:focus {
-  color: var(--light-gray-70);
+  color: var(--md-sys-color-primary);
+  background-color: rgba(74, 80, 67, var(--md-sys-state-hover-opacity));
 }
 
 @media (min-width: 580px) {
   .navbar {
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large) 0 0;
   }
 
   .navbar-list {
@@ -120,9 +123,9 @@ export default defineComponent({
     left: auto;
     right: 0;
     width: max-content;
-    border-radius: 0 20px;
+    border-radius: 0 var(--md-sys-shape-corner-extra-large);
     padding: 0 20px;
-    box-shadow: none;
+    box-shadow: var(--md-sys-elevation-1);
   }
 
   .navbar-list {

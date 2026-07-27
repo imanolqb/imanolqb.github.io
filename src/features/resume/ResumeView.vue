@@ -46,11 +46,11 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\resume\ResumeView.vue */
 .resume {
-  background: var(--eerie-black-2);
-  border: 1px solid var(--jet);
-  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
   padding: 15px;
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--md-sys-elevation-1);
   z-index: 1;
   animation: fade 0.5s ease backwards;
 }
@@ -58,17 +58,19 @@ export default defineComponent({
 .download-cv-btn {
   display: inline-block;
   margin-top: 10px;
-  padding: 8px 16px;
-  background: var(--text-gradient-yellow);
-  color: #222;
-  border-radius: 5px;
+  padding: 10px 18px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-full);
   text-decoration: none;
-  font-weight: bold;
-  transition: background 0.2s;
+  font-weight: var(--fw-600);
+  box-shadow: var(--md-sys-elevation-1);
+  transition: background-color var(--transition-1), box-shadow var(--transition-1);
 }
 .download-cv-btn:hover {
-  background: var(--jet);
-  color: #fff;
+  background: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  box-shadow: var(--md-sys-elevation-2);
 }
 
 
@@ -85,8 +87,8 @@ export default defineComponent({
   left: 0;
   width: 30px;
   height: 3px;
-  background: var(--text-gradient-yellow);
-  border-radius: 3px;
+  background: var(--md-sys-color-tertiary);
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 @media (min-width: 580px) {

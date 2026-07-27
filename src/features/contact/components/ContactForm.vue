@@ -34,6 +34,20 @@
         >
       </div>
 
+      <label class="sr-only" for="contact-subject">
+        {{ t('contact.contact-form.subject') }}
+      </label>
+      <input
+          id="contact-subject"
+          v-model="form.subject"
+          type="text"
+          name="subject"
+          class="form-input"
+          :placeholder="t('contact.contact-form.subject')"
+          :disabled="isSubmitting"
+          required
+      >
+
       <label class="sr-only" for="contact-message">
         {{ t('contact.contact-form.message') }}
       </label>
@@ -84,6 +98,7 @@ export default defineComponent({
     const form = reactive({
       fullName: '',
       email: '',
+      subject: '',
       message: ''
     });
     const isSubmitting = ref(false);
@@ -113,8 +128,10 @@ export default defineComponent({
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            name: form.fullName,
+            fullName: form.fullName,
             email: form.email,
+            subject: form.subject,
+            _subject: form.subject,
             message: form.message
           })
         });
@@ -125,6 +142,7 @@ export default defineComponent({
 
         form.fullName = '';
         form.email = '';
+        form.subject = '';
         form.message = '';
         submitStatus.value = 'success';
       } catch {
@@ -150,7 +168,7 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\contact\components\ContactForm.vue */
 .contact-form {
-  margin-top: 30px;
+  margin-top: 0;
 }
 
 .sr-only {
@@ -166,21 +184,21 @@ export default defineComponent({
 }
 
 .svg-icon {
-  stroke: none; /* Si no necesitas contorno */
-  fill: var(--white-1) !important; /* Forzar el color blanco */
+  stroke: none;
+  fill: var(--md-sys-color-on-primary) !important;
   width: 20px;
   height: 20px;
   transition: fill var(--transition-1);
 }
 
 .social-link:hover .social-icon {
-  stroke: var(--white-1);
+  stroke: var(--md-sys-color-on-tertiary);
 }
 
 .form-title {
   margin-bottom: 20px;
   text-align: center;
-  color: var(--white-2);
+  color: var(--md-sys-color-on-surface);
 }
 
 .form {
@@ -201,24 +219,24 @@ export default defineComponent({
 }
 
 .form-input {
-  padding: 13px 20px;
-  border: 1px solid var(--jet); /* Borde azul */
-  border-radius: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
   font-size: var(--fs-6);
-  font-weight: var(--fw-300);
-  color: var(--light-gray); /* Texto gris al escribir */
-  background: transparent; /* Fondo transparente */
+  font-weight: var(--fw-400);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container);
   outline: none;
-  transition: var(--transition-1);
+  transition: border-color var(--transition-1), box-shadow var(--transition-1), background-color var(--transition-1);
 }
 
 .form-input::placeholder {
-  color: var(--light-gray-70); /* Placeholder gris claro */
+  color: var(--light-gray-70);
 }
 
 .form-input:focus {
-  border-color: var(--orange-yellow-crayola); /* Borde azul mÃ¡s intenso al enfocar */
-  color: var(--white-2); /* Texto blanco/azul al escribir */
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 3px rgba(154, 194, 201, 0.45);
 }
 
 textarea.form-input {
@@ -233,14 +251,15 @@ textarea.form-input {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 20px;
-  color: var(--orange-yellow-crayola); /* Color para texto e Ã­cono */
-  border: 1px solid var(--orange-yellow-crayola);
-  border-radius: 14px;
+  padding: 13px 22px;
+  color: var(--md-sys-color-on-primary);
+  border: 1px solid transparent;
+  border-radius: var(--md-sys-shape-corner-full);
   font-size: var(--fs-6);
-  font-weight: var(--fw-300);
-  background: transparent;
-  transition: var(--transition-1);
+  font-weight: var(--fw-600);
+  background: var(--md-sys-color-primary);
+  box-shadow: var(--md-sys-elevation-1);
+  transition: background-color var(--transition-1), box-shadow var(--transition-1), color var(--transition-1);
   margin-inline: auto;
   cursor: pointer;
 }
@@ -248,16 +267,17 @@ textarea.form-input {
 .form-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
-  border-color: var(--light-gray-70);
-  color: var(--light-gray-70); /* Color para texto e Ã­cono cuando estÃ¡ deshabilitado */
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--light-gray-70);
+  box-shadow: none;
 }
 
 .form-btn:not(:disabled):hover {
-  background-color: var(--orange-yellow-crayola);
-  color: var(--eerie-black-1); /* Color para texto e Ã­cono en hover */
+  background-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+  box-shadow: var(--md-sys-elevation-2);
 }
 
-/* Asegurar que el span tambiÃ©n herede el color correctamente */
 .form-btn span {
   color: inherit;
 }
@@ -269,7 +289,7 @@ textarea.form-input {
 }
 
 .form-status--success {
-  color: var(--white-2);
+  color: var(--md-sys-color-primary);
 }
 
 .form-status--error {

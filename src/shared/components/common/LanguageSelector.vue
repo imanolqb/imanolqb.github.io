@@ -44,32 +44,34 @@ export default defineComponent({
 .language-selector {
   display: flex;
   justify-content: center;
-  margin: 20px 0;
+  margin: 0 0 20px;
   gap: 10px;
 }
 
 .lang-btn {
   display: flex;
   align-items: center;
-  background: var(--bg-gradient-onyx);
-  color: var(--white-2);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
   border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: var(--md-sys-shape-corner-full);
   cursor: pointer;
-  transition: var(--transition-1);
+  box-shadow: var(--md-sys-elevation-1);
+  transition: background-color var(--transition-1), color var(--transition-1), box-shadow var(--transition-1);
   font-size: var(--fs-7);
 }
 
 .lang-btn:hover {
-  background: var(--bg-gradient-yellow-1);
-  color: var(--white-1);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 .lang-btn.active {
-  background: var(--bg-gradient-yellow-2);
-  color: var(--white-1);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
   font-weight: var(--fw-500);
+  box-shadow: var(--md-sys-elevation-2);
 }
 
 .flag-icon {

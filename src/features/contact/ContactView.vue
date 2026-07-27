@@ -4,22 +4,18 @@
       <h2 id="contact-title" class="h2 article-title">{{ t('contact.title') }}</h2>
     </header>
 
-    <ContactMap />
     <ContactForm />
-
   </article>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { useI18n } from 'vue-i18n';
-import ContactMap from '@/features/contact/components/ContactMap.vue';
 import ContactForm from '@/features/contact/components/ContactForm.vue';
 
 export default defineComponent({
   name: 'ContactView',
   components: {
-    ContactMap,
     ContactForm
   },
   setup() {
@@ -34,11 +30,11 @@ export default defineComponent({
 <style scoped>
 /* .\src\features\contact\ContactView.vue */
 .contact {
-  background: var(--eerie-black-2);
-  border: 1px solid var(--jet);
-  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
   padding: 15px;
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--md-sys-elevation-1);
   z-index: 1;
   animation: fade 0.5s ease backwards;
 }
@@ -51,9 +47,9 @@ export default defineComponent({
 .article-title {
   position: relative;
   padding-bottom: 7px;
-  color: var(--white-2);
+  color: var(--md-sys-color-on-surface);
   font-size: var(--fs-1);
-  text-transform: capitalize;
+  text-transform: none;
   margin-bottom: 15px;
 }
 
@@ -64,8 +60,8 @@ export default defineComponent({
   left: 0;
   width: 30px;
   height: 3px;
-  background: var(--text-gradient-yellow);
-  border-radius: 3px;
+  background: var(--md-sys-color-tertiary);
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 @media (min-width: 580px) {
@@ -95,7 +91,7 @@ export default defineComponent({
 @media (min-width: 1024px) {
   .contact {
     width: 950px;
-    box-shadow: var(--shadow-5);
+    box-shadow: var(--md-sys-elevation-2);
   }
 }
 

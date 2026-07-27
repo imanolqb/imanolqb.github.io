@@ -36,10 +36,11 @@ export default defineComponent({
 /* .\src\features\about\components\ServiceItem.vue */
 .service-item {
   position: relative;
-  background: var(--border-gradient-onyx);
+  background: var(--md-sys-color-surface-container);
   padding: 20px;
-  border-radius: 14px;
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-1);
   z-index: 1;
 }
 
@@ -47,7 +48,7 @@ export default defineComponent({
   content: "";
   position: absolute;
   inset: 1px;
-  background: var(--bg-gradient-jet);
+  background: var(--md-sys-color-surface-container-lowest);
   border-radius: inherit;
   z-index: -1;
 }
@@ -62,13 +63,13 @@ export default defineComponent({
 }
 
 .service-item-title {
-  color: var(--white-2);
+  color: var(--md-sys-color-on-surface);
   font-size: var(--fs-4);
   margin-bottom: 7px;
 }
 
 .service-item-text {
-  color: var(--light-gray);
+  color: var(--md-sys-color-on-surface-variant);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
   line-height: 1.6;

@@ -36,9 +36,16 @@ export default defineComponent({
 }
 
 .app {
+  display: flow-root;
   min-height: 100vh;
-  background: var(--smoky-black);
-  color: var(--white-2);
+  padding-top: 20px;
+  background: linear-gradient(
+    180deg,
+    var(--md-sys-color-surface-container-highest) 0%,
+    var(--md-sys-color-background) 46%,
+    var(--md-sys-color-blue-container) 100%
+  );
+  color: var(--md-sys-color-on-background);
   font-family: var(--ff-poppins);
 }
 

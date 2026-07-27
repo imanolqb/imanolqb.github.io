@@ -109,23 +109,25 @@ function selectFilter(filter: PortfolioFilterValue) {
 }
 
 .filter-item button {
-  color: var(--light-gray);
+  color: var(--md-sys-color-on-surface-variant);
   font-size: var(--fs-5);
   transition: var(--transition-1);
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: transparent;
-  border: 1px solid var(--jet);
+  border: 1px solid var(--md-sys-color-outline);
   cursor: pointer;
 }
 
 .filter-item button:hover {
-  color: var(--light-gray-70);
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-blue-container);
 }
 
 .filter-item button.active {
-  color: var(--orange-yellow-crayola);
-  border-color: var(--orange-yellow-crayola);
+  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-blue-container);
 }
 
 .filter-select-box {
@@ -134,45 +136,46 @@ function selectFilter(filter: PortfolioFilterValue) {
 }
 
 .filter-select {
-  background: var(--eerie-black-2);
-  color: var(--light-gray);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid var(--jet);
-  border-radius: 14px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-medium);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
   cursor: pointer;
 }
 
 .select-list {
-  background: var(--eerie-black-2);
+  background: var(--md-sys-color-surface);
   position: absolute;
   top: calc(100% + 6px);
   width: 100%;
   padding: 6px;
-  border: 1px solid var(--jet);
-  border-radius: 14px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-2);
   z-index: 2;
 }
 
-.select-item button {
-  background: var(--eerie-black-2);
-  color: var(--light-gray);
+.select-list li button {
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
   width: 100%;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-small);
   text-align: left;
   cursor: pointer;
 }
 
-.select-item button:hover {
-  background: hsl(240, 2%, 20%);
+.select-list li button:hover {
+  background: var(--md-sys-color-primary-container);
 }
 
 @media (min-width: 580px) {
