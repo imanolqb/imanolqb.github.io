@@ -27,6 +27,17 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const isPlanningPokerSupabaseEnabled = Boolean(supabaseUrl && supabaseAnonKey);
 
+export class SupabaseRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly details: string
+  ) {
+    super(message);
+    this.name = 'SupabaseRequestError';
+  }
+}
+
 function getHeaders(extraHeaders?: HeadersInit): HeadersInit {
   return {
     apikey: supabaseAnonKey ?? '',
@@ -47,7 +58,12 @@ async function request<T>(path: string, options: RequestInit = {}) {
   });
 
   if (!response.ok) {
-    throw new Error(`Supabase request failed: ${response.status}`);
+    const details = await response.text();
+    throw new SupabaseRequestError(
+      `Supabase request failed with status ${response.status}`,
+      response.status,
+      details
+    );
   }
 
   if (response.status === 204) {

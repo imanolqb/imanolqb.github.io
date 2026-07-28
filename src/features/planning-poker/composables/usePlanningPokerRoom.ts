@@ -188,6 +188,11 @@ export function usePlanningPokerRoom() {
     const existingRoom = isRemoteMode
       ? await getRemoteRoom(normalizedRoomCode)
       : readRoom(normalizedRoomCode);
+
+    if (isRemoteMode && !existingRoom && role !== 'facilitator') {
+      throw new Error(`Room ${normalizedRoomCode} does not exist yet.`);
+    }
+
     const targetRoom = existingRoom ?? createEmptyRoom(normalizedRoomCode);
     const hasParticipants = targetRoom.participants.length > 0;
     const participantRole = role ?? (hasParticipants ? 'participant' : 'facilitator');

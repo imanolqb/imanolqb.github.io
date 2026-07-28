@@ -55,6 +55,14 @@ const {
 } = usePlanningPokerRoom();
 const errorMessage = ref('');
 
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 const routeRoomCode = computed(() => {
   const roomCode = route.params.roomCode;
   return typeof roomCode === 'string' ? roomCode.toUpperCase() : '';
@@ -88,8 +96,11 @@ async function handleCreateRoom(participantName: string) {
         }
       });
     }
-  } catch {
-    errorMessage.value = 'Could not create the room. Check the Supabase setup.';
+  } catch (error) {
+    errorMessage.value = getErrorMessage(
+      error,
+      'Could not create the room. Check the Supabase setup.'
+    );
   }
 }
 
@@ -105,8 +116,11 @@ async function handleJoinRoom(roomCode: string, participantName: string) {
         roomCode: roomCode.toUpperCase()
       }
     });
-  } catch {
-    errorMessage.value = 'Could not join the room. Check the room code and Supabase setup.';
+  } catch (error) {
+    errorMessage.value = getErrorMessage(
+      error,
+      'Could not join the room. Check the room code and Supabase setup.'
+    );
   }
 }
 
