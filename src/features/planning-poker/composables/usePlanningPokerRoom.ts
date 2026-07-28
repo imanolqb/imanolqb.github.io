@@ -72,14 +72,14 @@ function getNumericVotes(participants: PlanningPokerParticipant[]) {
 
 export function usePlanningPokerRoom() {
   const room = ref<PlanningPokerRoom | null>(null);
-  const participantId = ref(localStorage.getItem(participantStorageKey) ?? createId());
+  const participantId = ref(sessionStorage.getItem(participantStorageKey) ?? createId());
   const isRemoteMode = isPlanningPokerSupabaseEnabled;
   const channel = isRemoteMode || typeof BroadcastChannel === 'undefined'
     ? null
     : new BroadcastChannel('planning-poker-local-room');
   let remotePollingInterval: number | null = null;
 
-  localStorage.setItem(participantStorageKey, participantId.value);
+  sessionStorage.setItem(participantStorageKey, participantId.value);
 
   const currentParticipant = computed(() =>
     room.value?.participants.find((participant) => participant.id === participantId.value) ?? null
@@ -154,8 +154,6 @@ export function usePlanningPokerRoom() {
       updatedAt: Date.now()
     };
 
-    room.value = updatedRoom;
-
     if (isRemoteMode) {
       await upsertRemoteRoom(updatedRoom);
       await Promise.all(
@@ -163,11 +161,12 @@ export function usePlanningPokerRoom() {
           upsertRemoteParticipant(updatedRoom.code, participant)
         )
       );
-      await refreshRemoteRoom();
+      room.value = await getRemoteRoom(updatedRoom.code) ?? updatedRoom;
       startRemotePolling();
       return;
     }
 
+    room.value = updatedRoom;
     localStorage.setItem(getRoomStorageKey(updatedRoom.code), JSON.stringify(updatedRoom));
     channel?.postMessage({
       type: 'room-updated',

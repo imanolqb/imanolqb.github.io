@@ -70,7 +70,13 @@ async function request<T>(path: string, options: RequestInit = {}) {
     return null as T;
   }
 
-  return response.json() as Promise<T>;
+  const body = await response.text();
+
+  if (!body) {
+    return null as T;
+  }
+
+  return JSON.parse(body) as T;
 }
 
 function toRoom(roomRow: RoomRow, participantRows: ParticipantRow[]): PlanningPokerRoom {
