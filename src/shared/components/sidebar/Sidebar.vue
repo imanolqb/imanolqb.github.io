@@ -249,7 +249,7 @@ export default defineComponent({
 @media (min-width: 1250px) {
   .sidebar {
     position: sticky;
-    top: 60px;
+    top: 0;
     flex: 0 0 350px;
   }
 

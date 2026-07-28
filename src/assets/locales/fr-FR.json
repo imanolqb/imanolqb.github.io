@@ -141,7 +141,7 @@
         "description": "Développement d'un réseau neuronal pour estimer la Production Primaire Nette (NPP) de l'océan à partir de données océanographiques."
       },
       "tfm-ocean-carbonate-abm": {
-        "title": "TFM ABM Système Carbonato Oceánico",
+        "title": "TFM ABM Système carbonaté océanique",
         "description": "Développement d'un modèle basé sur les agents (ABM) pour simuler le système carbonato océanique et étudier le cycle du carbone."
       }
     }
