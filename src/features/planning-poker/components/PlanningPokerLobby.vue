@@ -3,6 +3,15 @@
     <div class="lobby-panel">
       <p class="eyebrow">Planning Poker</p>
       <h1 id="planning-poker-title">Estimate with your team</h1>
+      <p
+        class="mode-banner"
+        :class="`mode-banner--${storageMode}`"
+      >
+        {{ storageMode === 'remote' ? 'Online mode: teammates can join from other devices.' : 'Local mode: rooms only work in this browser.' }}
+      </p>
+      <p v-if="errorMessage" class="error-banner" role="alert">
+        {{ errorMessage }}
+      </p>
 
       <form class="lobby-form" @submit.prevent="joinExistingRoom">
         <label for="participant-name">Your name</label>
@@ -44,6 +53,8 @@ import { ref, watch } from 'vue';
 
 const props = defineProps<{
   initialRoomCode?: string;
+  storageMode: 'local' | 'remote';
+  errorMessage?: string;
 }>();
 
 const emit = defineEmits<{
@@ -108,11 +119,35 @@ function joinExistingRoom() {
 }
 
 h1 {
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   color: var(--md-sys-color-on-surface);
   font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: var(--fw-600);
   line-height: 1;
+}
+
+.mode-banner {
+  margin-bottom: 24px;
+  padding: 12px 14px;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-blue-container);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+}
+
+.mode-banner--local {
+  background: var(--md-sys-color-tertiary-container);
+}
+
+.error-banner {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  color: var(--md-sys-color-on-error);
+  background: var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-600);
 }
 
 .lobby-form {

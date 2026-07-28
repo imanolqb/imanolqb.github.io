@@ -6,6 +6,13 @@ import type {
   PlanningPokerStats,
   PlanningPokerVote
 } from '@/features/planning-poker/types';
+import {
+  deleteRemoteParticipant,
+  getRemoteRoom,
+  isPlanningPokerSupabaseEnabled,
+  upsertRemoteParticipant,
+  upsertRemoteRoom
+} from '@/features/planning-poker/services/planningPokerSupabaseStore';
 
 const roomStoragePrefix = 'planning-poker-room:';
 const participantStorageKey = 'planning-poker-participant-id';
@@ -66,9 +73,11 @@ function getNumericVotes(participants: PlanningPokerParticipant[]) {
 export function usePlanningPokerRoom() {
   const room = ref<PlanningPokerRoom | null>(null);
   const participantId = ref(localStorage.getItem(participantStorageKey) ?? createId());
-  const channel = typeof BroadcastChannel === 'undefined'
+  const isRemoteMode = isPlanningPokerSupabaseEnabled;
+  const channel = isRemoteMode || typeof BroadcastChannel === 'undefined'
     ? null
     : new BroadcastChannel('planning-poker-local-room');
+  let remotePollingInterval: number | null = null;
 
   localStorage.setItem(participantStorageKey, participantId.value);
 
@@ -117,13 +126,48 @@ export function usePlanningPokerRoom() {
     };
   });
 
-  function persistRoom(nextRoom: PlanningPokerRoom) {
+  async function refreshRemoteRoom() {
+    if (!isRemoteMode || !room.value) {
+      return;
+    }
+
+    const remoteRoom = await getRemoteRoom(room.value.code);
+
+    if (remoteRoom) {
+      room.value = remoteRoom;
+    }
+  }
+
+  function startRemotePolling() {
+    if (!isRemoteMode || remotePollingInterval) {
+      return;
+    }
+
+    remotePollingInterval = window.setInterval(() => {
+      refreshRemoteRoom();
+    }, 1500);
+  }
+
+  async function persistRoom(nextRoom: PlanningPokerRoom) {
     const updatedRoom = {
       ...nextRoom,
       updatedAt: Date.now()
     };
 
     room.value = updatedRoom;
+
+    if (isRemoteMode) {
+      await upsertRemoteRoom(updatedRoom);
+      await Promise.all(
+        updatedRoom.participants.map((participant) =>
+          upsertRemoteParticipant(updatedRoom.code, participant)
+        )
+      );
+      await refreshRemoteRoom();
+      startRemotePolling();
+      return;
+    }
+
     localStorage.setItem(getRoomStorageKey(updatedRoom.code), JSON.stringify(updatedRoom));
     channel?.postMessage({
       type: 'room-updated',
@@ -131,17 +175,19 @@ export function usePlanningPokerRoom() {
     });
   }
 
-  function updateCurrentRoom(updater: (currentRoom: PlanningPokerRoom) => PlanningPokerRoom) {
+  async function updateCurrentRoom(updater: (currentRoom: PlanningPokerRoom) => PlanningPokerRoom) {
     if (!room.value) {
       return;
     }
 
-    persistRoom(updater(room.value));
+    await persistRoom(updater(room.value));
   }
 
-  function joinRoom(roomCode: string, participantName: string, role?: ParticipantRole) {
+  async function joinRoom(roomCode: string, participantName: string, role?: ParticipantRole) {
     const normalizedRoomCode = roomCode.trim().toUpperCase();
-    const existingRoom = readRoom(normalizedRoomCode);
+    const existingRoom = isRemoteMode
+      ? await getRemoteRoom(normalizedRoomCode)
+      : readRoom(normalizedRoomCode);
     const targetRoom = existingRoom ?? createEmptyRoom(normalizedRoomCode);
     const hasParticipants = targetRoom.participants.length > 0;
     const participantRole = role ?? (hasParticipants ? 'participant' : 'facilitator');
@@ -166,22 +212,39 @@ export function usePlanningPokerRoom() {
           }
         ];
 
-    persistRoom({
+    await persistRoom({
       ...targetRoom,
       participants
     });
   }
 
-  function createRoom(participantName: string) {
-    joinRoom(createRoomCode(), participantName, 'facilitator');
+  async function createRoom(participantName: string) {
+    let roomCode = createRoomCode();
+
+    while (isRemoteMode && await getRemoteRoom(roomCode)) {
+      roomCode = createRoomCode();
+    }
+
+    await joinRoom(roomCode, participantName, 'facilitator');
   }
 
-  function loadRoom(roomCode: string) {
-    room.value = readRoom(roomCode.trim().toUpperCase()) ?? createEmptyRoom(roomCode);
+  async function loadRoom(roomCode: string) {
+    const normalizedRoomCode = roomCode.trim().toUpperCase();
+    room.value = isRemoteMode
+      ? await getRemoteRoom(normalizedRoomCode) ?? createEmptyRoom(normalizedRoomCode)
+      : readRoom(normalizedRoomCode) ?? createEmptyRoom(normalizedRoomCode);
+    startRemotePolling();
   }
 
-  function leaveRoom() {
-    updateCurrentRoom((currentRoom) => ({
+  async function leaveRoom() {
+    if (isRemoteMode && room.value) {
+      const roomCode = room.value.code;
+      await deleteRemoteParticipant(roomCode, participantId.value);
+      room.value = null;
+      return;
+    }
+
+    await updateCurrentRoom((currentRoom) => ({
       ...currentRoom,
       participants: currentRoom.participants.filter(
         (participant) => participant.id !== participantId.value
@@ -190,8 +253,8 @@ export function usePlanningPokerRoom() {
     room.value = null;
   }
 
-  function setStory(story: string) {
-    updateCurrentRoom((currentRoom) => ({
+  async function setStory(story: string) {
+    await updateCurrentRoom((currentRoom) => ({
       ...currentRoom,
       story,
       revealed: false,
@@ -202,8 +265,8 @@ export function usePlanningPokerRoom() {
     }));
   }
 
-  function castVote(vote: PlanningPokerVote) {
-    updateCurrentRoom((currentRoom) => ({
+  async function castVote(vote: PlanningPokerVote) {
+    await updateCurrentRoom((currentRoom) => ({
       ...currentRoom,
       participants: currentRoom.participants.map((participant) =>
         participant.id === participantId.value ? { ...participant, vote } : participant
@@ -211,15 +274,15 @@ export function usePlanningPokerRoom() {
     }));
   }
 
-  function revealVotes() {
-    updateCurrentRoom((currentRoom) => ({
+  async function revealVotes() {
+    await updateCurrentRoom((currentRoom) => ({
       ...currentRoom,
       revealed: true
     }));
   }
 
-  function resetVotes() {
-    updateCurrentRoom((currentRoom) => ({
+  async function resetVotes() {
+    await updateCurrentRoom((currentRoom) => ({
       ...currentRoom,
       revealed: false,
       participants: currentRoom.participants.map((participant) => ({
@@ -251,10 +314,14 @@ export function usePlanningPokerRoom() {
 
   onBeforeUnmount(() => {
     channel?.close();
+    if (remotePollingInterval) {
+      window.clearInterval(remotePollingInterval);
+    }
   });
 
   return {
     room,
+    isRemoteMode,
     currentParticipant,
     isFacilitator,
     inviteUrl,

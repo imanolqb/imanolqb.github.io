@@ -83,6 +83,26 @@ npm run check
 
 Actualmente `check` ejecuta el build de producción. Es el punto de entrada para ampliar después con typecheck, lint y tests sin cambiar el flujo de CI.
 
+## Planning Poker
+
+La ruta `#/planning-poker` funciona en dos modos:
+
+- Sin variables de entorno: modo local con `localStorage`, útil para probar en una misma ventana/navegador.
+- Con Supabase: modo online para que otras personas puedan unirse desde otros dispositivos.
+
+Para activar el modo online:
+
+1. Crea un proyecto en Supabase.
+2. Ejecuta el SQL de `supabase/planning-poker.sql` en el SQL Editor de Supabase.
+3. Crea un archivo `.env` basado en `.env.example`:
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+4. Reinicia el servidor de desarrollo.
+
 ## Deploy
 
 El despliegue se realiza con GitHub Actions desde la rama configurada en `.github/workflows/deploy.yml`. El workflow instala dependencias, ejecuta `npm run build` y publica el contenido generado en `dist/` mediante GitHub Pages.

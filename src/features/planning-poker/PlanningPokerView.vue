@@ -4,6 +4,7 @@
     :room="room"
     :current-participant="currentParticipant"
     :is-facilitator="isFacilitator"
+    :storage-mode="isRemoteMode ? 'remote' : 'local'"
     :stats="stats"
     @story="setStory"
     @vote="castVote"
@@ -16,13 +17,15 @@
   <PlanningPokerLobby
     v-else
     :initial-room-code="routeRoomCode"
+    :storage-mode="isRemoteMode ? 'remote' : 'local'"
+    :error-message="errorMessage"
     @create="handleCreateRoom"
     @join="handleJoinRoom"
   />
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import PlanningPokerLobby from '@/features/planning-poker/components/PlanningPokerLobby.vue';
 import PlanningPokerRoom from '@/features/planning-poker/components/PlanningPokerRoom.vue';
@@ -36,6 +39,7 @@ const route = useRoute();
 const router = useRouter();
 const {
   room,
+  isRemoteMode,
   currentParticipant,
   isFacilitator,
   stats,
@@ -49,6 +53,7 @@ const {
   resetVotes,
   copyInviteLink
 } = usePlanningPokerRoom();
+const errorMessage = ref('');
 
 const routeRoomCode = computed(() => {
   const roomCode = route.params.roomCode;
@@ -70,27 +75,39 @@ watch(
 );
 
 async function handleCreateRoom(participantName: string) {
-  createRoom(participantName);
+  errorMessage.value = '';
 
-  if (room.value) {
-    await router.replace({
-      name: 'planning-poker-room',
-      params: {
-        roomCode: room.value.code
-      }
-    });
+  try {
+    await createRoom(participantName);
+
+    if (room.value) {
+      await router.replace({
+        name: 'planning-poker-room',
+        params: {
+          roomCode: room.value.code
+        }
+      });
+    }
+  } catch {
+    errorMessage.value = 'Could not create the room. Check the Supabase setup.';
   }
 }
 
 async function handleJoinRoom(roomCode: string, participantName: string) {
-  joinRoom(roomCode, participantName);
+  errorMessage.value = '';
 
-  await router.replace({
-    name: 'planning-poker-room',
-    params: {
-      roomCode: roomCode.toUpperCase()
-    }
-  });
+  try {
+    await joinRoom(roomCode, participantName);
+
+    await router.replace({
+      name: 'planning-poker-room',
+      params: {
+        roomCode: roomCode.toUpperCase()
+      }
+    });
+  } catch {
+    errorMessage.value = 'Could not join the room. Check the room code and Supabase setup.';
+  }
 }
 
 async function handleLeaveRoom() {

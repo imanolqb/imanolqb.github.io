@@ -4,6 +4,9 @@
       <div>
         <p class="eyebrow">Room</p>
         <h1>{{ room.code }}</h1>
+        <p class="mode-note">
+          {{ storageMode === 'remote' ? 'Online mode' : 'Local browser mode' }}
+        </p>
       </div>
 
       <div class="room-actions">
@@ -132,6 +135,7 @@ const props = defineProps<{
   room: PlanningPokerRoom;
   currentParticipant: PlanningPokerParticipant | null;
   isFacilitator: boolean;
+  storageMode: 'local' | 'remote';
   stats: PlanningPokerStats;
 }>();
 
@@ -198,6 +202,13 @@ function copyInvite() {
   font-size: var(--fs-7);
   font-weight: var(--fw-600);
   text-transform: uppercase;
+}
+
+.mode-note {
+  margin-top: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-600);
 }
 
 h1,
