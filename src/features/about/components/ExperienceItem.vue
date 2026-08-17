@@ -42,7 +42,7 @@ export default defineComponent({
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 116px;
+  min-height: 150px;
   padding: 8px;
 }
 
@@ -50,8 +50,8 @@ export default defineComponent({
   filter: grayscale(1);
   transition: var(--transition-1);
   display: block;
-  max-width: min(180px, 100%);
-  max-height: 110px;
+  max-width: min(220px, 100%);
+  max-height: 145px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -70,6 +70,15 @@ export default defineComponent({
 @media (min-width: 580px) {
   .experience-item {
     min-width: 0;
+  }
+
+  .experience-item a {
+    min-height: 165px;
+  }
+
+  .experience-item img {
+    max-width: min(240px, 100%);
+    max-height: 155px;
   }
 }
 </style>

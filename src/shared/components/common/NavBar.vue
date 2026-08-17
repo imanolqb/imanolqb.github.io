@@ -69,18 +69,18 @@ export default defineComponent({
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--fs-8);
   padding: 18px 10px;
-  transition: background-color var(--transition-1), color var(--transition-1);
+  transition: background-color var(--transition-1), color var(--transition-1), font-weight var(--transition-1);
   border: none;
   background: none;
   border-radius: var(--md-sys-shape-corner-full);
   cursor: pointer;
+  position: relative;
 }
 
 .navbar-link.active {
-  color: var(--md-sys-color-on-blue-container) !important;
-  background: var(--md-sys-color-blue-container);
+  color: var(--md-sys-color-on-surface) !important;
+  background: transparent;
   font-weight: var(--fw-600);
-  position: relative;
 }
 
 .navbar-link.active::after {
@@ -96,9 +96,14 @@ export default defineComponent({
 }
 
 .navbar-link:hover,
-.navbar-link:focus {
+.navbar-link:focus-visible {
   color: var(--md-sys-color-primary);
-  background-color: rgba(74, 80, 67, var(--md-sys-state-hover-opacity));
+  background-color: rgba(154, 194, 201, 0.2);
+}
+
+.navbar-link:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 4px;
 }
 
 @media (min-width: 580px) {
