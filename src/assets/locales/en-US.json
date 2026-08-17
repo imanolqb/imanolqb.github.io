@@ -112,9 +112,16 @@
       "aida": {
         "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
         "position": "Junior Software Developer",
-        "date": "aug. 2025 - Present",
+        "date": "aug. 2025 - aug. 2026",
         "description": "Contract as a Junior Software Developer at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), focusing on full-stack development and contributing to the creation of advanced functionalities for the automotive group. Migration of the DMS SIMA platform to Blazor, improving user experience and optimizing application performance.",
         "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+      },
+      "planimatik": {
+        "company": "<i>Planimatik</i>",
+        "position": "AI Backend Developer",
+        "date": "sep. 2026 - Present",
+        "description": "Development of backend solutions focused on artificial intelligence integration, contributing to the design and implementation of APIs, asynchronous task processing, and scalable architectures. Development of services for job management and processing through message queues, applying best practices in software architecture, data persistence, and containerization.",
+        "technologies": "Technologies: PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, REST APIs, Git, Artificial Intelligence."
       }
     }
   },

@@ -128,31 +128,40 @@
 .experience { margin-bottom: 15px; }
 
 .experience-list {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   align-items: flex-start;
-  gap: 15px;
-  margin: 0 -15px;
-  padding: 25px;
-  padding-bottom: 25px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
-  scroll-padding-inline: 25px;
+  gap: 20px 24px;
+  margin: 0;
+  padding: 24px 0 28px;
+  overflow: hidden;
 }
 
 .experience-item {
-  min-width: 50%;
-  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.experience-item a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 116px;
+  padding: 8px;
 }
 
 .experience-item img {
   filter: grayscale(1);
   transition: var(--transition-1);
-
-  max-height: 200px; /* Ajusta el tamaÃ±o de las imÃ¡genes (puedes cambiar el valor) */
-  width: auto; /* Mantiene la proporciÃ³n de la imagen */
+  display: block;
+  max-width: min(180px, 100%);
+  max-height: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .experience-item img:hover { filter: grayscale(0); }

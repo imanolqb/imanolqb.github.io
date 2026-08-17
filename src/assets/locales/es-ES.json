@@ -108,13 +108,20 @@
         "description": "Prácticas curriculares de último año en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), formando parte del equipo de Ventas de Importación, contribuyendo al desarrollo de funcionalidades clave.",
         "technologies": "Tecnologías: .NET, C#, SQL Server, Git, Agile"
       },
-        "aida": {
-          "company": "Aplicaciones Informáticas Domingo Alonso",
-          "position": "Desarrollador de Software Junior",
-          "date": "ago. 2025 - Presente",
-          "description": "Contrato como Desarrollador de Software Junior en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), centrado en el desarrollo full-stack y contribuyendo a la creación de funcionalidades avanzadas para el grupo de automoción. Migración de la plataforma DMS SIMA a Blazor, mejorando la experiencia del usuario y optimizando el rendimiento de la aplicación.",
-          "technologies": "Tecnologías: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
-        }
+      "aida": {
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Desarrollador de Software Junior",
+        "date": "ago. 2025 - ago. 2026",
+        "description": "Contrato como Desarrollador de Software Junior en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), centrado en el desarrollo full-stack y contribuyendo a la creación de funcionalidades avanzadas para el grupo de automoción. Migración de la plataforma DMS SIMA a Blazor, mejorando la experiencia del usuario y optimizando el rendimiento de la aplicación.",
+        "technologies": "Tecnologías: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+      },
+      "planimatik": {
+        "company": "<i>Planimatik</i>",
+        "position": "Desarrollador Backend IA",
+        "date": "sep. 2026 - Presente",
+        "description": "Desarrollo de soluciones backend orientadas a la integración de inteligencia artificial, participando en el diseño e implementación de APIs, procesamiento asíncrono de tareas y arquitecturas escalables. Desarrollo de servicios para la gestión y procesamiento de trabajos mediante colas de mensajes, aplicando buenas prácticas de arquitectura de software, persistencia de datos y contenerización.",
+        "technologies": "Tecnologías: PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, REST APIs, Git, Inteligencia Artificial."
+      }
     }
   },
   "portfolio": {

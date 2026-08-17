@@ -12,7 +12,7 @@
    * client
    */
 
-  .experience-item { min-width: calc(33.33% - 10px); }
+  .experience-item { min-width: 0; }
 
 
 
@@ -206,13 +206,13 @@
   /* clients */
 
   .experience-list {
-    gap: 50px;
-    margin: 0 -30px;
-    padding: 45px;
-    scroll-padding-inline: 45px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 32px 0 34px;
   }
 
-  .experience-item { min-width: calc(33.33% - 35px); }
+  .experience-item { min-width: 0; }
 
 
 
@@ -448,7 +448,7 @@
 
   /* clients */
 
-  .experience-item { min-width: calc(25% - 38px); }
+  .experience-item { min-width: 0; }
 
 
 

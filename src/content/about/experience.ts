@@ -1,6 +1,7 @@
 import aidaLogo from '@/assets/images/logo-aida-color.png';
 import ulpgcLogo from '@/assets/images/logo-ulpgc-color.png';
 import sianiLogo from '@/assets/images/siani_rev_vc.png';
+import planimatikLogo from '@/assets/images/planimatik-logo-n.png';
 
 export interface ExperienceLink {
   icon: string;
@@ -23,5 +24,10 @@ export const experienceLinks: ExperienceLink[] = [
     icon: sianiLogo,
     alt: 'SIANI logo',
     url: 'https://www.siani.ulpgc.es/'
+  },
+  {
+    icon: planimatikLogo,
+    alt: 'Planimatik logo',
+    url: 'https://www.planimatik.com/'
   }
 ];

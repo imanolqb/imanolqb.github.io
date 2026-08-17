@@ -9,6 +9,12 @@
 
     <ol class="timeline-list">
       <TimelineItem
+          :institution="t('resume.experience.planimatik.company')"
+          :title="t('resume.experience.planimatik.position')"
+          :period="t('resume.experience.planimatik.date')"
+          :text="t('resume.experience.planimatik.description')"
+      />
+      <TimelineItem
           :institution="t('resume.experience.aida.company')"
           :title="t('resume.experience.aida.position')"
           :period="t('resume.experience.aida.date')"

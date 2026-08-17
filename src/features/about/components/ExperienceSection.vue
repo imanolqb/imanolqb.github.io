@@ -1,7 +1,7 @@
 ﻿<template>
   <section class="experience">
     <h3 class="h3 experience-title">{{ t('about.experience.title') }}</h3>
-    <ul class="experience-list has-scrollbar">
+    <ul class="experience-list">
       <ExperienceItem
         v-for="experience in experiences"
         :key="experience.url"
@@ -48,22 +48,20 @@ export default defineComponent({
 }
 
 .experience-list {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   align-items: flex-start;
-  gap: 15px;
-  padding: 25px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
-  scroll-padding-inline: 25px;
+  gap: 20px 24px;
+  margin: 0;
+  padding: 24px 0 28px;
+  overflow: hidden;
 }
 
 @media (max-width: 450px) {
   .experience-list {
-    justify-content: flex-start;
-    padding: 25px 25px 25px;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-block: 18px 24px;
   }
 
   .experience-title {
@@ -73,16 +71,15 @@ export default defineComponent({
 
 @media (min-width: 450px) {
   .experience-item {
-    min-width: calc(33.33% - 10px);
+    min-width: 0;
   }
 }
 
 @media (min-width: 580px) {
   .experience-list {
-    gap: 50px;
-    margin: 0 -30px;
-    padding: 45px;
-    scroll-padding-inline: 60px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: 32px 0 34px;
   }
 
   .experience-title {

@@ -109,13 +109,20 @@
         "description": "Stage curriculaire de dernière année chez AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), en tant que membre de l'équipe des ventes d'importation, contribuant au développement de fonctionnalités clés.",
         "technologies": "Technologies: .NET, C#, SQL Server, Git, Agile"
       },
-        "aida": {
-          "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-          "position": "Développeur Logiciel Junior",
-          "date": "août 2025 - Présent",
-          "description": "Contrat de développeur logiciel junior chez AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), en me concentrant sur le développement full-stack et en contribuant à la création de fonctionnalités avancées pour le groupe automobile. Migration de la plateforme DMS SIMA vers Blazor, améliorant l'expérience utilisateur et optimisant les performances de l'application.",
-          "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
-        }
+      "aida": {
+        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
+        "position": "Développeur Logiciel Junior",
+        "date": "août 2025 - août 2026",
+        "description": "Contrat de développeur logiciel junior chez AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), en me concentrant sur le développement full-stack et en contribuant à la création de fonctionnalités avancées pour le groupe automobile. Migration de la plateforme DMS SIMA vers Blazor, améliorant l'expérience utilisateur et optimisant les performances de l'application.",
+        "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+      },
+      "planimatik": {
+        "company": "<i>Planimatik</i>",
+        "position": "Développeur Backend IA",
+        "date": "sept. 2026 - Présent",
+        "description": "Développement de solutions backend orientées vers l’intégration de l’intelligence artificielle, en participant à la conception et à l’implémentation d’API, au traitement asynchrone des tâches et à la mise en place d’architectures évolutives. Développement de services pour la gestion et le traitement de tâches via des files de messages, en appliquant les bonnes pratiques en matière d’architecture logicielle, de persistance des données et de conteneurisation.",
+        "technologies": "Technologies : PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, API REST, Git, Intelligence Artificielle."
+      }
     }
   },
   "portfolio": {

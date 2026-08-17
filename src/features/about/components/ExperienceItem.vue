@@ -34,16 +34,27 @@ export default defineComponent({
   display: flex;
   justify-content: center;
   align-items: center;
-  min-width: 100%;
-  scroll-snap-align: center;
+  min-width: 0;
+}
+
+.experience-item a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 116px;
+  padding: 8px;
 }
 
 .experience-item img {
   filter: grayscale(1);
   transition: var(--transition-1);
-  max-height: 200px;
+  display: block;
+  max-width: min(180px, 100%);
+  max-height: 110px;
   width: auto;
-  margin: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .experience-item img:hover {
@@ -52,13 +63,13 @@ export default defineComponent({
 
 @media (min-width: 450px) {
   .experience-item {
-    min-width: calc(33.33% - 10px);
+    min-width: 0;
   }
 }
 
 @media (min-width: 580px) {
   .experience-item {
-    min-width: calc(33.33% - 35px);
+    min-width: 0;
   }
 }
 </style>
