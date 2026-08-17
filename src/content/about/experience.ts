@@ -14,7 +14,7 @@ export const experienceLinks: ExperienceLink[] = [
   {
     icon: ulpgcLogo,
     alt: 'ULPGC logo',
-    url: 'https://www.eii.ulpgc.es/es/formacion/Grado-en-Ingenieria-Informatica'
+    url: 'https://www.eii.ulpgc.es/'
   },
   {
     icon: aidaLogo,
@@ -24,7 +24,7 @@ export const experienceLinks: ExperienceLink[] = [
   {
     icon: dagLogo,
     alt: 'DAG logo',
-    url: 'https://www.dag.ulpgc.es/'
+    url: 'https://www.domingoalonsogroup.com/'
   },
   {
     icon: sianiLogo,
