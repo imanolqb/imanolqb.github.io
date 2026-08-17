@@ -1,7 +1,7 @@
 import aidaLogo from '@/assets/images/aida_logo.svg';
 import dagLogo from '@/assets/images/dag_logo.svg';
-import ulpgcLogo from '@/assets/images/logo-ulpgc-color.png';
-import sianiLogo from '@/assets/images/siani_rev_vc.png';
+import ulpgcLogo from '@/assets/images/ulpgc_logo.svg';
+import sianiLogo from '@/assets/images/siani_logo.svg';
 import planimatikLogo from '@/assets/images/planimatik-logo-n.png';
 
 export interface ExperienceLink {
@@ -17,6 +17,11 @@ export const experienceLinks: ExperienceLink[] = [
     url: 'https://www.eii.ulpgc.es/'
   },
   {
+    icon: sianiLogo,
+    alt: 'SIANI logo',
+    url: 'https://www.siani.ulpgc.es/'
+  },
+  {
     icon: aidaLogo,
     alt: 'AIDA logo',
     url: 'https://www.aidacanarias.com/'
@@ -25,11 +30,6 @@ export const experienceLinks: ExperienceLink[] = [
     icon: dagLogo,
     alt: 'DAG logo',
     url: 'https://www.domingoalonsogroup.com/'
-  },
-  {
-    icon: sianiLogo,
-    alt: 'SIANI logo',
-    url: 'https://www.siani.ulpgc.es/'
   },
   {
     icon: planimatikLogo,
