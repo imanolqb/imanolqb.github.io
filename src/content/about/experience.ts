@@ -1,4 +1,5 @@
-import aidaLogo from '@/assets/images/logo-aida-color.png';
+import aidaLogo from '@/assets/images/aida_logo.svg';
+import dagLogo from '@/assets/images/dag_logo.svg';
 import ulpgcLogo from '@/assets/images/logo-ulpgc-color.png';
 import sianiLogo from '@/assets/images/siani_rev_vc.png';
 import planimatikLogo from '@/assets/images/planimatik-logo-n.png';
@@ -19,6 +20,11 @@ export const experienceLinks: ExperienceLink[] = [
     icon: aidaLogo,
     alt: 'AIDA logo',
     url: 'https://www.aidacanarias.com/'
+  },
+  {
+    icon: dagLogo,
+    alt: 'DAG logo',
+    url: 'https://www.dag.ulpgc.es/'
   },
   {
     icon: sianiLogo,
