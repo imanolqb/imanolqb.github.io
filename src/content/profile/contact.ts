@@ -1,4 +1,6 @@
-export const contactEmail = 'imanolquinber26@gmail.com';
+import { resume } from '@/content/resume/jsonResume';
+
+export const contactEmail = resume.basics.email;
 
 export const contactFormEndpoint = 'https://formspree.io/f/xojgybye';
 
@@ -9,17 +11,13 @@ export interface SocialLinkDefinition {
   url: string;
 }
 
-export const socialLinks: SocialLinkDefinition[] = [
-  {
-    platform: 'linkedin',
-    url: 'https://www.linkedin.com/in/imanolqb'
-  },
-  {
-    platform: 'x',
-    url: 'https://x.com/imanolqb'
-  },
-  {
-    platform: 'instagram',
-    url: 'https://www.instagram.com/imanolqb26'
-  }
-];
+const socialPlatformByNetwork: Record<string, SocialPlatform> = {
+  LinkedIn: 'linkedin',
+  X: 'x',
+  Instagram: 'instagram'
+};
+
+export const socialLinks: SocialLinkDefinition[] = resume.basics.profiles.map((profile) => ({
+  platform: socialPlatformByNetwork[profile.network],
+  url: profile.url
+}));

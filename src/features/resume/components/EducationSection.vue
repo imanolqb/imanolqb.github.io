@@ -9,22 +9,12 @@
 
     <ol class="timeline-list">
       <TimelineItem
-          :title="t('resume.education.master.title')"
-          :institution="t('resume.education.master.institution')"
-          :period="t('resume.education.master.date')"
-          :text="t('resume.education.master.description')"
-      />
-      <TimelineItem
-          :title="t('resume.education.university.title')"
-          :institution="t('resume.education.university.institution')"
-          :period="t('resume.education.university.date')"
-          :text="t('resume.education.university.description')"
-      />
-      <TimelineItem
-          :title="t('resume.education.highschool.title')"
-          :institution="t('resume.education.highschool.institution')"
-          :period="t('resume.education.highschool.date')"
-          :text="t('resume.education.highschool.description')"
+        v-for="education in educationItems"
+        :key="education.id"
+        :title="t(`${education.i18nBase}.title`)"
+        :institution="t(`${education.i18nBase}.institution`)"
+        :period="t(`${education.i18nBase}.date`)"
+        :text="t(`${education.i18nBase}.description`)"
       />
     </ol>
   </section>
@@ -36,6 +26,7 @@ import { useI18n } from 'vue-i18n';
 import TimelineItem from '@/features/resume/components/TimelineItem.vue';
 import { IonIcon } from '@ionic/vue';
 import { bookOutline } from 'ionicons/icons';
+import { resume } from '@/content/resume/jsonResume';
 
 export default defineComponent({
   name: 'EducationSection',
@@ -48,7 +39,8 @@ export default defineComponent({
 
     return {
       t,
-      bookOutline
+      bookOutline,
+      educationItems: resume.education
     };
   }
 });

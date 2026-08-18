@@ -9,22 +9,12 @@
 
     <ol class="timeline-list">
       <TimelineItem
-          :institution="t('resume.experience.planimatik.company')"
-          :title="t('resume.experience.planimatik.position')"
-          :period="t('resume.experience.planimatik.date')"
-          :text="t('resume.experience.planimatik.description')"
-      />
-      <TimelineItem
-          :institution="t('resume.experience.aida.company')"
-          :title="t('resume.experience.aida.position')"
-          :period="t('resume.experience.aida.date')"
-          :text="t('resume.experience.aida.description')"
-      />
-      <TimelineItem
-          :institution="t('resume.experience.internship.company')"
-          :title="t('resume.experience.internship.position')"
-          :period="t('resume.experience.internship.date')"
-          :text="t('resume.experience.internship.description')"
+        v-for="experience in experienceItems"
+        :key="experience.id"
+        :institution="t(`${experience.i18nBase}.company`)"
+        :title="t(`${experience.i18nBase}.position`)"
+        :period="t(`${experience.i18nBase}.date`)"
+        :text="t(`${experience.i18nBase}.description`)"
       />
     </ol>
   </section>
@@ -36,6 +26,7 @@ import { useI18n } from 'vue-i18n';
 import TimelineItem from '@/features/resume/components/TimelineItem.vue';
 import { IonIcon } from '@ionic/vue';
 import { codeWorkingOutline } from 'ionicons/icons';
+import { resume } from '@/content/resume/jsonResume';
 
 export default defineComponent({
   name: 'ExperienceTimelineSection',
@@ -46,11 +37,10 @@ export default defineComponent({
   setup() {
     const { t } = useI18n();
 
-
-
     return {
       t,
-      codeWorkingOutline
+      codeWorkingOutline,
+      experienceItems: resume.work
     };
   }
 });
