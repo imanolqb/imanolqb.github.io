@@ -1,7 +1,7 @@
 ﻿<template>
   <li class="social-item">
     <a :href="url" class="social-link" target="_blank" rel="noopener noreferrer">
-      <component :is="platformIcon" class="social-icon" />
+      <img :src="platformIconUrl" :alt="`${platform} logo`" class="social-icon" />
     </a>
   </li>
 </template>
@@ -9,26 +9,18 @@
 <script lang="ts">
 import { computed, defineComponent } from 'vue';
 import type { PropType } from 'vue';
-import {
-  LinkedinIcon,
-  TwitterIcon,
-  InstagramIcon
-} from 'lucide-vue-next';
 import type { SocialPlatform } from '@/content/profile/contact';
 
-const platformIcons = {
-  linkedin: LinkedinIcon,
-  twitter: TwitterIcon,
-  instagram: InstagramIcon
+const dashboardIconBaseUrl = 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg';
+
+const platformIconUrls: Record<SocialPlatform, string> = {
+  linkedin: `${dashboardIconBaseUrl}/linkedin.svg`,
+  x: `${dashboardIconBaseUrl}/x.svg`,
+  instagram: `${dashboardIconBaseUrl}/instagram.svg`
 };
 
 export default defineComponent({
   name: 'SocialLink',
-  components: {
-    LinkedinIcon,
-    TwitterIcon,
-    InstagramIcon
-  },
   props: {
     platform: {
       type: String as PropType<SocialPlatform>,
@@ -40,10 +32,10 @@ export default defineComponent({
     }
   },
   setup(props) {
-    const platformIcon = computed(() => platformIcons[props.platform]);
+    const platformIconUrl = computed(() => platformIconUrls[props.platform]);
 
     return {
-      platformIcon
+      platformIconUrl
     };
   }
 });
@@ -64,14 +56,10 @@ export default defineComponent({
 }
 
 .social-icon {
-  stroke: var(--md-sys-color-primary);
   width: 18px;
   height: 18px;
-  transition: stroke var(--transition-1);
-}
-
-.social-link:hover .social-icon {
-  stroke: var(--md-sys-color-on-tertiary);
+  object-fit: contain;
+  transition: transform var(--transition-1);
 }
 
 .social-link:hover {
