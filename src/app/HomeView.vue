@@ -1,6 +1,9 @@
 <template>
   <div class="personal-app">
-    <LanguageSelector />
+    <div class="app-toolbar">
+      <LanguageSelector />
+      <ThemeToggle />
+    </div>
     <main>
       <Sidebar />
       <div class="main-content">
@@ -18,13 +21,15 @@ import { defineComponent } from 'vue';
 import LanguageSelector from '@/shared/components/common/LanguageSelector.vue';
 import Sidebar from '@/shared/components/sidebar/Sidebar.vue';
 import NavBar from '@/shared/components/common/NavBar.vue';
+import ThemeToggle from '@/shared/components/common/ThemeToggle.vue';
 
 export default defineComponent({
   name: 'HomeView',
   components: {
     LanguageSelector,
     Sidebar,
-    NavBar
+    NavBar,
+    ThemeToggle
   }
 });
 </script>
@@ -35,14 +40,20 @@ export default defineComponent({
   display: flow-root;
   min-height: 100vh;
   padding-top: 20px;
-  background: linear-gradient(
-    180deg,
-    var(--md-sys-color-surface-container-highest) 0%,
-    var(--md-sys-color-background) 46%,
-    var(--md-sys-color-blue-container) 100%
-  );
-  color: var(--md-sys-color-on-background);
-  font-family: var(--ff-poppins);
+  color: var(--color-text);
+}
+
+.app-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 15px;
+}
+
+.app-toolbar :deep(.language-selector) {
+  margin: 0;
 }
 
 main {

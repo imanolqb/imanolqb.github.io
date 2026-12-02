@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <li class="project-item">
     <a
       :href="url"
@@ -101,7 +101,7 @@ export default defineComponent({
   left: 0;
   right: 0;
   padding: 16px;
-  background: linear-gradient(to top, rgba(28, 34, 27, 0.82) 0%, rgba(28, 34, 27, 0) 100%);
+  background: var(--color-overlay);
   color: white;
 }
 

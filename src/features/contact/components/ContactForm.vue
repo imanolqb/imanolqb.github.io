@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <section class="contact-form">
     <h3 class="h3 form-title">{{ t('contact.contact-form.title') }}</h3>
     <form @submit.prevent="submitForm" class="form" data-form>
@@ -236,7 +236,7 @@ export default defineComponent({
 
 .form-input:focus {
   border-color: var(--md-sys-color-primary);
-  box-shadow: 0 0 0 3px rgba(154, 194, 201, 0.45);
+  box-shadow: 0 0 0 3px var(--color-accent-ring);
 }
 
 textarea.form-input {

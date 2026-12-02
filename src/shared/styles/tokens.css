@@ -1,188 +1,191 @@
-/* Base */
+/*-----------------------------------*\
+  #DESIGN TOKENS
+  Tema oscuro por defecto. El tema claro se activa con
+  <html data-theme="light"> (ver src/shared/composables/useTheme.ts).
+\*-----------------------------------*/
+
 :root {
-  /**
-   * Material-inspired source palette
-   */
-  --palette-celadon: #B9D8C2;
-  --palette-light-blue: #9AC2C9;
-  --palette-cool-steel: #8AA1B1;
-  --palette-ebony: #4A5043;
-  --palette-golden-pollen: #FFCB47;
+  color-scheme: dark;
 
   /**
-   * Material semantic color roles
+   * Colores semánticos (tema oscuro)
    */
-  --md-sys-color-primary: var(--palette-ebony);
-  --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: var(--palette-light-blue);
-  --md-sys-color-on-primary-container: #10242B;
+  --color-bg: #0b0f14;
+  --color-bg-accent: radial-gradient(1200px 600px at 10% -10%, rgba(45, 212, 191, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(99, 102, 241, 0.10), transparent 60%);
+  --color-surface: #11161d;
+  --color-surface-2: #161d26;
+  --color-surface-3: #1c2531;
+  --color-surface-glass: rgba(17, 22, 29, 0.78);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-text: #e6edf3;
+  --color-text-muted: #a3b0bd;
+  --color-text-subtle: #75828f;
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-on-accent: #04201c;
+  --color-accent-soft: rgba(45, 212, 191, 0.12);
+  --color-accent-ring: rgba(45, 212, 191, 0.45);
+  --color-overlay: linear-gradient(to top, rgba(5, 8, 12, 0.85) 0%, rgba(5, 8, 12, 0) 100%);
+  --color-danger: #f87171;
+  --color-success: #4ade80;
 
-  --md-sys-color-secondary: #627D8B;
-  --md-sys-color-on-secondary: #102129;
-  --md-sys-color-secondary-container: var(--palette-celadon);
-  --md-sys-color-on-secondary-container: #11242B;
-
-  --md-sys-color-tertiary: var(--palette-golden-pollen);
-  --md-sys-color-on-tertiary: #251A00;
-  --md-sys-color-tertiary-container: #FFE8AA;
-  --md-sys-color-on-tertiary-container: #241A00;
-
-  --md-sys-color-background: #CADBDA;
-  --md-sys-color-on-background: #1C221B;
-  --md-sys-color-surface: #EEF4F2;
-  --md-sys-color-surface-dim: #B7CFD0;
-  --md-sys-color-surface-bright: #F6F8F4;
-  --md-sys-color-surface-container-lowest: #F4F7F3;
-  --md-sys-color-surface-container-low: #DCEBEA;
-  --md-sys-color-surface-container: #CFE2E1;
-  --md-sys-color-surface-container-high: #C0D8DA;
-  --md-sys-color-surface-container-highest: #B2CCD0;
-  --md-sys-color-on-surface: #1C221B;
-  --md-sys-color-on-surface-variant: #4A5043;
-  --md-sys-color-outline: #6F8998;
-  --md-sys-color-outline-variant: var(--palette-light-blue);
-  --md-sys-color-blue-container: var(--palette-light-blue);
-  --md-sys-color-on-blue-container: #10242B;
-  --md-sys-color-error: #BA1A1A;
-  --md-sys-color-on-error: #FFFFFF;
-
-  --md-sys-state-hover-opacity: 0.08;
-  --md-sys-state-focus-opacity: 0.12;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 0 1px var(--color-accent-ring), 0 12px 32px -12px rgba(45, 212, 191, 0.35);
 
   /**
-   * Typography
+   * Tipografía
    */
-  --ff-poppins: 'Poppins', sans-serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
 
-  --fs-1: 24px;
-  --fs-2: 18px;
-  --fs-3: 17px;
-  --fs-4: 16px;
-  --fs-5: 15px;
-  --fs-6: 14px;
-  --fs-7: 13px;
-  --fs-8: 11px;
+  /* Escala fluida: crece con el viewport sin saltos entre breakpoints. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.65;
 
   --fw-300: 300;
   --fw-400: 400;
   --fw-500: 500;
   --fw-600: 600;
+  --fw-700: 700;
 
   /**
-   * Material shape and elevation
+   * Forma, espaciado y movimiento
    */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+
+  --transition-1: var(--dur-fast) var(--ease-out);
+  --transition-2: var(--dur-base) var(--ease-out);
+
+  /**
+   * Alias heredados (Material). Apuntan a los tokens semánticos para que
+   * los componentes existentes cambien de tema sin tocarlos uno a uno.
+   */
+  --md-sys-color-primary: var(--color-accent);
+  --md-sys-color-on-primary: var(--color-on-accent);
+  --md-sys-color-primary-container: var(--color-accent-soft);
+  --md-sys-color-on-primary-container: var(--color-text);
+  --md-sys-color-secondary: var(--color-text-muted);
+  --md-sys-color-on-secondary: var(--color-bg);
+  --md-sys-color-secondary-container: var(--color-surface-3);
+  --md-sys-color-on-secondary-container: var(--color-text);
+  --md-sys-color-tertiary: var(--color-accent);
+  --md-sys-color-on-tertiary: var(--color-on-accent);
+  --md-sys-color-tertiary-container: var(--color-accent-soft);
+  --md-sys-color-on-tertiary-container: var(--color-text);
+  --md-sys-color-background: var(--color-bg);
+  --md-sys-color-on-background: var(--color-text);
+  --md-sys-color-surface: var(--color-surface);
+  --md-sys-color-surface-dim: var(--color-bg);
+  --md-sys-color-surface-bright: var(--color-surface-3);
+  --md-sys-color-surface-container-lowest: var(--color-surface);
+  --md-sys-color-surface-container-low: var(--color-surface);
+  --md-sys-color-surface-container: var(--color-surface-2);
+  --md-sys-color-surface-container-high: var(--color-surface-3);
+  --md-sys-color-surface-container-highest: var(--color-surface-3);
+  --md-sys-color-on-surface: var(--color-text);
+  --md-sys-color-on-surface-variant: var(--color-text-muted);
+  --md-sys-color-outline: var(--color-border-strong);
+  --md-sys-color-outline-variant: var(--color-border);
+  --md-sys-color-blue-container: var(--color-accent-soft);
+  --md-sys-color-on-blue-container: var(--color-text);
+  --md-sys-color-error: var(--color-danger);
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+
   --md-sys-shape-corner-extra-small: 4px;
-  --md-sys-shape-corner-small: 8px;
-  --md-sys-shape-corner-medium: 12px;
-  --md-sys-shape-corner-large: 16px;
-  --md-sys-shape-corner-extra-large: 28px;
-  --md-sys-shape-corner-full: 999px;
+  --md-sys-shape-corner-small: var(--radius-sm);
+  --md-sys-shape-corner-medium: var(--radius-md);
+  --md-sys-shape-corner-large: var(--radius-lg);
+  --md-sys-shape-corner-extra-large: var(--radius-xl);
+  --md-sys-shape-corner-full: var(--radius-full);
 
-  --md-sys-elevation-1: 0 1px 2px rgba(28, 34, 27, 0.12), 0 1px 3px 1px rgba(28, 34, 27, 0.08);
-  --md-sys-elevation-2: 0 2px 6px 2px rgba(28, 34, 27, 0.08), 0 1px 2px rgba(28, 34, 27, 0.12);
-  --md-sys-elevation-3: 0 4px 8px 3px rgba(28, 34, 27, 0.08), 0 1px 3px rgba(28, 34, 27, 0.14);
-  --md-sys-elevation-4: 0 6px 10px 4px rgba(28, 34, 27, 0.08), 0 2px 3px rgba(28, 34, 27, 0.14);
-  --md-sys-elevation-5: 0 8px 12px 6px rgba(28, 34, 27, 0.08), 0 4px 4px rgba(28, 34, 27, 0.14);
+  --md-sys-elevation-1: var(--shadow-sm);
+  --md-sys-elevation-2: var(--shadow-md);
+  --md-sys-elevation-3: var(--shadow-lg);
+  --md-sys-elevation-4: var(--shadow-lg);
+  --md-sys-elevation-5: var(--shadow-lg);
 
-  /**
-   * Project semantic variables
-   */
-  --color-background: var(--md-sys-color-background);
-  --color-background-soft: var(--md-sys-color-surface-container-low);
-  --color-background-mute: var(--md-sys-color-surface-container);
-  --color-border: var(--md-sys-color-outline-variant);
-  --color-border-hover: var(--md-sys-color-outline);
-  --color-heading: var(--md-sys-color-on-surface);
-  --color-text: var(--md-sys-color-on-surface);
-  --section-gap: 160px;
+  --ff-poppins: var(--font-sans);
+  --fs-1: var(--text-2xl);
+  --fs-2: var(--text-xl);
+  --fs-3: var(--text-lg);
+  --fs-4: var(--text-base);
+  --fs-5: 0.9375rem;
+  --fs-6: 0.9375rem;
+  --fs-7: var(--text-sm);
+  --fs-8: var(--text-xs);
 
-  /**
-   * Legacy aliases kept while components migrate to md-sys tokens.
-   */
-  --bg-gradient-onyx: linear-gradient(
-    135deg,
-    var(--md-sys-color-primary-container) 0%,
-    var(--md-sys-color-secondary-container) 100%
-  );
-  --bg-gradient-jet: linear-gradient(
-    135deg,
-    rgba(154, 194, 201, 0.36) 0%,
-    rgba(185, 216, 194, 0.18) 100%
-  ), var(--md-sys-color-surface-container-lowest);
-  --bg-gradient-yellow-1: linear-gradient(
-    135deg,
-    var(--md-sys-color-tertiary) 0%,
-    rgba(255, 203, 71, 0.2) 70%
-  );
-  --bg-gradient-yellow-2: linear-gradient(
-    135deg,
-    var(--md-sys-color-tertiary) 0%,
-    var(--md-sys-color-blue-container) 100%
-  );
-  --border-gradient-onyx: linear-gradient(
-    135deg,
-    rgba(74, 80, 67, 0.28) 0%,
-    rgba(138, 161, 177, 0.16) 52%,
-    rgba(255, 203, 71, 0.22) 100%
-  );
-  --text-gradient-yellow: linear-gradient(
-    90deg,
-    var(--md-sys-color-tertiary) 0%,
-    var(--md-sys-color-secondary-container) 100%
-  );
-
-  --jet: var(--md-sys-color-outline-variant);
-  --onyx: var(--md-sys-color-primary);
-  --eerie-black-1: var(--md-sys-color-surface-container-low);
-  --eerie-black-2: var(--md-sys-color-surface);
-  --smoky-black: var(--md-sys-color-background);
-  --white-1: var(--md-sys-color-on-primary);
-  --white-2: var(--md-sys-color-on-surface);
-  --orange-yellow-crayola: var(--md-sys-color-tertiary);
-  --vegas-gold: var(--md-sys-color-tertiary-container);
-  --light-gray: var(--md-sys-color-on-surface-variant);
-  --light-gray-70: rgba(28, 34, 27, 0.7);
-  --bittersweet-shimmer: var(--md-sys-color-error);
-
-  --shadow-1: var(--md-sys-elevation-1);
-  --shadow-2: var(--md-sys-elevation-2);
-  --shadow-3: var(--md-sys-elevation-3);
-  --shadow-4: var(--md-sys-elevation-4);
-  --shadow-5: var(--md-sys-elevation-5);
-
-  --transition-1: 180ms cubic-bezier(0.2, 0, 0, 1);
-  --transition-2: 300ms cubic-bezier(0.2, 0, 0, 1);
+  --color-background: var(--color-bg);
+  --color-heading: var(--color-text);
+  --light-gray-70: var(--color-text-subtle);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  font-weight: normal;
+/**
+ * Tema claro
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f6f8fa;
+  --color-bg-accent: radial-gradient(1200px 600px at 10% -10%, rgba(13, 148, 136, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(99, 102, 241, 0.07), transparent 60%);
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f5f8;
+  --color-surface-3: #e9edf2;
+  --color-surface-glass: rgba(255, 255, 255, 0.8);
+  --color-border: rgba(15, 23, 42, 0.09);
+  --color-border-strong: rgba(15, 23, 42, 0.18);
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-subtle: #64748b;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d9488;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: rgba(13, 148, 136, 0.10);
+  --color-accent-ring: rgba(13, 148, 136, 0.40);
+  --color-overlay: linear-gradient(to top, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0) 100%);
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px -10px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 40px -16px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 0 0 1px var(--color-accent-ring), 0 12px 32px -14px rgba(13, 148, 136, 0.35);
 }
 
-body {
-  min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-background);
-  line-height: 1.6;
-  font-family:
-    var(--ff-poppins),
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
-  font-size: 15px;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
 }

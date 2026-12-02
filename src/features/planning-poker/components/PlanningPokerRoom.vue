@@ -182,9 +182,7 @@ function copyInvite() {
   min-height: 100vh;
   padding: 24px;
   color: var(--md-sys-color-on-surface);
-  background:
-    linear-gradient(180deg, rgba(154, 194, 201, 0.95), rgba(202, 219, 218, 0.98)),
-    var(--md-sys-color-background);
+  background: var(--color-bg-accent), var(--color-bg);
 }
 
 .room-header {
@@ -243,8 +241,8 @@ h2 {
 
 .surface {
   padding: 24px;
-  background: rgba(238, 244, 242, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-2);
 }
