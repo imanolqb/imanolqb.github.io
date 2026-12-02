@@ -892,42 +892,101 @@ main {
 
 
 /**
- * skills 
+ * resume header + CV download
  */
 
-.skills-title { margin-bottom: 20px; }
+.cv-download { margin: -10px 0 30px; }
 
-.skills-list { padding: 20px; }
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white-2);
+  color: var(--white-1);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cv-download-btn:hover,
+.cv-download-btn:focus-visible {
+  background: var(--eerie-black-1);
+  transform: translateY(-1px);
+}
+
+.cv-download-btn ion-icon { font-size: 18px; }
+
+/**
+ * experience bullets
+ */
+
+.timeline-bullets { margin-top: 8px; }
+
+.timeline-bullets li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.timeline-bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--white-2);
+}
+
+.timeline-bullets li:not(:last-child) { margin-bottom: 4px; }
 
 
-.skills-item:not(:last-child) { margin-bottom: 15px; }
+/**
+ * skills
+ */
 
-.skill .title-wrapper {
+.skills { margin-bottom: 10px; }
+
+.skills .title-wrapper {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
-.skill .title-wrapper data {
-  color: var(--light-gray);
+.skills-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.skills-group-title {
+  font-size: var(--fs-6);
+  margin-bottom: 10px;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  background: var(--orange-yellow-crayola);
+  border: 1px solid var(--vegas-gold);
+  color: var(--eerie-black-1);
   font-size: var(--fs-7);
-  font-weight: var(--fw-300);
+  font-weight: var(--fw-500);
+  padding: 5px 12px;
+  border-radius: 999px;
 }
 
-.skill-progress-bg {
-  background: var(--jet);
-  width: 100%;
-  height: 8px;
-  border-radius: 10px;
+@media (min-width: 580px) {
+  .skills-groups { grid-template-columns: 1fr 1fr; gap: 25px 30px; }
 }
-
-.skill-progress-fill {
-  background: var(--text-gradient-yellow);
-  height: 100%;
-  border-radius: inherit;
-}
-
 
 
 

@@ -1,6 +1,6 @@
 {
     "show-contacts-text": "Mostrar contactos",
-    "job-title": "Estudiante de Ingeniería Informática",
+    "job-title": "Ingeniero de Software · Backend y Cloud",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "FECHA DE NACIMIENTO",
     "contact-location-title": "UBICACIÓN",
@@ -27,12 +27,24 @@
     "resume-experience-first-title": "oct. 2024 — dic. 2024",
     "resume-education-first-text": "Grado en Ingeniería Informática, adquiriendo habilidades en desarrollo de software, ingeniería de sistemas y tecnologías emergentes.",
     "resume-education-second-text": "Educación Secundaria y Bachillerato Tecnológico, con un enfoque en materias de ciencias, matemáticas y tecnología, desarrollando habilidades fundamentales para el campo de la ingeniería.",
-    "resume-experience-first-text": "Prácticas curriculares de último año en AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), formando parte del equipo de Ventas de Importación, contribuyendo al desarrollo de funcionalidades clave.",
+    "resume-experience-first-text": "Prácticas curriculares de último año en AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), la empresa tecnológica del grupo automovilístico Domingo Alonso, dentro del equipo de Ventas de Importación.",
     "portfolio-select-title": "Seleccionar categoría",
     "portfolio-all-text": "Todos",
     "portfolio-webdesign-text": "Diseño Web",
     "portfolio-applications-text": "Aplicaciones",
     "portfolio-webdevelopment-text": "Desarrollo Web",
     "contact-form": "Formulario de contacto",
-    "contact-send-message": "Enviar mensaje"
-  }
+    "contact-send-message": "Enviar mensaje",
+    "resume-download-cv": "Descargar CV (PDF)",
+    "resume-experience-first-name": "Desarrollador de software en prácticas · AIDA",
+    "resume-experience-first-bullets": "<li>Desarrollo de funcionalidades de backend en C# y .NET para las aplicaciones de ventas de importación.</li><li>Creación y mantenimiento de endpoints de API REST y de las consultas SQL asociadas.</li><li>Pruebas unitarias siguiendo TDD para cubrir las nuevas funcionalidades.</li><li>Trabajo en un equipo ágil con Git, pull requests y revisiones de código.</li>",
+    "resume-education-second-name": "IES José Arencibia Gil",
+    "resume-skills-title": "Habilidades",
+    "skills-group-languages": "Lenguajes de programación",
+    "skills-group-backend": "Backend y frameworks",
+    "skills-group-cloud": "Cloud y herramientas",
+    "skills-group-practices": "Metodologías",
+    "cv-profile-title": "Perfil",
+    "cv-profile-text": "Ingeniero informático centrado en el desarrollo backend con C#/.NET y Kotlin, servicios cloud en AWS y desarrollo guiado por pruebas. Me importa escribir código limpio y mantenible, y sigo aprendiendo nuevas tecnologías.",
+    "cv-contact-title": "Contacto"
+}

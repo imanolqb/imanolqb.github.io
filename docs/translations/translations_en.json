@@ -1,6 +1,6 @@
 {
     "show-contacts-text": "Show Contacts",
-    "job-title": "Computer Engineering Student",
+    "job-title": "Software Engineer · Backend &amp; Cloud",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "BIRTHDAY",
     "contact-location-title": "LOCATION",
@@ -27,12 +27,24 @@
     "resume-experience-first-title": "oct. 2024 — dec. 2024",
     "resume-education-first-text": "Bachelor’s Degree in Computer Engineering, acquiring skills in software development, systems engineering, and emerging technologies.",
     "resume-education-second-text": "Secondary education and Technological Baccalaureate, with a focus on science, mathematics, and technology subjects, developing fundamental skills for the engineering field.",
-    "resume-experience-first-text": "Final-year curricular internship at AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), as part of the Importer Sales team, contributing to the development of key functionalities.",
+    "resume-experience-first-text": "Final-year curricular internship at AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), the IT company of the Domingo Alonso automotive group, as part of the Importer Sales team.",
     "portfolio-select-title": "Select category",
     "portfolio-all-text": "All",
     "portfolio-webdesign-text": "Web Design",
     "portfolio-applications-text": "Applications",
     "portfolio-webdevelopment-text": "Web Development",
     "contact-form": "Contact Form",
-    "contact-send-message": "Send Message"
-  }
+    "contact-send-message": "Send Message",
+    "resume-download-cv": "Download CV (PDF)",
+    "resume-experience-first-name": "Software Developer Intern · AIDA",
+    "resume-experience-first-bullets": "<li>Developed backend features in C# and .NET for the importer sales applications.</li><li>Built and maintained REST API endpoints and the SQL queries behind them.</li><li>Wrote unit tests following TDD to keep new features covered.</li><li>Worked in an agile team with Git, pull requests and code reviews.</li>",
+    "resume-education-second-name": "IES José Arencibia Gil",
+    "resume-skills-title": "Skills",
+    "skills-group-languages": "Programming languages",
+    "skills-group-backend": "Backend &amp; frameworks",
+    "skills-group-cloud": "Cloud &amp; tools",
+    "skills-group-practices": "Practices",
+    "cv-profile-title": "Profile",
+    "cv-profile-text": "Computer engineer focused on backend development with C#/.NET and Kotlin, cloud services on AWS and test-driven development. I care about clean, maintainable code and keep learning new technologies.",
+    "cv-contact-title": "Contact"
+}

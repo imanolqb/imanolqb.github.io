@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Plantilla imprimible del CV. Usa las mismas traducciones que la web
+  (../translations/translations_<lang>.json) y se abre con ?lang=en|es|fr.
+  Los PDF de esta carpeta se generan con: node scripts/build-cv-pdf.js
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV · Imanol Benito Quintero Bermúdez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1b1f24; --muted: #555d66; --accent: #1565C0; --chip: #E3F2FD; --line: #BBDEFB; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @page { size: A4; margin: 16mm 16mm 14mm; }
+    body { font-family: 'Poppins', sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; background: #fff; }
+    .page { max-width: 178mm; margin: 0 auto; }
+    header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 14px; }
+    h1 { font-size: 22pt; font-weight: 600; line-height: 1.15; }
+    .headline { color: var(--accent); font-size: 12pt; font-weight: 500; margin-top: 2px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--muted); font-size: 9pt; }
+    .contact a { color: inherit; text-decoration: none; }
+    h2 { font-size: 11pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 14px 0 6px; }
+    .item { margin-bottom: 8px; break-inside: avoid; }
+    .item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    h3 { font-size: 10.5pt; font-weight: 600; }
+    .date { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+    .org { color: var(--muted); font-size: 9pt; }
+    p { font-weight: 300; }
+    ul.bullets { padding-left: 16px; margin-top: 4px; font-weight: 300; }
+    ul.bullets li { margin-bottom: 2px; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+    .skills h3 { font-size: 9.5pt; margin-bottom: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; }
+    .chips li { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: 8.5pt; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Imanol Benito Quintero Bermúdez</h1>
+      <div class="headline" data-translate="job-title">Software Engineer · Backend &amp; Cloud</div>
+      <div class="contact">
+        <a href="mailto:imanolquinber26@gmail.com">imanolquinber26@gmail.com</a>
+        <span>Telde, Gran Canaria</span>
+        <a href="https://www.linkedin.com/in/imanolqb">linkedin.com/in/imanolqb</a>
+        <a href="https://imanolqb.github.io">imanolqb.github.io</a>
+      </div>
+    </header>
+
+    <h2 data-translate="cv-profile-title">Profile</h2>
+    <p data-translate="cv-profile-text"></p>
+
+    <h2 data-translate="resume-experience-title">Experience</h2>
+    <div class="item">
+      <div class="item-head">
+        <h3 data-translate="resume-experience-first-name">Software Developer Intern · AIDA</h3>
+        <span class="date" data-translate="resume-experience-first-title">oct. 2024 — dec. 2024</span>
+      </div>
+      <p data-translate="resume-experience-first-text"></p>
+      <ul class="bullets" data-translate="resume-experience-first-bullets"></ul>
+    </div>
+
+    <h2 data-translate="resume-education-title">Education</h2>
+    <div class="item">
+      <div class="item-head">
+        <h3>Universidad de Las Palmas de Gran Canaria</h3>
+        <span class="date" data-translate="resume-education-first-title">2021 — Present</span>
+      </div>
+      <p data-translate="resume-education-first-text"></p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <h3 data-translate="resume-education-second-name">IES José Arencibia Gil</h3>
+        <span class="date">2019 — 2021</span>
+      </div>
+      <p data-translate="resume-education-second-text"></p>
+    </div>
+
+    <h2 data-translate="resume-skills-title">Skills</h2>
+    <div class="skills">
+      <div>
+        <h3 data-translate="skills-group-languages">Programming languages</h3>
+        <ul class="chips"><li>C#</li><li>Kotlin</li><li>Python</li><li>SQL</li><li>JavaScript</li><li>HTML &amp; CSS</li></ul>
+      </div>
+      <div>
+        <h3 data-translate="skills-group-backend">Backend &amp; frameworks</h3>
+        <ul class="chips"><li>.NET</li><li>ASP.NET Core</li><li>REST APIs</li></ul>
+      </div>
+      <div>
+        <h3 data-translate="skills-group-cloud">Cloud &amp; tools</h3>
+        <ul class="chips"><li>AWS</li><li>Git</li></ul>
+      </div>
+      <div>
+        <h3 data-translate="skills-group-practices">Practices</h3>
+        <ul class="chips"><li>TDD</li><li>Clean Code</li><li>SOLID</li><li>Agile / Scrum</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang') || 'en';
+    document.documentElement.lang = lang;
+    window.cvReady = fetch(`../translations/translations_${lang}.json`)
+      .then(r => r.json())
+      .then(data => {
+        document.querySelectorAll('[data-translate]').forEach(el => {
+          const key = el.getAttribute('data-translate');
+          if (data[key]) el.innerHTML = data[key];
+        });
+        return document.fonts.ready;
+      });
+  </script>
+</body>
+</html>
