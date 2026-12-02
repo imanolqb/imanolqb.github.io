@@ -1,7 +1,7 @@
-﻿<template>
-  <section class="experience">
-    <h3 class="h3 experience-title">{{ t('about.experience.title') }}</h3>
-    <ul class="experience-list">
+<template>
+  <section class="ui-section" aria-labelledby="orgs-title">
+    <h3 id="orgs-title" class="ui-section-title">{{ t('about.experience.title') }}</h3>
+    <ul class="org-list">
       <ExperienceItem
         v-for="experience in experiences"
         :key="experience.url"
@@ -13,78 +13,33 @@
   </section>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
+<script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { experienceLinks } from '@/content/about/experience';
 import ExperienceItem from '@/features/about/components/ExperienceItem.vue';
 
-export default defineComponent({
-  name: 'ExperienceSection',
-  components: {
-    ExperienceItem
-  },
-  setup() {
-    const { t } = useI18n();
+defineOptions({ name: 'ExperienceSection' });
 
-    return {
-      t,
-      experiences: experienceLinks
-    };
-  }
-});
+const { t } = useI18n();
+const experiences = experienceLinks;
 </script>
 
 <style scoped>
-/* .\src\features\about\components\ExperienceSection.vue */
-.experience {
-  margin-bottom: 15px;
-}
-
-.experience-title {
-  color: var(--md-sys-color-on-surface);
-  font-size: var(--fs-2);
-  margin-bottom: 20px;
-}
-
-.experience-list {
+.org-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  align-items: flex-start;
-  gap: 20px 24px;
-  margin: 0;
-  padding: 24px 0 28px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-@media (max-width: 450px) {
-  .experience-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    padding-block: 18px 24px;
-  }
-
-  .experience-title {
-    margin-bottom: 15px;
+@media (min-width: 640px) {
+  .org-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 450px) {
-  .experience-item {
-    min-width: 0;
-  }
-}
-
-@media (min-width: 580px) {
-  .experience-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
-    padding: 32px 0 34px;
-  }
-
-  .experience-title {
-    margin-bottom: 25px;
+@media (min-width: 1280px) {
+  .org-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 </style>
-

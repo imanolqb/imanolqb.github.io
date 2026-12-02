@@ -78,6 +78,10 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
+  --header-height: 64px;
+  --bottom-nav-height: 68px;
+  --container-max: 1200px;
+
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 150ms;
   --dur-base: 250ms;

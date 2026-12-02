@@ -1,32 +1,30 @@
-import studyingIcon from '@/assets/images/icon-design.svg';
-import bestPracticesIcon from '@/assets/images/icon-dev.svg';
-import softwareDevelopmentIcon from '@/assets/images/icon-development.svg';
-import keepInvestigatingIcon from '@/assets/images/icon-search.svg';
+import type { Component } from 'vue';
+import { BookOpen, CodeXml, FlaskConical, Layers } from 'lucide-vue-next';
 
 export interface ServiceDefinition {
-  icon: string;
+  icon: Component;
   titleKey: string;
   textKey: string;
 }
 
 export const serviceDefinitions: ServiceDefinition[] = [
   {
-    icon: studyingIcon,
+    icon: BookOpen,
     titleKey: 'about.services.studying.title',
     textKey: 'about.services.studying.text'
   },
   {
-    icon: bestPracticesIcon,
+    icon: CodeXml,
     titleKey: 'about.services.best-practices.title',
     textKey: 'about.services.best-practices.text'
   },
   {
-    icon: softwareDevelopmentIcon,
+    icon: Layers,
     titleKey: 'about.services.software-development.title',
     textKey: 'about.services.software-development.text'
   },
   {
-    icon: keepInvestigatingIcon,
+    icon: FlaskConical,
     titleKey: 'about.services.keep-investigating.title',
     textKey: 'about.services.keep-investigating.text'
   }

@@ -1,84 +1,72 @@
-﻿<template>
-  <div class="language-selector">
+<template>
+  <div class="lang-switch" role="group" :aria-label="t('header.language')">
     <button
       v-for="lang in languages"
       :key="lang.code"
-      class="lang-btn"
-      :class="{ active: isActive(lang.code) }"
+      type="button"
+      class="lang-switch__btn"
+      :class="{ 'is-active': locale === lang.code }"
+      :aria-pressed="locale === lang.code"
+      :lang="lang.code"
+      :title="lang.name"
       @click="changeLanguage(lang.code)"
     >
-      <img :src="lang.flag" :alt="lang.name" class="flag-icon">
-      {{ lang.name }}
+      <span aria-hidden="true">{{ lang.short }}</span>
+      <span class="sr-only">{{ lang.name }}</span>
     </button>
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
+<script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { languageOptions, type AppLocale } from '@/content/i18n/locales';
 
-export default defineComponent({
-  name: 'LanguageSelector',
-  setup() {
-    const { locale } = useI18n();
+defineOptions({ name: 'LanguageSelector' });
 
-    const isActive = (langCode: AppLocale) => locale.value === langCode;
+const { t, locale } = useI18n();
+const languages = languageOptions;
 
-    const changeLanguage = (newLang: AppLocale) => {
-      locale.value = newLang;
-      localStorage.setItem('user-lang', newLang);
-    };
-
-    return {
-      languages: languageOptions,
-      isActive,
-      changeLanguage
-    };
+function changeLanguage(newLang: AppLocale) {
+  locale.value = newLang;
+  try {
+    localStorage.setItem('user-lang', newLang);
+  } catch {
+    // Sin almacenamiento: el idioma dura lo que la pestaña.
   }
-});
+}
 </script>
 
 <style scoped>
-/* .\src\shared\components\common\LanguageSelector.vue */
-.language-selector {
-  display: flex;
-  justify-content: center;
-  margin: 0 0 20px;
-  gap: 10px;
+.lang-switch {
+  display: inline-flex;
+  padding: 0.2rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
 }
 
-.lang-btn {
-  display: flex;
-  align-items: center;
-  background: var(--md-sys-color-surface-container-low);
-  color: var(--md-sys-color-on-surface-variant);
-  border: none;
-  padding: 10px 16px;
-  border-radius: var(--md-sys-shape-corner-full);
-  cursor: pointer;
-  box-shadow: var(--md-sys-elevation-1);
-  transition: background-color var(--transition-1), color var(--transition-1), box-shadow var(--transition-1);
-  font-size: var(--fs-7);
+.lang-switch__btn {
+  min-width: 2.25rem;
+  padding: 0.35rem 0.55rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-600);
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-full);
+  transition: color var(--transition-1), background-color var(--transition-1), transform var(--transition-1);
 }
 
-.lang-btn:hover {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+.lang-switch__btn:hover {
+  color: var(--color-text);
 }
 
-.lang-btn.active {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-  font-weight: var(--fw-500);
-  box-shadow: var(--md-sys-elevation-2);
+.lang-switch__btn:active {
+  transform: scale(0.94);
 }
 
-.flag-icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  border-radius: 4px;
+.lang-switch__btn.is-active {
+  color: var(--color-text);
+  background: var(--color-surface-3);
+  box-shadow: var(--shadow-sm);
 }
 </style>
-

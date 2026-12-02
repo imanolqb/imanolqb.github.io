@@ -1,292 +1,273 @@
 <template>
-  <aside class="sidebar" :class="{ 'is-expanded': isExpanded }">
-    <div class="sidebar-info">
-      <figure class="avatar-box">
-        <img :src="avatar" alt="Imanol BermÃºdez" width="80">
+  <aside class="profile" :class="{ 'is-expanded': isExpanded }" :aria-label="t('sidebar.label')">
+    <div class="profile__head">
+      <figure class="profile__avatar">
+        <img :src="avatar" alt="Imanol Quintero Bermúdez" width="240" height="240">
       </figure>
 
-      <div class="info-content">
-        <h1 class="name">Imanol Benito</h1>
-        <h1 class="name">Quintero Bermúdez</h1>
-        <p class="title">{{ t('sidebar.job-title') }}</p>
+      <div class="profile__identity">
+        <h1 class="profile__name">
+          <span>Imanol Benito</span>
+          <span>Quintero Bermúdez</span>
+        </h1>
+        <p class="profile__role">{{ t('sidebar.job-title') }}</p>
       </div>
 
       <button
-        class="sidebar-toggle"
+        class="profile__toggle"
         type="button"
         :aria-expanded="isExpanded"
-        aria-controls="sidebar-details"
+        aria-controls="profile-details"
         :aria-label="toggleLabel"
-        @click="toggleSidebar"
+        :title="toggleLabel"
+        @click="isExpanded = !isExpanded"
       >
-        <ChevronDown class="sidebar-toggle-icon" aria-hidden="true" />
+        <ChevronDown class="profile__toggle-icon" aria-hidden="true" />
       </button>
     </div>
 
-    <div id="sidebar-details" class="sidebar-info_more">
-      <div class="separator"></div>
-
-      <ul class="contacts-list">
-        <ContactItem
-            :icon="mailOutline"
+    <div id="profile-details" class="profile__details">
+      <div class="profile__details-inner">
+        <ul class="profile__contacts">
+          <ContactItem
+            :icon="Mail"
             :title="t('sidebar.contact-email-title')"
             :content="contactEmail"
-            type="email"
-        />
-
-        <ContactItem
-            :icon="calendarOutline"
-            :title="t('sidebar.contact-birthday-title')"
-            :content="t('sidebar.contact-birthday')"
-            type="text"
-        />
-
-        <ContactItem
-            :icon="locationOutline"
+            :href="`mailto:${contactEmail}`"
+          />
+          <ContactItem
+            :icon="MapPin"
             :title="t('sidebar.contact-location-title')"
             :content="t('sidebar.contact-location')"
-            type="text"
-        />
-      </ul>
+          />
+          <ContactItem
+            :icon="Calendar"
+            :title="t('sidebar.contact-birthday-title')"
+            :content="t('sidebar.contact-birthday')"
+          />
+        </ul>
 
-      <div class="separator"></div>
-
-      <ul class="social-list">
-        <SocialLink
+        <ul class="profile__social">
+          <SocialLink
             v-for="link in socialLinks"
             :key="link.platform"
             :platform="link.platform"
             :url="link.url"
-        />
-      </ul>
+          />
+        </ul>
+
+        <a :href="cvHref" download class="ui-btn ui-btn--primary profile__cta">
+          <Download aria-hidden="true" />
+          {{ t('resume.download_cv') }}
+        </a>
+      </div>
     </div>
   </aside>
 </template>
 
-<script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+<script setup lang="ts">
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ChevronDown } from 'lucide-vue-next';
+import { Calendar, ChevronDown, Download, Mail, MapPin } from 'lucide-vue-next';
 import ContactItem from '@/shared/components/contact/ContactItem.vue';
 import SocialLink from '@/shared/components/common/SocialLink.vue';
 import { contactEmail, socialLinks } from '@/content/profile/contact';
+import { getCvHref } from '@/content/resume/cv';
 import avatar from '@/assets/images/imanol-image.png.jpg';
 
-import { mailOutline } from 'ionicons/icons';
-import { calendarOutline } from 'ionicons/icons';
-import { locationOutline } from 'ionicons/icons';
+defineOptions({ name: 'AppSidebar' });
 
-export default defineComponent({
-  name: 'AppSidebar',
-  components: {
-    ChevronDown,
-    ContactItem,
-    SocialLink
-  },
-  setup() {
-    const { t } = useI18n();
-    const isExpanded = ref(false);
+const { t, locale } = useI18n();
+const isExpanded = ref(false);
 
-    const toggleLabel = computed(() =>
-      t(isExpanded.value ? 'sidebar.collapse_details' : 'sidebar.expand_details')
-    );
-
-    const toggleSidebar = () => {
-      isExpanded.value = !isExpanded.value;
-    };
-
-    return {
-      avatar,
-      t,
-      isExpanded,
-      toggleLabel,
-      toggleSidebar,
-      mailOutline,
-      calendarOutline,
-      locationOutline,
-      contactEmail,
-      socialLinks
-    };
-  }
-});
+const toggleLabel = computed(() =>
+  t(isExpanded.value ? 'sidebar.collapse_details' : 'sidebar.expand_details')
+);
+const cvHref = computed(() => getCvHref(locale.value));
 </script>
 
 <style scoped>
-/* .\src\shared\components\sidebar\Sidebar.vue */
-/* Estilos del sidebar (mantÃ©n los que ya tienes) */
-.sidebar {
-  background: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-extra-large);
-  padding: 15px;
-  box-shadow: var(--md-sys-elevation-1);
-  z-index: 1;
-}
-
-.sidebar-info {
+.profile {
   position: relative;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.profile__head {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 1rem;
 }
 
-.sidebar-info_more {
-  opacity: 1;
-  visibility: visible;
+.profile__avatar {
+  flex-shrink: 0;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-border), 0 0 0 4px var(--color-accent-soft);
 }
 
-.sidebar-toggle {
-  position: absolute;
-  top: -15px;
-  right: -15px;
+.profile__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile__identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile__name {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  color: var(--md-sys-color-on-tertiary);
-  background: var(--md-sys-color-tertiary);
-  border: 1px solid transparent;
-  border-radius: 0 var(--md-sys-shape-corner-large);
-  box-shadow: var(--md-sys-elevation-2);
-  cursor: pointer;
-  transition: var(--transition-1);
-  z-index: 2;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  font-size: var(--text-lg);
+  font-weight: var(--fw-600);
 }
 
-.sidebar-toggle::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  background: transparent;
-  transition: var(--transition-1);
-  z-index: -1;
-}
-
-.sidebar-toggle:hover,
-.sidebar-toggle:focus-visible {
-  background: var(--md-sys-color-tertiary);
-}
-
-.sidebar-toggle:hover::before,
-.sidebar-toggle:focus-visible::before {
+.profile__role {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  color: var(--color-accent);
   background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-ring);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-600);
 }
 
-.sidebar-toggle-icon {
-  width: 20px;
-  height: 20px;
-  transition: transform var(--transition-1);
+.profile__toggle {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: color var(--transition-1), border-color var(--transition-1), transform var(--transition-1);
 }
 
-.sidebar.is-expanded .sidebar-toggle-icon {
+.profile__toggle:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent-ring);
+}
+
+.profile__toggle:active {
+  transform: scale(0.92);
+}
+
+.profile__toggle-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--transition-2);
+}
+
+.profile.is-expanded .profile__toggle-icon {
   transform: rotate(180deg);
 }
 
-.avatar-box {
-  background: var(--md-sys-color-blue-container);
-  border-radius: var(--md-sys-shape-corner-large);
+/* Plegado con grid-template-rows: anima a la altura real, sin max-height mágicos */
+.profile__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--transition-2), visibility 0s linear var(--dur-base);
+}
+
+.profile.is-expanded .profile__details {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--transition-2), visibility 0s;
+}
+
+.profile__details-inner {
+  min-height: 0;
   overflow: hidden;
 }
 
-.avatar-box img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.info-content .name {
-  color: var(--md-sys-color-on-surface);
-  font-size: var(--fs-3);
-  font-weight: var(--fw-500);
-  margin-bottom: 5px;
-}
-
-.info-content .title {
-  color: var(--md-sys-color-on-primary);
-  background: var(--md-sys-color-primary);
-  font-size: var(--fs-8);
-  font-weight: var(--fw-300);
-  padding: 3px 12px;
-  border-radius: var(--md-sys-shape-corner-full);
-  display: inline-block;
-}
-
-.separator {
-  width: 100%;
-  height: 1px;
-  background: var(--md-sys-color-outline-variant);
-  margin: 16px 0;
-}
-
-.contacts-list {
+.profile__contacts {
   display: grid;
-  gap: 16px;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
 }
 
-.social-list {
+.profile__social {
   display: flex;
-  gap: 15px;
-  padding-left: 7px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
 }
 
-@media (min-width: 580px) {
-  .sidebar {
-    padding: 30px;
+.profile__cta {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .profile {
+    padding: 1.5rem;
   }
 
-  .sidebar-toggle {
-    top: -30px;
-    right: -30px;
+  .profile__avatar {
+    width: 5.5rem;
   }
 
-  .avatar-box img {
-    width: 120px;
+  .profile__contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile__cta {
+    width: auto;
   }
 }
 
-@media (min-width: 1250px) {
-  .sidebar {
-    position: sticky;
-    top: 0;
-    flex: 0 0 350px;
-  }
-
-  .sidebar-info {
+/* Escritorio: tarjeta lateral fija y siempre desplegada */
+@media (min-width: 1024px) {
+  .profile__head {
     flex-direction: column;
     text-align: center;
   }
 
-  .sidebar-toggle {
+  .profile__avatar {
+    width: 8.5rem;
+    border-radius: var(--radius-xl);
+  }
+
+  .profile__name {
+    flex-direction: column;
+    font-size: var(--text-xl);
+  }
+
+  .profile__toggle {
     display: none;
   }
-}
 
-@media (max-width: 580px) {
-  .sidebar {
-    padding: 10px;
+  .profile__details {
+    grid-template-rows: 1fr;
+    visibility: visible;
   }
 
-  .avatar-box img {
-    width: 80px;
+  .profile__contacts {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .info-content .name {
-    font-size: var(--fs-5);
+  .profile__social {
+    justify-content: center;
   }
 
-  .info-content .title {
-    padding: 2px 8px;
-  }
-
-  .contacts-list {
-    gap: 10px;
-  }
-
-  .social-list {
-    gap: 10px;
+  .profile__cta {
+    width: 100%;
   }
 }
 </style>
-

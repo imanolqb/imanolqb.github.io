@@ -1,88 +1,89 @@
 <template>
-  <div class="personal-app">
-    <div class="app-toolbar">
-      <LanguageSelector />
-      <ThemeToggle />
+  <div class="app-shell">
+    <a class="skip-link" href="#main-content">{{ t('a11y.skip_to_content') }}</a>
+
+    <AppHeader />
+
+    <div class="ui-container app-layout">
+      <Sidebar class="app-sidebar" />
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <router-view v-slot="{ Component }" name="content">
+          <Transition name="page" mode="out-in">
+            <component :is="Component" />
+          </Transition>
+        </router-view>
+      </main>
     </div>
-    <main>
-      <Sidebar />
-      <div class="main-content">
-        <NavBar />
-        <div class="content-sections">
-          <router-view name="content"></router-view>
-        </div>
-      </div>
-    </main>
+
+    <NavBar variant="bottom" class="app-bottom-nav" />
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-import LanguageSelector from '@/shared/components/common/LanguageSelector.vue';
-import Sidebar from '@/shared/components/sidebar/Sidebar.vue';
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+import AppHeader from '@/shared/components/common/AppHeader.vue';
 import NavBar from '@/shared/components/common/NavBar.vue';
-import ThemeToggle from '@/shared/components/common/ThemeToggle.vue';
+import Sidebar from '@/shared/components/sidebar/Sidebar.vue';
 
-export default defineComponent({
-  name: 'HomeView',
-  components: {
-    LanguageSelector,
-    Sidebar,
-    NavBar,
-    ThemeToggle
-  }
-});
+defineOptions({ name: 'HomeView' });
+
+const { t } = useI18n();
 </script>
 
 <style scoped>
-/* .\src\app\HomeView.vue */
-.personal-app {
-  display: flow-root;
+.app-shell {
   min-height: 100vh;
-  padding-top: 20px;
-  color: var(--color-text);
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 1.5rem);
 }
 
-.app-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding-inline: 15px;
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-top: clamp(1rem, 3vw, 2rem);
 }
 
-.app-toolbar :deep(.language-selector) {
-  margin: 0;
+.app-main {
+  min-width: 0;
+  outline: none;
 }
 
-main {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 15px;
-  max-width: 1200px;
-  margin: 0 auto;
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-600);
 }
 
-.main-content {
-  flex: 1;
-  margin-bottom: var(--navbar-height);
+.skip-link:focus {
+  top: 0.75rem;
 }
 
-.content-sections {
-  flex-grow: 1;
-}
-
-@media (min-width: 1250px) {
-  main {
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 60px 25px;
+@media (min-width: 768px) {
+  .app-shell {
+    padding-bottom: 3rem;
   }
 
-  .main-content {
-    flex: 1;
+  .app-bottom-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
   }
 }
 </style>

@@ -1,85 +1,49 @@
-﻿<template>
-  <li class="experience-item">
-    <a :href="url" target="_blank" rel="noopener noreferrer">
-      <img :src="icon" :alt="alt">
+<template>
+  <li>
+    <a :href="url" target="_blank" rel="noopener noreferrer" class="ui-card ui-card--interactive org-tile" :title="alt">
+      <img :src="icon" :alt="alt" loading="lazy">
     </a>
   </li>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
+<script setup lang="ts">
+defineOptions({ name: 'ExperienceItem' });
 
-export default defineComponent({
-  name: 'ExperienceItem',
-  props: {
-    icon: {
-      type: String,
-      required: true
-    },
-    url: {
-      type: String,
-      required: true
-    },
-    alt: {
-      type: String,
-      required: true
-    },
-  },
-});
+defineProps<{
+  icon: string;
+  url: string;
+  alt: string;
+}>();
 </script>
 
 <style scoped>
-/* .\src\features\about\components\ExperienceItem.vue */
-.experience-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-}
-
-.experience-item a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 150px;
-  padding: 8px;
-}
-
-.experience-item img {
-  filter: grayscale(1);
-  transition: var(--transition-1);
+.org-tile {
   display: block;
-  max-width: min(220px, 100%);
-  max-height: 145px;
-  width: auto;
-  height: auto;
+  height: 6.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.org-tile img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter var(--transition-2), opacity var(--transition-2);
 }
 
-.experience-item img:hover {
+.org-tile:hover img,
+.org-tile:focus-visible img {
   filter: grayscale(0);
+  opacity: 1;
 }
 
-@media (min-width: 450px) {
-  .experience-item {
-    min-width: 0;
-  }
+/* Los logos están pensados para fondo claro: en tema oscuro se invierten a gris claro. */
+:global(:root:not([data-theme='light']) .org-tile img) {
+  filter: grayscale(1) invert(1) brightness(1.6);
 }
 
-@media (min-width: 580px) {
-  .experience-item {
-    min-width: 0;
-  }
-
-  .experience-item a {
-    min-height: 165px;
-  }
-
-  .experience-item img {
-    max-width: min(240px, 100%);
-    max-height: 155px;
-  }
+:global(:root:not([data-theme='light']) .org-tile:hover img) {
+  filter: grayscale(1) invert(1) brightness(2);
 }
 </style>
-

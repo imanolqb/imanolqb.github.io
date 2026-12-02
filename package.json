@@ -6,8 +6,6 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/space-grotesk": "^5.2.10",
-    "@ionic/core": "^8.5.5",
-    "@ionic/vue": "^8.5.5",
     "ionicons": "^7.4.0",
     "lucide-vue-next": "^0.503.0",
     "pinia": "^3.0.2",

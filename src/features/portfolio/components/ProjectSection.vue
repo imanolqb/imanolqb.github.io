@@ -1,19 +1,17 @@
-﻿<template>
-  <section class="project-section">
-    <ul class="project-list">
-      <ProjectItem
-        v-for="project in filteredProjects"
-        :key="project.url"
-        :icon="project.icon"
-        :alt="t(`portfolio.projects.${project.id}.title`)"
-        :url="project.url"
-        :title="t(`portfolio.projects.${project.id}.title`)"
-        :kind="t(`portfolio.types.${project.category}`)"
-        :period="project.period"
-        :description="t(`portfolio.projects.${project.id}.description`)"
-      />
-    </ul>
-  </section>
+<template>
+  <TransitionGroup name="project" tag="ul" class="project-grid">
+    <ProjectItem
+      v-for="project in filteredProjects"
+      :key="project.id"
+      :icon="project.icon"
+      :alt="t(`portfolio.projects.${project.id}.title`)"
+      :url="project.url"
+      :title="t(`portfolio.projects.${project.id}.title`)"
+      :kind="t(`portfolio.types.${project.category}`)"
+      :period="project.period"
+      :description="t(`portfolio.projects.${project.id}.description`)"
+    />
+  </TransitionGroup>
 </template>
 
 <script setup lang="ts">
@@ -22,14 +20,10 @@ import { useI18n } from 'vue-i18n';
 import { getProjectsByFilter, type PortfolioFilterValue } from '@/content/portfolio/projects';
 import ProjectItem from '@/features/portfolio/components/ProjectItem.vue';
 
-const props = withDefaults(defineProps<{
-  activeFilter: PortfolioFilterValue;
-}>(), {
-  activeFilter: 'all'
-});
+defineOptions({ name: 'ProjectSection' });
 
-defineOptions({
-  name: 'ProjectSection'
+const props = withDefaults(defineProps<{ activeFilter?: PortfolioFilterValue }>(), {
+  activeFilter: 'all'
 });
 
 const { t } = useI18n();
@@ -37,41 +31,25 @@ const filteredProjects = computed(() => getProjectsByFilter(props.activeFilter))
 </script>
 
 <style scoped>
-/* .\src\features\portfolio\components\ProjectSection.vue */
-.project-section {
-  margin-bottom: 30px;
-}
-
-.project-section-title {
-  color: var(--md-sys-color-on-surface);
-  font-size: var(--fs-2);
-  margin-bottom: 20px;
-}
-
-.project-list {
+.project-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-  gap: 30px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
 }
 
-@media (min-width: 580px) {
-  .project-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.project-enter-active,
+.project-leave-active {
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
-@media (min-width: 1024px) {
-  .project-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.project-enter-from,
+.project-leave-to {
+  opacity: 0;
+  transform: scale(0.97);
+}
 
-  .project-section-title {
-    margin-bottom: 25px;
-  }
+.project-leave-active {
+  position: absolute;
+  visibility: hidden;
 }
 </style>
-
