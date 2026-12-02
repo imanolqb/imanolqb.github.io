@@ -1,6 +1,6 @@
 {
     "show-contacts-text": "Afficher les contacts",
-    "job-title": "Étudiant en Génie Informatique",
+    "job-title": "Ingénieur Logiciel · Backend &amp; Cloud",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "DATE DE NAISSANCE",
     "contact-location-title": "EMPLACEMENT",
@@ -27,7 +27,7 @@
     "resume-experience-first-title": "oct. 2024 — déc. 2024",
     "resume-education-first-text": "Baccalauréat en Génie Informatique, acquérir des compétences en développement de logiciels, en ingénierie des systèmes et en technologies émergentes.",
     "resume-education-second-text": "Enseignement secondaire et Baccalauréat Technologique, avec un accent sur les matières scientifiques, mathématiques et technologiques, développant des compétences fondamentales pour le domaine de l'ingénierie.",
-    "resume-experience-first-text": "Stage curriculaire de dernière année chez AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), en tant que membre de l'équipe des ventes d'importation, contribuant au développement de fonctionnalités clés.",
+    "resume-experience-first-text": "Stage curriculaire de dernière année chez AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), la société informatique du groupe automobile Domingo Alonso, au sein de l'équipe Ventes d'importation.",
     "portfolio-select-title": "Sélectionner une catégorie",
     "portfolio-filter-all": "Tous",
     "portfolio-filter-data": "Données et IA",
@@ -49,5 +49,17 @@
     "project-kata-title": "Shopping Cart Kata (AIDA)",
     "project-kata-text": "Kata de panier d'achat en C# réalisé pendant mon stage chez AIDA, axé sur le code propre et les tests.",
     "contact-form": "Formulaire de contact",
-    "contact-send-message": "Envoyer le message"
-  }
+    "contact-send-message": "Envoyer le message",
+    "resume-download-cv": "Télécharger le CV (PDF)",
+    "resume-experience-first-name": "Développeur logiciel stagiaire · AIDA",
+    "resume-experience-first-bullets": "<li>Développement de fonctionnalités backend en C# et .NET pour les applications de ventes d'importation.</li><li>Création et maintenance d'endpoints d'API REST et des requêtes SQL associées.</li><li>Tests unitaires selon la méthode TDD pour couvrir les nouvelles fonctionnalités.</li><li>Travail en équipe agile avec Git, pull requests et revues de code.</li>",
+    "resume-education-second-name": "IES José Arencibia Gil",
+    "resume-skills-title": "Compétences",
+    "skills-group-languages": "Langages de programmation",
+    "skills-group-backend": "Backend et frameworks",
+    "skills-group-cloud": "Cloud et outils",
+    "skills-group-practices": "Méthodologies",
+    "cv-profile-title": "Profil",
+    "cv-profile-text": "Ingénieur informaticien axé sur le développement backend en C#/.NET et Kotlin, les services cloud AWS et le développement piloté par les tests. J'attache de l'importance à un code propre et maintenable, et je continue d'apprendre de nouvelles technologies.",
+    "cv-contact-title": "Contact"
+}

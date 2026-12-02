@@ -62,7 +62,7 @@
           <h1 class="name" title="Imanol Benito Quintero Bermúdez">Imanol Benito</h1>
           <h1 class="name" title="Imanol Benito Quintero Bermúdez">Quintero Bermúdez</h1>
 
-          <p data-translate="job-title" class="title">Computer Engineering Student</p>
+          <p data-translate="job-title" class="title">Software Engineer · Backend &amp; Cloud</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -172,23 +172,23 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button data-translate="about-navbar" class="navbar-link  active" data-nav-link>About</button>
+            <button data-translate="about-navbar" class="navbar-link  active" data-nav-link="about">About</button>
           </li>
 
           <li class="navbar-item">
-            <button data-translate="resume-navbar" class="navbar-link" data-nav-link>Resume</button>
+            <button data-translate="resume-navbar" class="navbar-link" data-nav-link="resume">Resume</button>
           </li>
 
           <li class="navbar-item">
-            <button data-translate="portfolio-navbar" class="navbar-link" data-nav-link>Portfolio</button>
+            <button data-translate="portfolio-navbar" class="navbar-link" data-nav-link="portfolio">Portfolio</button>
           </li>
 
           <li class="navbar-item">
-            <button data-translate="contact-navbar" class="navbar-link" data-nav-link>Contact</button>
+            <button data-translate="contact-navbar" class="navbar-link" data-nav-link="contact">Contact</button>
           </li>
 
           <li class="navbar-item">
-            <a href="tfg/tfg.html" data-translate="TFG-navbar" class="navbar-link" data-nav-link>TFG</a>
+            <a href="tfg/tfg.html" data-translate="TFG-navbar" class="navbar-link" data-nav-link="tfg">TFG</a>
           </li>
 
         </ul>
@@ -309,6 +309,39 @@
         <header>
           <h2 data-translate="resume-navbar" class="h2 article-title">Resume</h2>
         </header>
+
+        <div class="cv-download">
+          <a href="./cv/CV_Imanol_Quintero_en.pdf" class="cv-download-btn" download data-cv-download>
+            <ion-icon name="download-outline"></ion-icon>
+            <span data-translate="resume-download-cv">Download CV (PDF)</span>
+          </a>
+        </div>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            <h3 data-translate="resume-experience-title" class="h3">Experience</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 data-translate="resume-experience-first-name" class="h4 timeline-item-title">Software Developer Intern · AIDA</h4>
+              <span data-translate="resume-experience-first-title">oct. 2024 — dec. 2024</span>
+              <p data-translate="resume-experience-first-text" class="timeline-text">
+                Final-year curricular internship at AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), the IT company of the Domingo Alonso automotive group, as part of the Importer Sales team.
+              </p>
+              <!-- TODO(Imanol): confirmar los puntos marcados como suposición en el PR -->
+              <ul data-translate="resume-experience-first-bullets" class="timeline-text timeline-bullets">
+                <li>Developed backend features in C# and .NET for the importer sales applications.</li>
+                <li>Built and maintained REST API endpoints and the SQL queries behind them.</li>
+                <li>Wrote unit tests following TDD to keep new features covered.</li>
+                <li>Worked in an agile team with Git, pull requests and code reviews.</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
         <section class="timeline">
           <div class="title-wrapper">
             <div class="icon-box">
@@ -321,50 +354,65 @@
               <h4 class="h4 timeline-item-title">Universidad de Las Palmas de Gran Canaria</h4>
               <span data-translate="resume-education-first-title">2021 — Present</span>
               <p data-translate="resume-education-first-text" class="timeline-text">
-                Bachelor’s Degree in Computer Engineering, acquiring skills in software development, 
+                Bachelor’s Degree in Computer Engineering, acquiring skills in software development,
                 systems engineering, and emerging technologies.
               </p>
             </li>
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">High school at the José Arencibia Gil Institute</h4>
+              <h4 data-translate="resume-education-second-name" class="h4 timeline-item-title">IES José Arencibia Gil</h4>
               <span>2019 — 2021</span>
               <p data-translate="resume-education-second-text" class="timeline-text">
-                Secondary education and Technological Baccalaureate, with a focus on science, mathematics, and technology subjects, 
+                Secondary education and Technological Baccalaureate, with a focus on science, mathematics, and technology subjects,
                 developing fundamental skills for the engineering field.
               </p>
-
             </li>
-
           </ol>
-
         </section>
 
-        <section class="timeline">
-
+        <section class="skills">
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="code-slash-outline"></ion-icon>
             </div>
-
-            <h3 data-translate="resume-experience-title" class="h3">Experience</h3>
+            <h3 data-translate="resume-skills-title" class="h3">Skills</h3>
           </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Student internship in AIDA</h4>
-
-              <span data-translate="resume-experience-first-title">oct. 2024 — dec. 2024</span>
-
-              <p data-translate="resume-experience-first-text" class="timeline-text">
-                Final-year curricular internship at AIDA (<em>Aplicaciones Informáticas Domingo Alonso</em>), as part of the Importer Sales team, contributing to the development of key functionalities.
-              </p>
-
+          <ul class="skills-groups">
+            <li class="skills-group">
+              <h4 data-translate="skills-group-languages" class="h4 skills-group-title">Programming languages</h4>
+              <ul class="skill-chips">
+                <li class="skill-chip">C#</li>
+                <li class="skill-chip">Kotlin</li>
+                <li class="skill-chip">Python</li>
+                <li class="skill-chip">SQL</li>
+                <li class="skill-chip">JavaScript</li>
+                <li class="skill-chip">HTML &amp; CSS</li>
+              </ul>
             </li>
-
-          </ol>
-
+            <li class="skills-group">
+              <h4 data-translate="skills-group-backend" class="h4 skills-group-title">Backend &amp; frameworks</h4>
+              <ul class="skill-chips">
+                <li class="skill-chip">.NET</li>
+                <li class="skill-chip">ASP.NET Core</li>
+                <li class="skill-chip">REST APIs</li>
+              </ul>
+            </li>
+            <li class="skills-group">
+              <h4 data-translate="skills-group-cloud" class="h4 skills-group-title">Cloud &amp; tools</h4>
+              <ul class="skill-chips">
+                <li class="skill-chip">AWS</li>
+                <li class="skill-chip">Git</li>
+              </ul>
+            </li>
+            <li class="skills-group">
+              <h4 data-translate="skills-group-practices" class="h4 skills-group-title">Practices</h4>
+              <ul class="skill-chips">
+                <li class="skill-chip">TDD</li>
+                <li class="skill-chip">Clean Code</li>
+                <li class="skill-chip">SOLID</li>
+                <li class="skill-chip">Agile / Scrum</li>
+              </ul>
+            </li>
+          </ul>
         </section>
 
       </article>
