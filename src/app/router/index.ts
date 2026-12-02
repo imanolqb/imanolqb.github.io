@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import type { Component } from 'vue';
 import { childRoutes, type NavigationRouteName } from '@/content/app/navigation';
 import HomeView from '@/app/HomeView.vue';
@@ -15,8 +15,15 @@ const routeComponents: Record<NavigationRouteName, Component> = {
   contact: ContactView
 };
 
+// Compatibilidad con enlaces antiguos tipo /#/about: los convertimos en /about
+// antes de que arranque el router, sin añadir una entrada nueva al historial.
+if (window.location.hash.startsWith('#/')) {
+  const legacyPath = window.location.hash.slice(1);
+  window.history.replaceState(null, '', `${import.meta.env.BASE_URL.replace(/\/$/, '')}${legacyPath}`);
+}
+
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/planning-poker',

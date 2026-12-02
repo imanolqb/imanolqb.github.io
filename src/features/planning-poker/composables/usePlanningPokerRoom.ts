@@ -91,7 +91,7 @@ export function usePlanningPokerRoom() {
       return '';
     }
 
-    return `${window.location.origin}${window.location.pathname}${window.location.search}#/planning-poker/${room.value.code}`;
+    return `${window.location.origin}${import.meta.env.BASE_URL}planning-poker/${room.value.code}`;
   });
 
   const stats = computed<PlanningPokerStats>(() => {
