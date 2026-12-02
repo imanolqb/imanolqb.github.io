@@ -128,6 +128,17 @@ for (let i = 0; i < formInputs.length; i++) {
   });
 }
 
+// send the form through the visitor's mail client (no backend needed)
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const name = form.elements.fullname.value.trim();
+  const email = form.elements.email.value.trim();
+  const message = form.elements.message.value.trim();
+  const subject = encodeURIComponent("Contacto web: " + name);
+  const body = encodeURIComponent(message + "\n\n" + name + " <" + email + ">");
+  window.location.href = form.getAttribute("action") + "?subject=" + subject + "&body=" + body;
+});
+
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
