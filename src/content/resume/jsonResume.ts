@@ -105,7 +105,7 @@ export const resumeOrganizations: Record<ResumeOrganizationId, ResumeOrganizatio
 export const resume: JsonResume = {
   basics: {
     name: 'Imanol Quintero Bermudez',
-    label: 'Computer Engineer',
+    label: 'Computer Engineer · PhD student in Computational Engineering',
     email: 'imanolquinber26@gmail.com',
     location: {
       city: 'Telde',
@@ -139,40 +139,51 @@ export const resume: JsonResume = {
     {
       id: 'planimatik',
       name: 'Planimatik',
-      position: 'AI Backend Developer',
+      position: 'Backend Developer',
       url: resumeOrganizations.planimatik.url,
       startDate: '2026-09',
-      summary: 'Backend development focused on artificial intelligence integration.',
-      highlights: ['PHP', 'Symfony', 'PostgreSQL', 'RabbitMQ', 'Docker', 'REST APIs'],
+      summary: 'Backend API (Odin) connecting platform data with Myla, Planimatik\'s AI assistant.',
+      highlights: ['PHP', 'Symfony', 'PostgreSQL', 'REST APIs', 'Docker', 'AI integration'],
       organizationId: 'planimatik',
       i18nBase: 'resume.experience.planimatik'
     },
     {
       id: 'aida',
       name: 'Aplicaciones Informaticas Domingo Alonso',
-      position: 'Junior Software Developer',
+      position: 'Associate Software Engineer',
       url: resumeOrganizations.aida.url,
       startDate: '2025-08',
       endDate: '2026-08',
-      summary: 'Full-stack development and migration of the SIMA platform to Blazor.',
-      highlights: ['.NET', 'C#', 'Blazor', 'ASP.NET Core', 'Entity Framework Core', 'SQL Server'],
+      summary: 'Enterprise applications within SIMA Suite and migration of legacy functionality to ASP.NET Core and Blazor.',
+      highlights: ['C#', '.NET', 'Blazor', 'ASP.NET Core', 'SQL Server', 'Azure DevOps'],
       organizationId: 'aida',
       i18nBase: 'resume.experience.aida'
     },
     {
       id: 'internship',
       name: 'Aplicaciones Informaticas Domingo Alonso',
-      position: 'Intern Software Developer',
+      position: 'Software Development Intern',
       url: resumeOrganizations.aida.url,
       startDate: '2024-10',
       endDate: '2024-12',
-      summary: 'Final-year curricular internship as part of the Importer Sales team.',
-      highlights: ['.NET', 'C#', 'SQL Server', 'Git', 'Agile'],
+      summary: 'SIMA Suite development and maintenance, and migration of libraries between .NET versions.',
+      highlights: ['C#', '.NET Framework', '.NET Core', 'SQL Server', 'Scrum'],
       organizationId: 'aida',
       i18nBase: 'resume.experience.internship'
     }
   ],
   education: [
+    {
+      id: 'phd',
+      institution: resumeOrganizations.ulpgc.name,
+      url: resumeOrganizations.ulpgc.url,
+      area: 'Telecommunication Technologies and Computational Engineering (TTIC)',
+      studyType: 'Doctoral programme',
+      startDate: '2026-10',
+      summary: 'Artificial intelligence for assessing climate change-related risks in the Canary eastern boundary upwelling system.',
+      organizationId: 'ulpgc',
+      i18nBase: 'resume.education.phd'
+    },
     {
       id: 'master',
       institution: resumeOrganizations.ulpgc.name,
@@ -180,6 +191,7 @@ export const resume: JsonResume = {
       area: 'Intelligent Systems and Numerical Applications in Engineering',
       studyType: "Official Master's Degree",
       startDate: '2025-09',
+      endDate: '2026-09',
       summary: 'Advanced studies in artificial intelligence, data analysis, and numerical applications.',
       organizationId: 'siani',
       i18nBase: 'resume.education.master'

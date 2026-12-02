@@ -3,13 +3,15 @@
     <ProjectItem
       v-for="project in filteredProjects"
       :key="project.id"
-      :icon="project.icon"
-      :alt="t(`portfolio.projects.${project.id}.title`)"
+      :image="project.image"
+      :placeholder-icon="project.placeholderIcon"
       :url="project.url"
       :title="t(`portfolio.projects.${project.id}.title`)"
       :kind="t(`portfolio.types.${project.category}`)"
       :period="project.period"
       :description="t(`portfolio.projects.${project.id}.description`)"
+      :stack="project.stack"
+      :cta="t('portfolio.view_code')"
     />
   </TransitionGroup>
 </template>

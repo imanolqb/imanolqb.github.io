@@ -8,7 +8,7 @@
     "label": "Navegación principal"
   },
   "sidebar": {
-    "job-title": "Ingeniero Informático",
+    "job-title": "Ingeniero Informático · Doctorando",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "FECHA DE NACIMIENTO",
     "contact-birthday": "9 octubre, 2003",
@@ -20,8 +20,8 @@
   },
   "seo": {
     "default": {
-      "title": "Imanol Quintero Bermúdez | Perfil de Ingeniero Informático",
-      "description": "Página personal de Imanol Quintero Bermúdez, Ingeniero Informático y Desarrollador de Software Junior."
+      "title": "Imanol Quintero Bermúdez | Ingeniero Informático y Doctorando",
+      "description": "Página personal de Imanol Quintero Bermúdez: ingeniero informático, desarrollador backend y doctorando en IA e ingeniería computacional."
     },
     "about": {
       "title": "Sobre mí | Imanol Quintero Bermúdez",
@@ -45,85 +45,107 @@
     }
   },
   "about": {
-    "title": "Sobre Mí",
+    "title": "Sobre mí",
     "text": {
-      "p1": "Nacido en Gran Canaria, completé la Educación Secundaria Obligatoria y el Bachillerato en el Instituto José Arencibia Gil. Tras superar la prueba de acceso a la universidad y sin tener aún una decisión clara sobre mi futuro, opté por cursar el Grado en Ingeniería Informática en la Universidad de Las Palmas de Gran Canaria. Mi interés por las nuevas tecnologías y las metodologías aplicadas tanto en situaciones cotidianas como en el ámbito científico fue el motor que me llevó a esta decisión.",
-      "p2": "Durante estos años, he cultivado una gran motivación por aprender y desarrollarme en diversas áreas, especialmente en el ámbito del desarrollo de software y en la adquisición de buenas prácticas de programación.",
-      "p3": "En mi último año de carrera, tuve la oportunidad de realizar las prácticas curriculares en Aplicaciones Informáticas Domingo Alonso, empresa matriz del grupo automovilístico Domingo Alonso. Durante esta experiencia, contribuí al desarrollo de funcionalidades avanzadas en proyectos de backend utilizando tecnologías modernas como .NET.",
-      "p4": "He finalizado mis estudios en Ingeniería Informática con un Trabajo de Fin de Grado orientado a la ciencia computacional, en el que desarrollé modelos predictivos aplicados a datos oceánicos. Tras esta etapa académica, me incorporé nuevamente a Aplicaciones Informáticas Domingo Alonso como Associate (Junior Software Developer), participando en la iniciativa de migrar su producto SIMA a la tecnología Blazor, contribuyendo así a la modernización y evolución de la plataforma."
+      "p1": "Desarrollo software backend en la empresa y software científico para la investigación. Estudié Ingeniería Informática en la Universidad de Las Palmas de Gran Canaria y el Máster en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería (SIANI). Desde octubre de 2026 soy doctorando del programa TTIC, donde investigo cómo <strong>la inteligencia artificial puede evaluar los riesgos derivados del cambio climático</strong> en el sistema de afloramiento canario.",
+      "p2": "En lo profesional, pasé dos años en <em>Aplicaciones Informáticas Domingo Alonso</em> (AIDA), primero en prácticas y después como Associate Software Engineer, desarrollando SIMA Suite con C#, .NET y Blazor y migrando funcionalidades heredadas a ASP.NET Core. Hoy soy <strong>Backend Developer en Planimatik</strong>, donde evoluciono la API Odin en PHP/Symfony que alimenta a Myla, el asistente de IA de la plataforma.",
+      "p3": "Me importan el código limpio, los principios SOLID y el diseño mantenible, y disfruto construyendo software que conecta datos ambientales con modelos predictivos."
     },
     "services": {
-      "title": "Lo que estoy haciendo",
+      "title": "En qué trabajo",
       "studying": {
-        "title": "Estudiando",
-        "text": "Participando en un aprendizaje continuo y adquiriendo nuevas habilidades para mantenerse actualizado con las últimas tendencias, conocimientos y tecnologías."
+        "title": "Ingeniería de software",
+        "text": "Diseño, desarrollo y mantenimiento de aplicaciones empresariales siguiendo Clean Code y los principios SOLID."
       },
       "best-practices": {
-        "title": "Buenas prácticas",
-        "text": "Siempre esforzándome por seguir las mejores prácticas en el desarrollo web. Esto incluye escribir código limpio y usar control de versiones."
+        "title": "Backend y arquitectura",
+        "text": "Servicios backend, APIs REST, integración de aplicaciones, migración de sistemas heredados y componentes reutilizables."
       },
       "software-development": {
-        "title": "Desarrollo de software",
-        "text": "Interesado en el campo del desarrollo de software. Continuamente aprendiendo y aplicando nuevas tecnologías para resolver problemas complejos y mejorar las experiencias de los usuarios."
+        "title": "IA y computación científica",
+        "text": "Machine learning y deep learning con PyTorch, flujos de datos con NetCDF/xarray y modelado predictivo."
       },
       "keep-investigating": {
-        "title": "¡A seguir investigando!",
-        "text": "Realizando investigaciones exhaustivas para proporcionar información y conocimientos de alta calidad."
+        "title": "Investigación",
+        "text": "Evaluación de riesgos climáticos, modelado oceánico, simulación basada en agentes y ciencia de datos ambientales."
       }
     },
     "experience": {
-      "title": "Experiencia Académica y Profesional"
-    }
+      "title": "Dónde he estudiado y trabajado"
+    },
+    "lead": "Ingeniero informático que combina el desarrollo de software profesional con la investigación en inteligencia artificial, simulación numérica y oceanografía."
   },
   "resume": {
     "title": "Currículum",
     "download_cv": "Descargar CV",
     "education": {
       "title": "Educación",
-      "master": {
-        "title": "Máster Oficial en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería del Instituto SIANI",
+      "phd": {
+        "title": "Doctorado en Tecnologías de Telecomunicación e Ingeniería Computacional (TTIC)",
         "institution": "Universidad de Las Palmas de Gran Canaria",
+        "degree": "Programa de doctorado TTIC",
+        "date": "oct. 2026 – actualidad",
+        "description": "Tesis: marco de inteligencia artificial para evaluar los riesgos derivados del cambio climático en el sistema de afloramiento del borde oriental canario. Dirigida por Yeray Santana Falcón (IOCAG) y José Juan Hernández Cabrera (SIANI)."
+      },
+      "master": {
+        "title": "Máster en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería",
+        "institution": "SIANI · Universidad de Las Palmas de Gran Canaria",
         "degree": "Máster Oficial en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería",
-        "date": "sep. 2025 - Presente",
-        "description": "Máster Oficial en Sistemas Inteligentes y Aplicaciones Numéricas en Ingeniería, adquiriendo habilidades avanzadas en inteligencia artificial, análisis de datos y aplicaciones numéricas."
+        "date": "sep. 2025 – sep. 2026",
+        "description": "Inteligencia artificial, ciencia de datos, modelado computacional, simulación numérica y sistemas inteligentes, con formación orientada a la investigación en computación científica y optimización."
       },
       "university": {
         "title": "Grado en Ingeniería Informática",
         "institution": "Universidad de Las Palmas de Gran Canaria",
         "degree": "Grado en Ingeniería Informática",
-        "date": "sep. 2021 - jul. 2025",
-        "description": "Grado en Ingeniería Informática, adquiriendo habilidades en desarrollo de software, ingeniería de sistemas y tecnologías emergentes."
+        "date": "sep. 2021 – jul. 2025",
+        "description": "Ingeniería del software, algoritmos, bases de datos, sistemas distribuidos y tecnologías web. TFG sobre modelado predictivo y explicativo de entornos oceanográficos con machine learning."
       },
       "highschool": {
-        "title": "Instituto de Educación Secundaria José Arencibia Gil",
-        "institution": "Instituto José Arencibia Gil",
+        "title": "Bachillerato de Ciencias y Tecnología",
+        "institution": "IES José Arencibia Gil",
         "degree": "Bachillerato Tecnológico",
-        "date": "sep. 2019 - jun. 2021",
-        "description": "Educación Secundaria y Bachillerato Tecnológico, con un enfoque en materias de ciencias, matemáticas y tecnología, desarrollando habilidades fundamentales para el campo de la ingeniería."
+        "date": "sep. 2019 – jun. 2021",
+        "description": "Bachillerato con orientación a ciencias, matemáticas y tecnología."
       }
     },
     "experience": {
       "title": "Experiencia Profesional",
       "internship": {
-        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-        "position": "Desarrollador de Software En Prácticas",
-        "date": "oct. 2024 - dic. 2024",
-        "description": "Prácticas curriculares de último año en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), formando parte del equipo de Ventas de Importación, contribuyendo al desarrollo de funcionalidades clave.",
-        "technologies": "Tecnologías: .NET, C#, SQL Server, Git, Agile"
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Desarrollador de software en prácticas",
+        "date": "oct. 2024 – dic. 2024",
+        "description": "Desarrollo y mantenimiento de SIMA Suite: análisis, implementación y pruebas de funcionalidades, y migración de librerías y APIs entre versiones de .NET, junto a ingenieros sénior con Scrum y pair programming."
       },
       "aida": {
         "company": "Aplicaciones Informáticas Domingo Alonso",
-        "position": "Desarrollador de Software Junior",
-        "date": "ago. 2025 - ago. 2026",
-        "description": "Contrato como Desarrollador de Software Junior en AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), centrado en el desarrollo full-stack y contribuyendo a la creación de funcionalidades avanzadas para el grupo de automoción. Migración de la plataforma DMS SIMA a Blazor, mejorando la experiencia del usuario y optimizando el rendimiento de la aplicación.",
-        "technologies": "Tecnologías: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+        "position": "Associate Software Engineer",
+        "date": "ago. 2025 – ago. 2026",
+        "description": "Desarrollo y evolución de aplicaciones empresariales de SIMA Suite. Servicios backend y APIs REST para la gestión de usuarios, clientes y terceros, migración de funcionalidades heredadas a ASP.NET Core y Blazor, y componentes de interfaz reutilizables. Análisis técnico y revisiones de código con Product Owners usando Kanban."
       },
       "planimatik": {
-        "company": "<i>Planimatik</i>",
-        "position": "Desarrollador Backend IA",
-        "date": "sep. 2026 - Presente",
-        "description": "Desarrollo de soluciones backend orientadas a la integración de inteligencia artificial, participando en el diseño e implementación de APIs, procesamiento asíncrono de tareas y arquitecturas escalables. Desarrollo de servicios para la gestión y procesamiento de trabajos mediante colas de mensajes, aplicando buenas prácticas de arquitectura de software, persistencia de datos y contenerización.",
-        "technologies": "Tecnologías: PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, REST APIs, Git, Inteligencia Artificial."
+        "company": "Planimatik",
+        "position": "Backend Developer",
+        "date": "sep. 2026 – actualidad",
+        "description": "Desarrollo y evoluciono la API backend Odin en PHP/Symfony, que conecta los datos de la plataforma con Myla, el asistente de IA integrado de Planimatik. Diseño endpoints REST, lógica de negocio y servicios de acceso a datos sobre PostgreSQL, y construyo los flujos de datos que dan soporte a las funciones de IA."
+      }
+    },
+    "skills": {
+      "title": "Habilidades",
+      "groups": {
+        "backend": "Backend",
+        "web": "Web",
+        "data-ai": "Datos e IA",
+        "databases": "Bases de datos",
+        "tools": "Herramientas",
+        "other-languages": "Otros lenguajes"
+      },
+      "languages": {
+        "title": "Idiomas",
+        "es": "Español",
+        "en": "Inglés",
+        "fr": "Francés",
+        "native": "Nativo"
       }
     }
   },
@@ -132,28 +154,49 @@
     "filter_label": "Filtrar proyectos del portfolio",
     "types": {
       "all": "Todo",
-      "web": "Desarrollo Web",
-      "applications": "Aplicaciones",
-      "projects": "Proyectos"
+      "data": "Datos e IA",
+      "web": "Web",
+      "apps": "Apps y software"
     },
     "projects": {
-      "fsi-search": {
-        "title": "Proyecto 1 FSI",
-        "description": "Algoritmos de búsqueda no informada para recorrer o buscar elementos ponderados en un grafo."
-      },
-      "fsi-neural-network": {
-        "title": "Proyecto 2 FSI",
-        "description": "Desarrollo de una red neuronal efectiva para clasificar conjuntos de imágenes."
+      "tfm-ocean-carbonate-abm": {
+        "title": "Modelo híbrido del carbonato oceánico (TFM)",
+        "description": "Modelo basado en agentes sobre una malla oceánica 3D de Macaronesia, acoplado a una 3D U-Net en PyTorch que estima DIC y alcalinidad, y a PyCO2SYS para obtener pH y pCO2."
       },
       "tfg-oceanographic-data": {
-        "title": "TFG Datos Oceanográficos",
-        "description": "Desarrollo de una red neuronal para estimar la Producción Primaria Neta (NPP) del océano usando datos oceanográficos."
+        "title": "Gemelo digital de la productividad oceánica (TFG)",
+        "description": "Gemelo digital inteligente que predice la productividad primaria marina a partir de datos de observación de la Tierra, con pipelines ETL para grandes conjuntos oceanográficos y visualizaciones interactivas."
       },
-      "tfm-ocean-carbonate-abm": {
-        "title": "TFM ABM Sistema Carbonato Oceánico",
-        "description": "Desarrollo de un modelo basado en agentes (ABM) para simular el sistema carbonato oceánico y estudiar el ciclo del carbono."
+      "bag-of-words-cdi": {
+        "title": "Recomendador de revistas científicas",
+        "description": "Clasifica artículos científicos según la revista a la que pertenecen. Compara modelos clásicos (Bag of Words + TF-IDF) con redes neuronales en PyTorch y técnicas para clases desbalanceadas."
+      },
+      "ai-job-processor": {
+        "title": "AI Job Processor",
+        "description": "Procesador de tareas en segundo plano apoyado en inteligencia artificial para automatizar y gestionar trabajos."
+      },
+      "courtlink": {
+        "title": "CourtLink",
+        "description": "Aplicación web desarrollada con Angular en la asignatura de Programación Web Móvil de la ULPGC."
+      },
+      "weathernow": {
+        "title": "WeatherNOW",
+        "description": "App nativa de Android para consultar el tiempo, desarrollada en Kotlin para la asignatura de Programación de Aplicaciones Móviles Nativas."
+      },
+      "shopping-cart-kata": {
+        "title": "Shopping Cart Kata (AIDA)",
+        "description": "Kata de carrito de la compra en C# realizada durante mis prácticas en AIDA, centrada en código limpio y pruebas."
+      },
+      "fsi-neural-network": {
+        "title": "Red neuronal de clasificación de imágenes",
+        "description": "Red neuronal para clasificar conjuntos de imágenes (Fundamentos de los Sistemas Inteligentes)."
+      },
+      "fsi-search": {
+        "title": "Algoritmos de búsqueda en grafos",
+        "description": "Algoritmos de búsqueda no informada para recorrer grafos ponderados (Fundamentos de los Sistemas Inteligentes)."
       }
-    }
+    },
+    "view_code": "Ver código"
   },
   "contact": {
     "title": "Contacto",
@@ -169,14 +212,6 @@
       "error": "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde."
     }
   },
-  "tfg": {
-    "title": "Trabajo Fin de Grado",
-    "title-2": "Trabajo Fin<br>de Grado",
-    "description": {
-      "p1": "El Trabajo Fin de Grado (TFG) es un proyecto académico que se realiza al final del Grado en Ingeniería Informática. Su objetivo es aplicar los conocimientos adquiridos a lo largo de la carrera en un proyecto práctico.",
-      "p2": "El TFG puede abarcar diversas áreas, como desarrollo de software, inteligencia artificial, redes, bases de datos y más. Los estudiantes trabajan bajo la supervisión de un tutor y presentan su trabajo ante un tribunal evaluador."
-    }
-  },
   "theme": {
     "switch_to_light": "Cambiar a modo claro",
     "switch_to_dark": "Cambiar a modo oscuro"
@@ -187,5 +222,13 @@
   "header": {
     "home": "Inicio",
     "language": "Idioma"
+  },
+  "tfg": {
+    "title": "Trabajo Fin de Grado",
+    "title-2": "Trabajo Fin<br>de Grado",
+    "description": {
+      "p1": "El Trabajo Fin de Grado (TFG) es un proyecto académico que se realiza al final del Grado en Ingeniería Informática. Su objetivo es aplicar los conocimientos adquiridos a lo largo de la carrera en un proyecto práctico.",
+      "p2": "El TFG puede abarcar diversas áreas, como desarrollo de software, inteligencia artificial, redes, bases de datos y más. Los estudiantes trabajan bajo la supervisión de un tutor y presentan su trabajo ante un tribunal evaluador."
+    }
   }
 }
