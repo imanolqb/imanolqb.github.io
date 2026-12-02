@@ -38,10 +38,6 @@
     "contact": {
       "title": "Contact | Imanol Quintero Bermúdez",
       "description": "Coordonnées et formulaire de contact pour Imanol Quintero Bermúdez."
-    },
-    "planning_poker": {
-      "title": "Planning Poker",
-      "description": "Salle de Planning Poker pour les sessions d'estimation agile."
     }
   },
   "about": {
@@ -159,6 +155,10 @@
       "apps": "Applications"
     },
     "projects": {
+      "deckly": {
+        "title": "Deckly : Planning Poker en ligne",
+        "description": "Application web de Planning Poker pour estimer en équipe en temps réel : salles partagées par lien, vote avec des cartes et révélation des résultats, avec thèmes clair et sombre."
+      },
       "tfm-ocean-carbonate-abm": {
         "title": "Modèle hybride du carbonate océanique (Master)",
         "description": "Modèle multi-agents sur une grille océanique 3D de la Macaronésie, couplé à un 3D U-Net PyTorch qui estime le DIC et l’alcalinité, et à PyCO2SYS pour obtenir le pH et la pCO2."
