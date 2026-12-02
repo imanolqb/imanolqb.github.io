@@ -1,89 +1,78 @@
 <template>
-  <li class="social-item">
-    <a :href="url" class="social-link" target="_blank" rel="noopener noreferrer">
-      <ion-icon :icon="platformIcon" :aria-label="`${platform} logo`" :class="['social-icon', `social-icon--${platform}`]"></ion-icon>
+  <li>
+    <a
+      :href="url"
+      class="social-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      :aria-label="labels[platform]"
+      :title="labels[platform]"
+    >
+      <span class="social-link__icon" :style="{ '--icon': `url(&quot;${icons[platform]}&quot;)` }" aria-hidden="true"></span>
     </a>
   </li>
 </template>
 
-<script lang="ts">
-import { computed, defineComponent } from 'vue';
-import type { PropType } from 'vue';
-import { IonIcon } from '@ionic/vue';
-import { logoInstagram, logoLinkedin, logoX } from 'ionicons/icons';
+<script setup lang="ts">
+import { logoGithub, logoInstagram, logoLinkedin, logoX } from 'ionicons/icons';
 import type { SocialPlatform } from '@/content/profile/contact';
 
-// Iconos empaquetados con la app (antes venían de un CDN externo que retiró linkedin.svg y x.svg).
-const platformIcons: Record<SocialPlatform, string> = {
+defineOptions({ name: 'SocialLink' });
+
+defineProps<{
+  platform: SocialPlatform;
+  url: string;
+}>();
+
+// Logos de marca como máscara CSS: heredan el color del texto y cambian con el tema.
+const icons: Record<SocialPlatform, string> = {
   linkedin: logoLinkedin,
+  github: logoGithub,
   x: logoX,
   instagram: logoInstagram
 };
 
-export default defineComponent({
-  name: 'SocialLink',
-  components: {
-    IonIcon
-  },
-  props: {
-    platform: {
-      type: String as PropType<SocialPlatform>,
-      required: true
-    },
-    url: {
-      type: String,
-      required: true
-    }
-  },
-  setup(props) {
-    const platformIcon = computed(() => platformIcons[props.platform]);
-
-    return {
-      platformIcon
-    };
-  }
-});
+const labels: Record<SocialPlatform, string> = {
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  x: 'X',
+  instagram: 'Instagram'
+};
 </script>
 
 <style scoped>
-/* .\src\shared\components\common\SocialLink.vue */
 .social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--md-sys-color-surface-container-low);
-  box-shadow: var(--md-sys-elevation-1);
-  transition: background-color var(--transition-1), box-shadow var(--transition-1), transform var(--transition-1);
-}
-
-.social-icon {
-  font-size: 18px;
-  transition: color var(--transition-1), transform var(--transition-1);
-}
-
-.social-icon--linkedin {
-  color: var(--color-text);
-}
-
-.social-icon--x {
-  color: var(--color-text);
-}
-
-.social-icon--instagram {
-  color: var(--color-text);
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    color var(--transition-1),
+    background-color var(--transition-1),
+    border-color var(--transition-1),
+    transform var(--transition-1);
 }
 
 .social-link:hover {
-  background-color: var(--md-sys-color-tertiary);
-  box-shadow: var(--md-sys-elevation-2);
-  transform: translateY(-3px);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-ring);
+  transform: translateY(-2px);
 }
 
-.social-link:hover .social-icon {
-  color: var(--md-sys-color-on-tertiary);
+.social-link:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.social-link__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 </style>
-

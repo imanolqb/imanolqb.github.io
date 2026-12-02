@@ -1,96 +1,107 @@
-﻿<template>
+<template>
   <li class="timeline-item">
-    <h4 class="h4 timeline-item-institution" v-html="institution"></h4>
-    <h4 class="h4 timeline-item-title" v-html="title"></h4>
-    <span v-html="period"></span>
-    <p class="timeline-text" v-html="text"></p>
+    <div class="ui-card ui-card--interactive timeline-item__card">
+      <p class="timeline-item__period" v-html="period"></p>
+      <h4 class="timeline-item__title" v-html="title"></h4>
+      <p v-if="institution" class="timeline-item__institution" v-html="institution"></p>
+      <p class="timeline-item__text" v-html="text"></p>
+      <ul v-if="tags.length" class="ui-chip-list timeline-item__tags">
+        <li v-for="tag in tags" :key="tag" class="ui-chip">{{ tag }}</li>
+      </ul>
+    </div>
   </li>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
+<script setup lang="ts">
+defineOptions({ name: 'TimelineItem' });
 
-export default defineComponent({
-  name: 'TimelineItem',
-  props: {
-    title: {
-      type: String,
-      required: true
-    },
-    institution: {
-      type: String,
-      default: ''
-    },
-    period: {
-      type: String,
-      required: true
-    },
-    text: {
-      type: String,
-      required: true
-    }
-  }
+withDefaults(defineProps<{
+  title: string;
+  institution?: string;
+  period: string;
+  text: string;
+  tags?: string[];
+}>(), {
+  institution: '',
+  tags: () => []
 });
 </script>
 
 <style scoped>
-/* .\src\features\resume\components\TimelineItem.vue */
 .timeline-item {
   position: relative;
-  margin-bottom: 20px;
+  padding-left: 1.75rem;
 }
 
-.timeline-item:not(:last-child)::before {
-  content: "";
+.timeline-item + .timeline-item {
+  margin-top: 1rem;
+}
+
+/* Línea vertical */
+.timeline-item::before {
+  content: '';
   position: absolute;
-  top: -25px;
-  left: -30px;
-  width: 1px;
-  height: calc(100% + 50px);
-  background: var(--md-sys-color-outline-variant);
+  top: 0;
+  bottom: -1rem;
+  left: 0.3rem;
+  width: 2px;
+  background: var(--color-border);
 }
 
+.timeline-item:last-child::before {
+  bottom: auto;
+  height: 1.5rem;
+}
+
+/* Punto */
 .timeline-item::after {
-  content: "";
+  content: '';
   position: absolute;
-  top: 5px;
-  left: -33px;
-  height: 6px;
-  width: 6px;
-  background: var(--md-sys-color-tertiary);
+  top: 1.35rem;
+  left: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--color-accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--md-sys-color-tertiary-container);
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
 }
 
-.timeline-item-title {
-  font-size: var(--fs-6);
-  line-height: 1.3;
-  margin-bottom: 7px;
-  font-style: italic;
+.timeline-item__card {
+  padding: 1.1rem 1.25rem;
 }
 
-.timeline-item-institution {
-  font-size: var(--fs-6);
-  line-height: 1.3;
-  margin-bottom: 7px;
+.timeline-item__period {
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-600);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.timeline-text {
-  color: var(--md-sys-color-on-surface-variant);
-  font-weight: var(--fw-300);
-  line-height: 1.6;
+.timeline-item__title {
+  margin-top: 0.35rem;
+  font-size: var(--text-lg);
 }
 
-@media (min-width: 580px) {
-  .timeline-item:not(:last-child)::before {
-    left: -40px;
-  }
+.timeline-item__institution {
+  margin-top: 0.15rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-500);
+}
 
-  .timeline-item::after {
-    height: 8px;
-    width: 8px;
-    left: -43px;
-  }
+.timeline-item__institution :deep(i) {
+  font-style: normal;
+}
+
+.timeline-item__text {
+  margin-top: 0.65rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.timeline-item__tags {
+  margin-top: 0.85rem;
 }
 </style>
-

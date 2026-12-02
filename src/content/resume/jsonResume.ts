@@ -119,6 +119,11 @@ export const resume: JsonResume = {
         url: 'https://www.linkedin.com/in/imanolqb'
       },
       {
+        network: 'GitHub',
+        username: 'imanolqb',
+        url: 'https://github.com/imanolqb'
+      },
+      {
         network: 'X',
         username: 'imanolqb',
         url: 'https://x.com/imanolqb'

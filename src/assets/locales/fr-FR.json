@@ -4,7 +4,8 @@
     "resume": "Résumé",
     "portfolio": "Portfolio",
     "contact": "Contact",
-    "tfg": "TFG"
+    "tfg": "TFG",
+    "label": "Navigation principale"
   },
   "sidebar": {
     "job-title": "Ingénieur Informatique",
@@ -14,7 +15,8 @@
     "contact-location-title": "EMPLACEMENT",
     "contact-location": "Telde, Grande Canarie, Îles Canaries",
     "expand_details": "Afficher les coordonnées",
-    "collapse_details": "Masquer les coordonnées"
+    "collapse_details": "Masquer les coordonnées",
+    "label": "Profil"
   },
   "seo": {
     "default": {
@@ -178,5 +180,12 @@
   "theme": {
     "switch_to_light": "Passer en mode clair",
     "switch_to_dark": "Passer en mode sombre"
+  },
+  "a11y": {
+    "skip_to_content": "Aller au contenu"
+  },
+  "header": {
+    "home": "Accueil",
+    "language": "Langue"
   }
 }

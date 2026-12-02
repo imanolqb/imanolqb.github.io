@@ -1,7 +1,4 @@
 @import './tokens.css';
-@import './controls.css';
 @import './reset.css';
 @import './base.css';
-@import './layout.css';
-@import './features.css';
-@import './responsive.css';
+@import './ui.css';

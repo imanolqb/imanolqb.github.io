@@ -1,6 +1,6 @@
 <template>
   <section class="contact-form">
-    <h3 class="h3 form-title">{{ t('contact.contact-form.title') }}</h3>
+    <h3 class="ui-section-title form-title">{{ t('contact.contact-form.title') }}</h3>
     <form @submit.prevent="submitForm" class="form" data-form>
       <div class="input-wrapper">
         <label class="sr-only" for="contact-name">
@@ -61,8 +61,8 @@
           required
       ></textarea>
 
-      <button class="form-btn" type="submit" :disabled="isSubmitting">
-        <ion-icon :icon="paperPlaneOutline" class="ion-icon"></ion-icon>
+      <button class="ui-btn ui-btn--primary form-btn" type="submit" :disabled="isSubmitting">
+        <Send aria-hidden="true" />
         <span>{{ isSubmitting ? t('contact.contact-form.sending') : t('contact.contact-form.send') }}</span>
       </button>
 
@@ -82,8 +82,7 @@
 <script lang="ts">
 import { computed, defineComponent, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { IonIcon } from '@ionic/vue';
-import { paperPlaneOutline } from 'ionicons/icons';
+import { Send } from 'lucide-vue-next';
 import { contactFormEndpoint } from '@/content/profile/contact';
 
 type SubmitStatus = 'idle' | 'success' | 'error';
@@ -91,7 +90,7 @@ type SubmitStatus = 'idle' | 'success' | 'error';
 export default defineComponent({
   name: 'ContactForm',
   components: {
-    IonIcon
+    Send
   },
   setup() {
     const { t } = useI18n();
@@ -154,7 +153,6 @@ export default defineComponent({
 
     return {
       t,
-      paperPlaneOutline,
       form,
       isSubmitting,
       submitStatus,
@@ -166,134 +164,72 @@ export default defineComponent({
 </script>
 
 <style scoped>
-/* .\src\features\contact\components\ContactForm.vue */
-.contact-form {
-  margin-top: 0;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.svg-icon {
-  stroke: none;
-  fill: var(--md-sys-color-on-primary) !important;
-  width: 20px;
-  height: 20px;
-  transition: fill var(--transition-1);
-}
-
-.social-link:hover .social-icon {
-  stroke: var(--md-sys-color-on-tertiary);
-}
-
-.form-title {
-  margin-bottom: 20px;
-  text-align: center;
-  color: var(--md-sys-color-on-surface);
-}
-
 .form {
   display: grid;
-  gap: 15px;
+  gap: 0.875rem;
 }
 
 .input-wrapper {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
 }
 
-@media (min-width: 580px) {
+@media (min-width: 640px) {
   .input-wrapper {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .form-input {
-  padding: 14px 18px;
-  border: 1px solid var(--md-sys-color-outline);
-  border-radius: var(--md-sys-shape-corner-small);
-  font-size: var(--fs-6);
-  font-weight: var(--fw-400);
-  color: var(--md-sys-color-on-surface);
-  background: var(--md-sys-color-surface-container);
+  padding: 0.85rem 1rem;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
   outline: none;
   transition: border-color var(--transition-1), box-shadow var(--transition-1), background-color var(--transition-1);
 }
 
 .form-input::placeholder {
-  color: var(--light-gray-70);
+  color: var(--color-text-subtle);
+}
+
+.form-input:hover {
+  border-color: var(--color-border-strong);
 }
 
 .form-input:focus {
-  border-color: var(--md-sys-color-primary);
+  background: var(--color-surface);
+  border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-ring);
 }
 
 textarea.form-input {
-  min-height: 120px;
-  height: 120px;
-  max-height: 200px;
+  min-height: 9rem;
   resize: vertical;
 }
 
 .form-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 22px;
-  color: var(--md-sys-color-on-primary);
-  border: 1px solid transparent;
-  border-radius: var(--md-sys-shape-corner-full);
-  font-size: var(--fs-6);
-  font-weight: var(--fw-600);
-  background: var(--md-sys-color-primary);
-  box-shadow: var(--md-sys-elevation-1);
-  transition: background-color var(--transition-1), box-shadow var(--transition-1), color var(--transition-1);
-  margin-inline: auto;
-  cursor: pointer;
+  justify-self: end;
 }
 
-.form-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--light-gray-70);
-  box-shadow: none;
-}
-
-.form-btn:not(:disabled):hover {
-  background-color: var(--md-sys-color-tertiary);
-  color: var(--md-sys-color-on-tertiary);
-  box-shadow: var(--md-sys-elevation-2);
-}
-
-.form-btn span {
-  color: inherit;
+@media (max-width: 479px) {
+  .form-btn {
+    justify-self: stretch;
+  }
 }
 
 .form-status {
-  text-align: center;
-  font-size: var(--fs-6);
-  font-weight: var(--fw-400);
+  font-size: var(--text-sm);
 }
 
 .form-status--success {
-  color: var(--md-sys-color-primary);
+  color: var(--color-success);
 }
 
 .form-status--error {
-  color: var(--bittersweet-shimmer);
+  color: var(--color-danger);
 }
 </style>
-
