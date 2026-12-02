@@ -1,9 +1,8 @@
 # Página personal
 
-Página personal construida con Vue 3, Vite, TypeScript, Vue Router, Vue I18n, Pinia e Ionic Vue. El proyecto contiene dos experiencias separadas:
+Página personal (presentación, currículum, portfolio y contacto) construida con Vue 3, Vite, TypeScript, Vue Router, Vue I18n y Pinia.
 
-- La web personal: experiencia, currículum, portfolio y contacto.
-- Planning Poker: herramienta aislada para estimaciones de equipo en `#/planning-poker`.
+El Planning Poker que vivía aquí se ha movido a su propio repositorio, [Deckly](https://github.com/imanolqb/deckly), y aparece como proyecto en el Portfolio.
 
 ## Estructura
 
@@ -27,7 +26,6 @@ src/
   features/               # Pantallas y componentes agrupados por dominio
     about/
     contact/
-    planning-poker/
     portfolio/
     resume/
     tfg/
@@ -36,8 +34,6 @@ src/
     composables/
     styles/
     types/
-supabase/
-  planning-poker.sql      # Tablas y políticas para Planning Poker online
 ```
 
 `app/` concentra el arranque y configuración global. `content/` mantiene datos, textos y configuración tipada. `features/` agrupa cada funcionalidad por dominio. `shared/` contiene componentes, estilos y tipos reutilizables.
@@ -117,34 +113,6 @@ El formulario envía estos campos:
 - Subject
 - Your Message
 
-## Planning Poker
-
-La herramienta está disponible en:
-
-```text
-#/planning-poker
-```
-
-Funciona en dos modos:
-
-- Sin variables de entorno: modo local con `localStorage` y `BroadcastChannel`, útil para pruebas en el mismo navegador.
-- Con Supabase: modo online para que otras personas puedan unirse desde otros dispositivos.
-
-Para activar el modo online:
-
-1. Crea un proyecto en Supabase.
-2. Ejecuta `supabase/planning-poker.sql` en el SQL Editor de Supabase.
-3. Crea un archivo `.env` basado en `.env.example`:
-
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-publishable-key
-```
-
-4. Reinicia el servidor de desarrollo.
-
-El archivo `.env` no debe subirse al repositorio. Está ignorado por `.gitignore`.
-
 ## Deploy
 
 El despliegue se hace con GitHub Pages mediante GitHub Actions. El workflow está en:
@@ -153,20 +121,7 @@ El despliegue se hace con GitHub Pages mediante GitHub Actions. El workflow est�
 .github/workflows/deploy.yml
 ```
 
-Actualmente se ejecuta al hacer push a la rama `vue-dev`.
-
-Antes del primer deploy con Planning Poker online, añade estos secretos en GitHub:
-
-```text
-Settings -> Secrets and variables -> Actions -> New repository secret
-```
-
-Secretos necesarios:
-
-```text
-VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
-VITE_SUPABASE_ANON_KEY=tu-publishable-key
-```
+Se ejecuta al hacer push a la rama `main`.
 
 Flujo recomendado para subir cambios:
 
@@ -175,7 +130,7 @@ npm.cmd run check
 git status
 git add -A
 git commit -m "Describe el cambio"
-git push origin vue-dev
+git push origin main
 ```
 
 Después del push, revisa la pestaña `Actions` en GitHub. Cuando el workflow termine en verde, GitHub Pages publicará el contenido generado desde `dist/`.

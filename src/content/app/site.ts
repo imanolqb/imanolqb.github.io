@@ -26,13 +26,5 @@ export const routeSeo: Record<string, SeoDefinition> = {
   contact: {
     titleKey: 'seo.contact.title',
     descriptionKey: 'seo.contact.description'
-  },
-  'planning-poker': {
-    titleKey: 'seo.planning_poker.title',
-    descriptionKey: 'seo.planning_poker.description'
-  },
-  'planning-poker-room': {
-    titleKey: 'seo.planning_poker.title',
-    descriptionKey: 'seo.planning_poker.description'
   }
 };

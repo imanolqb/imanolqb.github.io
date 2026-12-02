@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import { BrainCircuit, CloudSun, FileSearch, ShoppingCart, Trophy, Workflow } from 'lucide-vue-next';
+import { BrainCircuit, CloudSun, FileSearch, ShoppingCart, Spade, Trophy, Workflow } from 'lucide-vue-next';
 import project1Image from '@/assets/images/project-1-fsi.jpg';
 import project2Image from '@/assets/images/project-2-fsi.jpg';
 import tfgImage from '@/assets/images/TFGimage.png';
@@ -32,6 +32,16 @@ export const portfolioFilters: PortfolioFilter[] = [
 ];
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    // Repositorio propio: https://github.com/imanolqb/deckly
+    // Cuando esté desplegado, cambiar url por el dominio público.
+    id: 'deckly',
+    placeholderIcon: Spade,
+    url: 'https://github.com/imanolqb/deckly',
+    category: 'web',
+    period: '2026',
+    stack: ['TypeScript', 'Realtime', 'Scrum']
+  },
   {
     id: 'tfm-ocean-carbonate-abm',
     image: tfmImage,
