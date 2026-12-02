@@ -8,7 +8,7 @@
     "label": "Main navigation"
   },
   "sidebar": {
-    "job-title": "Computer Engineer",
+    "job-title": "Computer Engineer · PhD Student",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "BIRTHDAY",
     "contact-birthday": "October 9, 2003",
@@ -20,8 +20,8 @@
   },
   "seo": {
     "default": {
-      "title": "Imanol Quintero Bermúdez | Computer Engineer Profile",
-      "description": "Personal website of Imanol Quintero Bermúdez, Computer Engineer and Junior Software Developer."
+      "title": "Imanol Quintero Bermúdez | Computer Engineer & PhD Student",
+      "description": "Personal website of Imanol Quintero Bermúdez: computer engineer, backend developer and PhD student in AI and computational engineering."
     },
     "about": {
       "title": "About | Imanol Quintero Bermúdez",
@@ -47,83 +47,105 @@
   "about": {
     "title": "About Me",
     "text": {
-      "p1": "Born in Gran Canaria, I completed my Secondary Education and Baccalaureate at José Arencibia Gil High School. After passing the university entrance exam and being uncertain about my next step, I decided to pursue a Bachelor’s Degree in Computer Engineering at the University of Las Palmas de Gran Canaria. My interest in new technologies and the methodologies applied to everyday situations and scientific purposes inspired this decision.",
-      "p2": "Throughout these years, I have developed a strong passion for learning and growing in various areas, particularly in software development and the adoption of programming best practices.",
-      "p3": "During my final year of studies, I had the opportunity to undertake an internship at Aplicaciones Informáticas Domingo Alonso, the parent company of the Domingo Alonso automotive group. During this experience, I contributed to the development of advanced backend features using modern technologies such as .NET.",
-      "p4": "I completed my studies in Computer Engineering with a Final Degree Project focused on computational science, where I developed predictive models applied to oceanic data. After this academic stage, I rejoined Aplicaciones Informáticas Domingo Alonso as an Associate (Junior Software Developer), contributing to the company’s initiative to migrate its SIMA product to Blazor technology, supporting the modernization and evolution of the platform."
+      "p1": "I build backend software by day and scientific software for research. I studied Computer Engineering at the University of Las Palmas de Gran Canaria and the M.Sc. in Intelligent Systems and Numerical Applications in Engineering (SIANI). Since October 2026 I have been a PhD student in the TTIC doctoral programme, where I research how <strong>artificial intelligence can assess climate change-related risks</strong> in the Canary upwelling system.",
+      "p2": "On the professional side, I spent two years at <em>Aplicaciones Informáticas Domingo Alonso</em> (AIDA), first as an intern and then as an Associate Software Engineer, developing SIMA Suite with C#, .NET and Blazor and migrating legacy features to ASP.NET Core. Today I am a <strong>Backend Developer at Planimatik</strong>, evolving the Odin API in PHP/Symfony that feeds Myla, the platform's AI assistant.",
+      "p3": "I care about clean code, SOLID principles and maintainable design, and I enjoy building software that connects environmental data with predictive models."
     },
     "services": {
-      "title": "What I'm doing",
+      "title": "What I work on",
       "studying": {
-        "title": "Studying",
-        "text": "Engaging in continuous learning and acquiring new skills to stay updated with the latest trends, knowledge and technologies."
+        "title": "Software engineering",
+        "text": "Design, development and maintenance of enterprise applications, following Clean Code and SOLID principles."
       },
       "best-practices": {
-        "title": "Best Practices",
-        "text": "Always striving to follow best practices in web development. This includes writing clean code and using version control."
+        "title": "Backend & architecture",
+        "text": "Backend services, REST APIs, application integration, legacy migration and reusable components."
       },
       "software-development": {
-        "title": "Software Development",
-        "text": "Interested in the field of software development. Continuously learning and applying new technologies to solve complex problems and improve user experiences."
+        "title": "AI & scientific computing",
+        "text": "Machine learning and deep learning with PyTorch, data pipelines with NetCDF/xarray and predictive modelling."
       },
       "keep-investigating": {
-        "title": "Keep Investigating",
-        "text": "Conducting thorough research to provide high-quality insights and information."
+        "title": "Research",
+        "text": "Climate-risk assessment, ocean modelling, agent-based simulation and environmental data science."
       }
     },
     "experience": {
-      "title": "Academic And Professional Experience"
-    }
+      "title": "Where I have studied and worked"
+    },
+    "lead": "Computer engineer combining professional software development with research in artificial intelligence, numerical simulation and oceanography."
   },
   "resume": {
     "title": "Resume",
     "download_cv": "Download CV",
     "education": {
       "title": "Education",
-      "master": {
-        "title": "Official Master's Degree in Intelligent Systems and Numerical Applications in Engineering from the SIANI Institute",
+      "phd": {
+        "title": "PhD in Telecommunication Technologies and Computational Engineering (TTIC)",
         "institution": "University of Las Palmas de Gran Canaria",
+        "degree": "Doctoral programme TTIC",
+        "date": "Oct 2026 – Present",
+        "description": "Thesis: an artificial intelligence framework to assess climate change-derived risks in the Canary eastern boundary upwelling system. Supervised by Yeray Santana Falcón (IOCAG) and José Juan Hernández Cabrera (SIANI)."
+      },
+      "master": {
+        "title": "M.Sc. in Intelligent Systems and Numerical Applications in Engineering",
+        "institution": "SIANI · University of Las Palmas de Gran Canaria",
         "degree": "Official Master's Degree in Intelligent Systems and Numerical Applications in Engineering",
-        "date": "sep. 2025 - Present",
-        "description": "Official Master's Degree in Intelligent Systems and Numerical Applications in Engineering, acquiring advanced skills in artificial intelligence, data analysis, and numerical applications."
+        "date": "Sep 2025 – Sep 2026",
+        "description": "Artificial intelligence, data science, computational modelling, numerical simulation and intelligent systems, with research-oriented training in scientific computing and optimisation."
       },
       "university": {
-        "title": "Degree in Computer Engineering",
+        "title": "Bachelor's Degree in Computer Engineering",
         "institution": "University of Las Palmas de Gran Canaria",
         "degree": "Bachelor's Degree in Computer Engineering",
-        "date": "sep. 2021 - jul. 2025",
-        "description": "Bachelor’s Degree in Computer Engineering, acquiring skills in software development, systems engineering, and emerging technologies."
+        "date": "Sep 2021 – Jul 2025",
+        "description": "Software engineering, algorithms, databases, distributed systems and web technologies. Bachelor's thesis on predictive and explanatory modelling of oceanographic environments using machine learning."
       },
       "highschool": {
         "title": "Baccalaureate in Science and Technology",
-        "institution": "José Arencibia Gil High School",
+        "institution": "IES José Arencibia Gil",
         "degree": "Baccalaureate in Science and Technology",
-        "date": "sep. 2019 - jun. 2021",
-        "description": "Secondary education and Technological Baccalaureate, with a focus on science, mathematics, and technology subjects, developing fundamental skills for the engineering field."
+        "date": "Sep 2019 – Jun 2021",
+        "description": "Baccalaureate focused on science, mathematics and technology."
       }
     },
     "experience": {
       "title": "Experience",
       "internship": {
-        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-        "position": "Intern Software Developer",
-        "date": "oct. 2024 - dec. 2024",
-        "description": "Final-year curricular internship at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), as part of the Importer Sales team, contributing to the development of key functionalities.",
-        "technologies": "Technologies: .NET, C#, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Software Development Intern",
+        "date": "Oct 2024 – Dec 2024",
+        "description": "Contributed to SIMA Suite development and maintenance, helped analyse, implement and test features, and migrated libraries and APIs between .NET versions, working with senior engineers using Scrum and pair programming."
       },
       "aida": {
-        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-        "position": "Junior Software Developer",
-        "date": "aug. 2025 - aug. 2026",
-        "description": "Contract as a Junior Software Developer at AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), focusing on full-stack development and contributing to the creation of advanced functionalities for the automotive group. Migration of the DMS SIMA platform to Blazor, improving user experience and optimizing application performance.",
-        "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Associate Software Engineer",
+        "date": "Aug 2025 – Aug 2026",
+        "description": "Developed and evolved enterprise applications within SIMA Suite. Built backend services and REST APIs for user, customer and third-party management, migrated legacy functionality to ASP.NET Core and Blazor, and created reusable UI components. Worked with Product Owners on analysis and code reviews using Kanban."
       },
       "planimatik": {
-        "company": "<i>Planimatik</i>",
-        "position": "AI Backend Developer",
-        "date": "sep. 2026 - Present",
-        "description": "Development of backend solutions focused on artificial intelligence integration, contributing to the design and implementation of APIs, asynchronous task processing, and scalable architectures. Development of services for job management and processing through message queues, applying best practices in software architecture, data persistence, and containerization.",
-        "technologies": "Technologies: PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, REST APIs, Git, Artificial Intelligence."
+        "company": "Planimatik",
+        "position": "Backend Developer",
+        "date": "Sep 2026 – Present",
+        "description": "I develop and evolve the Odin backend API in PHP/Symfony, connecting platform data with Myla, Planimatik's integrated AI assistant. I design REST endpoints, business logic and PostgreSQL data-access services, and build the data flows that power AI features."
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "groups": {
+        "backend": "Backend",
+        "web": "Web",
+        "data-ai": "Data & AI",
+        "databases": "Databases",
+        "tools": "Tools",
+        "other-languages": "Other languages"
+      },
+      "languages": {
+        "title": "Languages",
+        "es": "Spanish",
+        "en": "English",
+        "fr": "French",
+        "native": "Native"
       }
     }
   },
@@ -132,28 +154,49 @@
     "filter_label": "Filter portfolio projects",
     "types": {
       "all": "All",
-      "web": "Web Development",
-      "applications": "Applications",
-      "projects": "Projects"
+      "data": "Data & AI",
+      "web": "Web",
+      "apps": "Apps & software"
     },
     "projects": {
-      "fsi-search": {
-        "title": "Project 1 FSI",
-        "description": "Uninformed search algorithms for traversing or searching for weighted elements in a graph."
-      },
-      "fsi-neural-network": {
-        "title": "Project 2 FSI",
-        "description": "Development of an effective neural network for classifying image sets."
+      "tfm-ocean-carbonate-abm": {
+        "title": "Hybrid ocean carbonate model (Master's thesis)",
+        "description": "Agent-based model on a 3D ocean grid for Macaronesia, coupled with a PyTorch 3D U-Net that estimates DIC and alkalinity, and with PyCO2SYS to derive pH and pCO2."
       },
       "tfg-oceanographic-data": {
-        "title": "TFG Oceanographic Data",
-        "description": "Development of a neural network for estimating the Net Primary Production (NPP) of the ocean using oceanographic data."
+        "title": "Ocean productivity digital twin (Bachelor's thesis)",
+        "description": "Intelligent digital twin that predicts marine primary productivity from Earth observation data, with ETL pipelines for large oceanographic datasets and interactive visualisations."
       },
-      "tfm-ocean-carbonate-abm": {
-        "title": "TFM ABM Ocean Carbonate System",
-        "description": "Development of an agent-based model (ABM) to simulate the ocean carbonate system and study the carbon cycle."
+      "bag-of-words-cdi": {
+        "title": "Scientific journal recommender",
+        "description": "Classifies scientific articles by journal. Compares classical models (Bag of Words + TF-IDF) with PyTorch neural networks and techniques for imbalanced classes."
+      },
+      "ai-job-processor": {
+        "title": "AI Job Processor",
+        "description": "AI-powered processor for automating and managing background jobs."
+      },
+      "courtlink": {
+        "title": "CourtLink",
+        "description": "Web application built with Angular for the Mobile Web Programming course at ULPGC."
+      },
+      "weathernow": {
+        "title": "WeatherNOW",
+        "description": "Native Android weather app built in Kotlin for the Native Mobile Application Programming course."
+      },
+      "shopping-cart-kata": {
+        "title": "Shopping Cart Kata (AIDA)",
+        "description": "Shopping cart kata in C# completed during my internship at AIDA, focused on clean code and testing."
+      },
+      "fsi-neural-network": {
+        "title": "Image classification network",
+        "description": "Neural network to classify image sets (Fundamentals of Intelligent Systems)."
+      },
+      "fsi-search": {
+        "title": "Graph search algorithms",
+        "description": "Uninformed search algorithms to traverse weighted graphs (Fundamentals of Intelligent Systems)."
       }
-    }
+    },
+    "view_code": "View code"
   },
   "contact": {
     "title": "Contact",
@@ -169,14 +212,6 @@
       "error": "Error sending message. Please try again later."
     }
   },
-  "tfg": {
-    "title": "Bachelor's Degree Final Project",
-    "title-2": "Bachelor's Degree<br>Final Project",
-    "description": {
-      "p1": "The project consists of the development of a web application for the management of the <i>Domingo Alonso</i> group’s fleet of vehicles. The application will allow the management of the fleet, including functionalities such as vehicle registration, maintenance management, and real-time tracking.",
-      "p2": "The project aims to improve the efficiency and effectiveness of fleet management, providing a modern and user-friendly interface for users."
-    }
-  },
   "theme": {
     "switch_to_light": "Switch to light mode",
     "switch_to_dark": "Switch to dark mode"
@@ -187,5 +222,13 @@
   "header": {
     "home": "Home",
     "language": "Language"
+  },
+  "tfg": {
+    "title": "Bachelor's Degree Final Project",
+    "title-2": "Bachelor's Degree<br>Final Project",
+    "description": {
+      "p1": "The project consists of the development of a web application for the management of the <i>Domingo Alonso</i> group’s fleet of vehicles. The application will allow the management of the fleet, including functionalities such as vehicle registration, maintenance management, and real-time tracking.",
+      "p2": "The project aims to improve the efficiency and effectiveness of fleet management, providing a modern and user-friendly interface for users."
+    }
   }
 }

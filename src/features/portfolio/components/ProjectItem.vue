@@ -1,13 +1,14 @@
 <template>
   <li class="ui-card ui-card--interactive project">
-    <figure class="project__media">
-      <img :src="icon" :alt="alt" loading="lazy">
+    <figure class="project__media" :class="{ 'project__media--placeholder': !image }">
+      <img v-if="image" :src="image" alt="" loading="lazy">
+      <component :is="placeholderIcon" v-else class="project__placeholder-icon" aria-hidden="true" />
     </figure>
 
     <div class="project__body">
       <div class="project__meta">
         <span class="ui-chip">{{ kind }}</span>
-        <span class="project__period">{{ period }}</span>
+        <span v-if="period" class="project__period">{{ period }}</span>
       </div>
 
       <h3 class="project__title">
@@ -17,8 +18,12 @@
       </h3>
       <p class="project__description">{{ description }}</p>
 
+      <ul class="ui-chip-list project__stack" :aria-label="kind">
+        <li v-for="item in stack" :key="item" class="ui-chip">{{ item }}</li>
+      </ul>
+
       <span class="project__cta" aria-hidden="true">
-        GitHub
+        {{ cta }}
         <ArrowUpRight />
       </span>
     </div>
@@ -26,19 +31,26 @@
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue';
 import { ArrowUpRight } from 'lucide-vue-next';
 
 defineOptions({ name: 'ProjectItem' });
 
-defineProps<{
-  icon: string;
+withDefaults(defineProps<{
+  image?: string;
+  placeholderIcon: Component;
   url: string;
-  alt: string;
   title: string;
   kind: string;
-  period: string;
+  period?: string;
   description: string;
-}>();
+  stack?: string[];
+  cta: string;
+}>(), {
+  image: undefined,
+  period: undefined,
+  stack: () => []
+});
 </script>
 
 <style scoped>
@@ -60,6 +72,30 @@ defineProps<{
   height: 100%;
   object-fit: cover;
   transition: transform 500ms var(--ease-out);
+}
+
+.project__media--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, var(--color-accent-soft), transparent 60%),
+    linear-gradient(135deg, var(--color-surface-3), var(--color-surface-2));
+}
+
+.project__placeholder-icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-accent);
+  opacity: 0.85;
+  transition: transform 500ms var(--ease-out);
+}
+
+.project:hover .project__placeholder-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.project__stack {
+  margin-top: 0.9rem;
 }
 
 .project:hover .project__media img {

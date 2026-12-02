@@ -8,7 +8,7 @@
     "label": "Navigation principale"
   },
   "sidebar": {
-    "job-title": "Ingénieur Informatique",
+    "job-title": "Ingénieur informaticien · Doctorant",
     "contact-email-title": "EMAIL",
     "contact-birthday-title": "DATE DE NAISSANCE",
     "contact-birthday": "Octobre 9, 2003",
@@ -20,8 +20,8 @@
   },
   "seo": {
     "default": {
-      "title": "Imanol Quintero Bermúdez | Profil d'ingénieur informatique",
-      "description": "Site personnel d'Imanol Quintero Bermúdez, ingénieur informatique et développeur logiciel junior."
+      "title": "Imanol Quintero Bermúdez | Ingénieur informaticien et doctorant",
+      "description": "Site personnel d'Imanol Quintero Bermúdez : ingénieur informaticien, développeur backend et doctorant en IA et ingénierie computationnelle."
     },
     "about": {
       "title": "À propos | Imanol Quintero Bermúdez",
@@ -45,85 +45,107 @@
     }
   },
   "about": {
-    "title": "À Propos De Moi",
+    "title": "À propos",
     "text": {
-      "p1": "Né à Gran Canaria, j'ai terminé mon enseignement secondaire et mon baccalauréat au Lycée José Arencibia Gil. Après avoir réussi l'examen d'entrée à l'université et ne pas être sûr de mon prochain pas, j'ai décidé de poursuivre un baccalauréat en ingénierie informatique à l'Université de Las Palmas de Gran Canaria. Mon intérêt pour les nouvelles technologies et les méthodologies appliquées aux situations quotidiennes et aux objectifs scientifiques a inspiré cette décision.",
-      "p2": "Au cours de ces années, j'ai développé une grande passion pour l'apprentissage et la croissance dans divers domaines, en particulier dans le développement de logiciels et l'adoption des meilleures pratiques de programmation.",
-      "p3": "Au cours de ma dernière année d'études, j'ai eu l'opportunité de faire un stage chez Aplicaciones Informáticas Domingo Alonso, la société mère du groupe automobile Domingo Alonso. Au cours de cette expérience, j'ai contribué au développement de fonctionnalités avancées de backend en utilisant des technologies modernes telles que .NET.",
-      "p4": "J’ai terminé mes études en Ingénierie Informatique avec un Travail de Fin d’Études axé sur la science computationnelle, au cours duquel j’ai développé des modèles prédictifs appliqués aux données océaniques. Après cette étape académique, j’ai réintégré Aplicaciones Informáticas Domingo Alonso en tant qu’Associate (Junior Software Developer), participant à l’initiative de l’entreprise visant à migrer son produit SIMA vers la technologie Blazor, contribuant ainsi à la modernisation et à l’évolution de la plateforme."
+      "p1": "Je développe des logiciels backend en entreprise et des logiciels scientifiques pour la recherche. J'ai étudié le génie informatique à l'Université de Las Palmas de Gran Canaria, puis le Master en Systèmes Intelligents et Applications Numériques en Ingénierie (SIANI). Depuis octobre 2026, je suis doctorant du programme TTIC, où j'étudie comment <strong>l'intelligence artificielle peut évaluer les risques liés au changement climatique</strong> dans le système d'upwelling des Canaries.",
+      "p2": "Côté professionnel, j'ai passé deux ans chez <em>Aplicaciones Informáticas Domingo Alonso</em> (AIDA), d'abord en stage puis comme Associate Software Engineer, à développer SIMA Suite en C#, .NET et Blazor et à migrer des fonctionnalités héritées vers ASP.NET Core. Aujourd'hui, je suis <strong>Backend Developer chez Planimatik</strong>, où je fais évoluer l'API Odin en PHP/Symfony qui alimente Myla, l'assistant IA de la plateforme.",
+      "p3": "J'attache de l'importance au code propre, aux principes SOLID et à une conception maintenable, et j'aime créer des logiciels qui relient les données environnementales aux modèles prédictifs."
     },
     "services": {
-      "title": "Ce que je fais",
+      "title": "Sur quoi je travaille",
       "studying": {
-        "title": "Étudier",
-        "text": "Participer à un apprentissage continu et acquérir de nouvelles compétences pour rester à jour avec les dernières tendances, connaissances et technologies."
+        "title": "Génie logiciel",
+        "text": "Conception, développement et maintenance d'applications d'entreprise selon Clean Code et les principes SOLID."
       },
       "best-practices": {
-        "title": "Meilleures pratiques",
-        "text": "Toujours s'efforcer de suivre les meilleures pratiques en développement web. Cela inclut l'écriture de code propre et l'utilisation du contrôle de version."
+        "title": "Backend et architecture",
+        "text": "Services backend, API REST, intégration d'applications, migration de systèmes hérités et composants réutilisables."
       },
       "software-development": {
-        "title": "Développement de logiciels",
-        "text": "Intéressé par le domaine du développement de logiciels. Apprendre et appliquer continuellement de nouvelles technologies pour résoudre des problèmes complexes et améliorer les expériences des utilisateurs."
+        "title": "IA et calcul scientifique",
+        "text": "Machine learning et deep learning avec PyTorch, flux de données NetCDF/xarray et modélisation prédictive."
       },
       "keep-investigating": {
-        "title": "Continuons à enquêter!",
-        "text": "Mener des recherches approfondies pour fournir des informations et des connaissances de haute qualité."
+        "title": "Recherche",
+        "text": "Évaluation des risques climatiques, modélisation océanique, simulation multi-agents et science des données environnementales."
       }
     },
     "experience": {
-      "title": "Expérience Académique Et Professionnelle"
-    }
+      "title": "Où j'ai étudié et travaillé"
+    },
+    "lead": "Ingénieur informaticien qui associe le développement logiciel professionnel à la recherche en intelligence artificielle, simulation numérique et océanographie."
   },
   "resume": {
     "title": "Résumé",
     "download_cv": "Télécharger le CV",
     "education": {
       "title": "Éducation",
-      "master": {
-        "title": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie Du SIANI",
+      "phd": {
+        "title": "Doctorat en Technologies des Télécommunications et Ingénierie Computationnelle (TTIC)",
         "institution": "Université de Las Palmas de Gran Canaria",
+        "degree": "Programme doctoral TTIC",
+        "date": "oct. 2026 – aujourd’hui",
+        "description": "Thèse : un cadre d'intelligence artificielle pour évaluer les risques liés au changement climatique dans le système d'upwelling de bord est des Canaries. Sous la direction de Yeray Santana Falcón (IOCAG) et José Juan Hernández Cabrera (SIANI)."
+      },
+      "master": {
+        "title": "Master en Systèmes Intelligents et Applications Numériques en Ingénierie",
+        "institution": "SIANI · Université de Las Palmas de Gran Canaria",
         "degree": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie",
-        "date": "sep. 2025 - Présent",
-        "description": "Master Officiel en Systèmes Intelligents et Applications Numériques en Ingénierie, acquérant des compétences avancées en intelligence artificielle, analyse de données et applications numériques."
+        "date": "sept. 2025 – sept. 2026",
+        "description": "Intelligence artificielle, science des données, modélisation computationnelle, simulation numérique et systèmes intelligents, avec une formation orientée recherche en calcul scientifique et optimisation."
       },
       "university": {
-        "title": "Diplôme En Génie Informatique",
+        "title": "Licence en Génie Informatique",
         "institution": "Université de Las Palmas de Gran Canaria",
         "degree": "Diplôme En Génie Informatique",
-        "date": "sep. 2021 - jul. 2025",
-        "description": "Baccalauréat en Génie Informatique, acquérir des compétences en développement de logiciels, en ingénierie des systèmes et en technologies émergentes."
+        "date": "sept. 2021 – juil. 2025",
+        "description": "Génie logiciel, algorithmique, bases de données, systèmes distribués et technologies web. Mémoire de fin d'études sur la modélisation prédictive et explicative d'environnements océanographiques par apprentissage automatique."
       },
       "highschool": {
-        "title": "Baccalauréat En Sciences Et Technologies",
-        "institution": "Lycée José Arencibia Gil",
+        "title": "Baccalauréat en Sciences et Technologies",
+        "institution": "IES José Arencibia Gil",
         "degree": "Baccalauréat en sciences et technologies",
-        "date": "sep. 2019 - jun. 2021",
-        "description": "Enseignement secondaire et Baccalauréat Technologique, avec un accent sur les matières scientifiques, mathématiques et technologiques, développant des compétences fondamentales pour le domaine de l'ingénierie."
+        "date": "sept. 2019 – juin 2021",
+        "description": "Baccalauréat orienté sciences, mathématiques et technologies."
       }
     },
     "experience": {
       "title": "Expérience",
       "internship": {
-        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-        "position": "Stagiaire Développeur Logiciel",
-        "date": "oct. 2024 - déc. 2024",
-        "description": "Stage curriculaire de dernière année chez AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), en tant que membre de l'équipe des ventes d'importation, contribuant au développement de fonctionnalités clés.",
-        "technologies": "Technologies: .NET, C#, SQL Server, Git, Agile"
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Stagiaire en développement logiciel",
+        "date": "oct. 2024 – déc. 2024",
+        "description": "Développement et maintenance de SIMA Suite : analyse, implémentation et tests de fonctionnalités, et migration de bibliothèques et d'API entre versions de .NET, aux côtés d'ingénieurs seniors en Scrum et pair programming."
       },
       "aida": {
-        "company": "<i>Aplicaciones Informáticas Domingo Alonso</i>",
-        "position": "Développeur Logiciel Junior",
-        "date": "août 2025 - août 2026",
-        "description": "Contrat de développeur logiciel junior chez AIDA (<i>Aplicaciones Informáticas Domingo Alonso</i>), en me concentrant sur le développement full-stack et en contribuant à la création de fonctionnalités avancées pour le groupe automobile. Migration de la plateforme DMS SIMA vers Blazor, améliorant l'expérience utilisateur et optimisant les performances de l'application.",
-        "technologies": "Technologies: .NET, C#, Blazor, ASP.NET Core, Entity Framework Core, SQL Server, Git, Agile methodologies."
+        "company": "Aplicaciones Informáticas Domingo Alonso",
+        "position": "Associate Software Engineer",
+        "date": "août 2025 – août 2026",
+        "description": "Développement et évolution d'applications d'entreprise de SIMA Suite. Services backend et API REST pour la gestion des utilisateurs, clients et tiers, migration de fonctionnalités héritées vers ASP.NET Core et Blazor, et composants d'interface réutilisables. Analyse technique et revues de code avec les Product Owners en Kanban."
       },
       "planimatik": {
-        "company": "<i>Planimatik</i>",
-        "position": "Développeur Backend IA",
-        "date": "sept. 2026 - Présent",
-        "description": "Développement de solutions backend orientées vers l’intégration de l’intelligence artificielle, en participant à la conception et à l’implémentation d’API, au traitement asynchrone des tâches et à la mise en place d’architectures évolutives. Développement de services pour la gestion et le traitement de tâches via des files de messages, en appliquant les bonnes pratiques en matière d’architecture logicielle, de persistance des données et de conteneurisation.",
-        "technologies": "Technologies : PHP, Symfony, PostgreSQL, Doctrine ORM, RabbitMQ, Docker, API REST, Git, Intelligence Artificielle."
+        "company": "Planimatik",
+        "position": "Backend Developer",
+        "date": "sept. 2026 – aujourd’hui",
+        "description": "Je développe et fais évoluer l'API backend Odin en PHP/Symfony, qui relie les données de la plateforme à Myla, l'assistant IA intégré de Planimatik. Je conçois des endpoints REST, la logique métier et des services d'accès aux données sur PostgreSQL, ainsi que les flux de données qui alimentent les fonctionnalités d'IA."
+      }
+    },
+    "skills": {
+      "title": "Compétences",
+      "groups": {
+        "backend": "Backend",
+        "web": "Web",
+        "data-ai": "Données et IA",
+        "databases": "Bases de données",
+        "tools": "Outils",
+        "other-languages": "Autres langages"
+      },
+      "languages": {
+        "title": "Langues",
+        "es": "Espagnol",
+        "en": "Anglais",
+        "fr": "Français",
+        "native": "Langue maternelle"
       }
     }
   },
@@ -131,29 +153,50 @@
     "title": "Portfolio",
     "filter_label": "Filtrer les projets du portfolio",
     "types": {
-      "all": "Tous",
-      "web": "Développement Web",
-      "applications": "Applications",
-      "projects": "Projets"
+      "all": "Tout",
+      "data": "Données et IA",
+      "web": "Web",
+      "apps": "Applications"
     },
     "projects": {
-      "fsi-search": {
-        "title": "Projet 1 FSI",
-        "description": "Algorithmes de recherche non informée pour parcourir ou rechercher des éléments pondérés dans un graphe."
-      },
-      "fsi-neural-network": {
-        "title": "Projet 2 FSI",
-        "description": "Développement d'un réseau neuronal efficace pour classifier des ensembles d'images."
+      "tfm-ocean-carbonate-abm": {
+        "title": "Modèle hybride du carbonate océanique (Master)",
+        "description": "Modèle multi-agents sur une grille océanique 3D de la Macaronésie, couplé à un 3D U-Net PyTorch qui estime le DIC et l’alcalinité, et à PyCO2SYS pour obtenir le pH et la pCO2."
       },
       "tfg-oceanographic-data": {
-        "title": "TFG Données Océanographiques",
-        "description": "Développement d'un réseau neuronal pour estimer la Production Primaire Nette (NPP) de l'océan à partir de données océanographiques."
+        "title": "Jumeau numérique de la productivité océanique (Licence)",
+        "description": "Jumeau numérique intelligent qui prédit la productivité primaire marine à partir de données d'observation de la Terre, avec des pipelines ETL pour de grands jeux de données océanographiques et des visualisations interactives."
       },
-      "tfm-ocean-carbonate-abm": {
-        "title": "TFM ABM Système carbonaté océanique",
-        "description": "Développement d'un modèle basé sur les agents (ABM) pour simuler le système carbonato océanique et étudier le cycle du carbone."
+      "bag-of-words-cdi": {
+        "title": "Recommandeur de revues scientifiques",
+        "description": "Classe des articles scientifiques selon leur revue. Compare des modèles classiques (Bag of Words + TF-IDF) avec des réseaux de neurones PyTorch et des techniques pour classes déséquilibrées."
+      },
+      "ai-job-processor": {
+        "title": "AI Job Processor",
+        "description": "Processeur de tâches en arrière-plan basé sur l'intelligence artificielle pour automatiser et gérer des travaux."
+      },
+      "courtlink": {
+        "title": "CourtLink",
+        "description": "Application web développée avec Angular pour le cours de Programmation Web Mobile à l'ULPGC."
+      },
+      "weathernow": {
+        "title": "WeatherNOW",
+        "description": "Application météo native Android développée en Kotlin pour le cours de Programmation d'Applications Mobiles Natives."
+      },
+      "shopping-cart-kata": {
+        "title": "Shopping Cart Kata (AIDA)",
+        "description": "Kata de panier d'achat en C# réalisé pendant mon stage chez AIDA, axé sur le code propre et les tests."
+      },
+      "fsi-neural-network": {
+        "title": "Réseau de classification d'images",
+        "description": "Réseau de neurones pour classer des ensembles d'images (Fondements des Systèmes Intelligents)."
+      },
+      "fsi-search": {
+        "title": "Algorithmes de recherche dans les graphes",
+        "description": "Algorithmes de recherche non informée pour parcourir des graphes pondérés (Fondements des Systèmes Intelligents)."
       }
-    }
+    },
+    "view_code": "Voir le code"
   },
   "contact": {
     "title": "Contact",
@@ -169,14 +212,6 @@
       "error": "Erreur lors de l'envoi du message. Veuillez réessayer plus tard."
     }
   },
-  "tfg": {
-    "title": "Mémoire De Licence",
-    "title-2": "Mémoire De<br>Licence",
-    "description": {
-      "p1": "Le projet de fin d'études est un projet de développement d'une application web pour la gestion des ventes et des stocks dans le secteur automobile. L'application vise à améliorer l'efficacité des processus de vente et de gestion des stocks, en fournissant une interface conviviale et des fonctionnalités avancées.",
-      "p2": "Le projet a été réalisé en utilisant les technologies .NET et Angular, permettant une intégration fluide entre le backend et le frontend. L'application comprend des fonctionnalités telles que la gestion des clients, la gestion des produits, la génération de rapports et l'analyse des ventes."
-    }
-  },
   "theme": {
     "switch_to_light": "Passer en mode clair",
     "switch_to_dark": "Passer en mode sombre"
@@ -187,5 +222,13 @@
   "header": {
     "home": "Accueil",
     "language": "Langue"
+  },
+  "tfg": {
+    "title": "Mémoire De Licence",
+    "title-2": "Mémoire De<br>Licence",
+    "description": {
+      "p1": "Le projet de fin d'études est un projet de développement d'une application web pour la gestion des ventes et des stocks dans le secteur automobile. L'application vise à améliorer l'efficacité des processus de vente et de gestion des stocks, en fournissant une interface conviviale et des fonctionnalités avancées.",
+      "p2": "Le projet a été réalisé en utilisant les technologies .NET et Angular, permettant une intégration fluide entre le backend et le frontend. L'application comprend des fonctionnalités telles que la gestion des clients, la gestion des produits, la génération de rapports et l'analyse des ventes."
+    }
   }
 }

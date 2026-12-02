@@ -13,6 +13,7 @@
 
     <ExperienceTimelineSection />
     <EducationSection />
+    <SkillsSection />
   </article>
 </template>
 
@@ -22,6 +23,7 @@ import { useI18n } from 'vue-i18n';
 import { Download } from 'lucide-vue-next';
 import EducationSection from '@/features/resume/components/EducationSection.vue';
 import ExperienceTimelineSection from '@/features/resume/components/ExperienceTimelineSection.vue';
+import SkillsSection from '@/features/resume/components/SkillsSection.vue';
 import { getCvHref } from '@/content/resume/cv';
 
 defineOptions({ name: 'ResumeView' });
