@@ -40,7 +40,7 @@ export const portfolioProjects: PortfolioProject[] = [
     url: 'https://github.com/imanolqb/deckly',
     category: 'web',
     period: '2026',
-    stack: ['TypeScript', 'Realtime', 'Scrum']
+    stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers']
   },
   {
     id: 'tfm-ocean-carbonate-abm',
