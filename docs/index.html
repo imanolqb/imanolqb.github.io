@@ -379,21 +379,21 @@
 
       <article class="portfolio" data-page="portfolio">
         <header>
-          <h2 class="h2 article-title">Portfolio</h2>
+          <h2 data-translate="portfolio-navbar" class="h2 article-title">Portfolio</h2>
         </header>
         <section class="projects">
           <ul class="filter-list">
             <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
+              <button class="active" data-filter-btn data-filter="all" data-translate="portfolio-filter-all">All</button>
             </li>
             <li class="filter-item">
-              <button data-filter-btn>Web design</button>
+              <button data-filter-btn data-filter="data" data-translate="portfolio-filter-data">Data &amp; AI</button>
             </li>
             <li class="filter-item">
-              <button data-filter-btn>Applications</button>
+              <button data-filter-btn data-filter="web" data-translate="portfolio-filter-web">Web development</button>
             </li>
             <li class="filter-item">
-              <button data-filter-btn>Web development</button>
+              <button data-filter-btn data-filter="apps" data-translate="portfolio-filter-apps">Apps &amp; software</button>
             </li>
           </ul>
           <div class="filter-select-box">
@@ -405,19 +405,146 @@
             </button>
             <ul class="select-list">
               <li class="select-item">
-                <button data-translate="portfolio-all-text" data-select-item>All</button>
+                <button data-select-item data-filter="all" data-translate="portfolio-filter-all">All</button>
               </li>
               <li class="select-item">
-                <button data-translate="portfolio-webdesign-text" data-select-item>Web design</button>
+                <button data-select-item data-filter="data" data-translate="portfolio-filter-data">Data &amp; AI</button>
               </li>
               <li class="select-item">
-                <button data-translate="portfolio-applications-text" data-select-item>Applications</button>
+                <button data-select-item data-filter="web" data-translate="portfolio-filter-web">Web development</button>
               </li>
               <li class="select-item">
-                <button data-translate="portfolio-webdevelopment-text" data-select-item>Web development</button>
+                <button data-select-item data-filter="apps" data-translate="portfolio-filter-apps">Apps &amp; software</button>
               </li>
             </ul>
           </div>
+
+          <ul class="project-list">
+            <li class="project-item active" data-filter-item data-category="data">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/tfg.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="water-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-tfg-title">Ocean digital twin (Bachelor&#x27;s thesis)</h3>
+                <p class="project-category" data-translate="portfolio-filter-data">Data &amp; AI</p>
+                <p class="project-text" data-translate="project-tfg-text">ETL pipeline that integrates heterogeneous oceanographic data (NetCDF, CSV/TSV) and trains neural networks to estimate Net Primary Production, with interactive visualizations of the results.</p>
+                <ul class="project-stack">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>Neural networks</li>
+                  <li>Picota</li>
+                  <li>Plotly</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/TFG-Oceanographic-data-for-NPP-estimation" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                  <a href="./tfg/tfg.html" class="project-link"><ion-icon name="open-outline"></ion-icon><span data-translate="portfolio-link-demo">View project</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item active" data-filter-item data-category="data">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/bow.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="document-text-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-bow-title">Scientific journal recommender</h3>
+                <p class="project-category" data-translate="portfolio-filter-data">Data &amp; AI</p>
+                <p class="project-text" data-translate="project-bow-text">Classifies scientific articles by the journal they belong to. Compares classical models (Bag of Words + TF-IDF) with PyTorch neural networks and techniques for imbalanced classes.</p>
+                <ul class="project-stack">
+                  <li>Python</li>
+                  <li>scikit-learn</li>
+                  <li>PyTorch</li>
+                  <li>TF-IDF</li>
+                  <li>SMOTE</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/bag-of-words-cdi" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item active" data-filter-item data-category="web">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/aijob.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="sparkles-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-aijob-title">AI Job Processor</h3>
+                <p class="project-category" data-translate="portfolio-filter-web">Web development</p>
+                <p class="project-text" data-translate="project-aijob-text">AI-powered processor for automating and managing background jobs.</p>
+                <ul class="project-stack">
+                  <li>PHP</li>
+                  <li>AI</li>
+                  <li>Background jobs</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/ai-job-processor" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item active" data-filter-item data-category="web">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/courtlink.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="tennisball-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-courtlink-title">CourtLink</h3>
+                <p class="project-category" data-translate="portfolio-filter-web">Web development</p>
+                <p class="project-text" data-translate="project-courtlink-text">Web application built with Angular for the Mobile Web Programming course at ULPGC.</p>
+                <ul class="project-stack">
+                  <li>Angular</li>
+                  <li>TypeScript</li>
+                  <li>CSS</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/PWM-CourtLink-Angular" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item active" data-filter-item data-category="apps">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/weather.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="partly-sunny-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-weather-title">WeatherNOW</h3>
+                <p class="project-category" data-translate="portfolio-filter-apps">Apps &amp; software</p>
+                <p class="project-text" data-translate="project-weather-text">Native Android weather app built in Kotlin for the Native Mobile Application Programming course.</p>
+                <ul class="project-stack">
+                  <li>Kotlin</li>
+                  <li>Android Studio</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/WeatherNOW-Codelab" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="project-item active" data-filter-item data-category="apps">
+              <div class="project-card">
+                <!-- TODO: sustituir por una captura real, p. ej. ./assets/images/projects/kata.png -->
+                <figure class="project-img project-img-placeholder">
+                  <ion-icon name="cart-outline"></ion-icon>
+                  <span data-translate="portfolio-screenshot-soon">Screenshot coming soon</span>
+                </figure>
+                <h3 class="project-title" data-translate="project-kata-title">Shopping Cart Kata (AIDA)</h3>
+                <p class="project-category" data-translate="portfolio-filter-apps">Apps &amp; software</p>
+                <p class="project-text" data-translate="project-kata-text">Shopping cart kata in C# completed during my internship at AIDA, focused on clean code and testing.</p>
+                <ul class="project-stack">
+                  <li>C#</li>
+                  <li>.NET</li>
+                  <li>Unit testing</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imanolqb/ShoppingCartKataAIDA" target="_blank" rel="noopener" class="project-link"><ion-icon name="logo-github"></ion-icon><span data-translate="portfolio-link-github">Code</span></a>
+                </div>
+              </div>
+            </li>
+          </ul>
         </section>
 
       </article>
