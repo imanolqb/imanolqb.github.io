@@ -78,13 +78,13 @@
     "download_cv": "Télécharger le CV",
     "education": {
       "title": "Éducation",
-        "master": {
-            "title": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie Du SIANI",
-            "institution": "Université de Las Palmas de Gran Canaria",
-            "degree": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie",
-            "date": "sep. 2025 - Présent",
-            "description": "Master Officiel en Systèmes Intelligents et Applications Numériques en Ingénierie, acquérant des compétences avancées en intelligence artificielle, analyse de données et applications numériques."
-        },
+      "master": {
+        "title": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie Du SIANI",
+        "institution": "Université de Las Palmas de Gran Canaria",
+        "degree": "Master Officiel En Systèmes Intelligents Et Applications Numériques En Ingénierie",
+        "date": "sep. 2025 - Présent",
+        "description": "Master Officiel en Systèmes Intelligents et Applications Numériques en Ingénierie, acquérant des compétences avancées en intelligence artificielle, analyse de données et applications numériques."
+      },
       "university": {
         "title": "Diplôme En Génie Informatique",
         "institution": "Université de Las Palmas de Gran Canaria",
@@ -174,5 +174,9 @@
       "p1": "Le projet de fin d'études est un projet de développement d'une application web pour la gestion des ventes et des stocks dans le secteur automobile. L'application vise à améliorer l'efficacité des processus de vente et de gestion des stocks, en fournissant une interface conviviale et des fonctionnalités avancées.",
       "p2": "Le projet a été réalisé en utilisant les technologies .NET et Angular, permettant une intégration fluide entre le backend et le frontend. L'application comprend des fonctionnalités telles que la gestion des clients, la gestion des produits, la génération de rapports et l'analyse des ventes."
     }
+  },
+  "theme": {
+    "switch_to_light": "Passer en mode clair",
+    "switch_to_dark": "Passer en mode sombre"
   }
 }

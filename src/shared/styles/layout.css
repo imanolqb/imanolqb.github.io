@@ -1,4 +1,4 @@
-﻿/*-----------------------------------*\
+/*-----------------------------------*\
   #MAIN
 \*-----------------------------------*/
 
@@ -124,7 +124,7 @@ main {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(207, 226, 225, 0.92);
+  background: var(--color-surface-glass);
   backdrop-filter: blur(10px);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;

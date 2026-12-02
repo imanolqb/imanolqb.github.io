@@ -95,17 +95,15 @@ function joinExistingRoom() {
   min-height: 100vh;
   place-items: center;
   padding: 24px;
-  background:
-    linear-gradient(135deg, rgba(154, 194, 201, 0.86), rgba(74, 80, 67, 0.88)),
-    var(--md-sys-color-background);
+  background: var(--color-bg-accent), var(--color-bg);
 }
 
 .lobby-panel {
   width: min(100%, 520px);
   padding: 32px;
   color: var(--md-sys-color-on-surface);
-  background: rgba(238, 244, 242, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--md-sys-shape-corner-extra-large);
   box-shadow: var(--md-sys-elevation-5);
 }

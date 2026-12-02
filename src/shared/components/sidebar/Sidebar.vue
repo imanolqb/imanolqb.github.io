@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <aside class="sidebar" :class="{ 'is-expanded': isExpanded }">
     <div class="sidebar-info">
       <figure class="avatar-box">
@@ -171,7 +171,7 @@ export default defineComponent({
 
 .sidebar-toggle:hover::before,
 .sidebar-toggle:focus-visible::before {
-  background: rgba(255, 255, 255, var(--md-sys-state-hover-opacity));
+  background: var(--color-accent-soft);
 }
 
 .sidebar-toggle-icon {

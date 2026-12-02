@@ -65,15 +65,15 @@ export default defineComponent({
 }
 
 .social-icon--linkedin {
-  color: #0a66c2;
+  color: var(--color-text);
 }
 
 .social-icon--x {
-  color: #000000;
+  color: var(--color-text);
 }
 
 .social-icon--instagram {
-  color: #e4405f;
+  color: var(--color-text);
 }
 
 .social-link:hover {

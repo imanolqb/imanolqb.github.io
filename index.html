@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <link rel="icon" href="/web-icon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f14">
+    <meta name="color-scheme" content="dark light">
+    <script>
+      // Aplica el tema guardado antes del primer pintado para evitar parpadeos.
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content="Personal website of Imanol Quintero Bermúdez, Computer Engineer and Junior Software Developer.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Imanol Quintero Bermúdez | Computer Engineer Profile">

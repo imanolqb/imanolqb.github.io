@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <nav class="navbar">
     <ul class="navbar-list">
       <li
@@ -49,7 +49,7 @@ export default defineComponent({
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(207, 226, 225, 0.92);
+  background: var(--color-surface-glass);
   backdrop-filter: blur(16px);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0;
@@ -98,7 +98,7 @@ export default defineComponent({
 .navbar-link:hover,
 .navbar-link:focus-visible {
   color: var(--md-sys-color-primary);
-  background-color: rgba(154, 194, 201, 0.2);
+  background-color: var(--color-accent-soft);
 }
 
 .navbar-link:focus-visible {
