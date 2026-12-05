@@ -33,11 +33,10 @@ export const portfolioFilters: PortfolioFilter[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    // Repositorio propio: https://github.com/imanolqb/deckly
-    // Cuando esté desplegado, cambiar url por el dominio público.
+    // Código: https://github.com/imanolqb/deckly
     id: 'deckly',
     placeholderIcon: Spade,
-    url: 'https://github.com/imanolqb/deckly',
+    url: 'https://deckly.imanolqb.workers.dev',
     category: 'web',
     period: '2026',
     stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers']
